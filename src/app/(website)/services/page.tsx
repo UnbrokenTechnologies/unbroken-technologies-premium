@@ -1,0 +1,73 @@
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
+import { PageBanner } from '@/components/website/PageBanner';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { getPublishedServices } from '@/lib/cms/queries';
+
+export const metadata: Metadata = {
+  title: 'Services',
+  description:
+    'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
+  alternates: { canonical: '/services' },
+};
+
+export default async function ServicesPage() {
+  const services = await getPublishedServices();
+
+  return (
+    <>
+      <PageBanner
+        eyebrow="Engineering Capabilities"
+        title="Software & Digital Transformation Services"
+        description="Every service is scoped around your actual operational requirements, security controls, and long-term maintainability."
+        breadcrumbs={[{ label: 'Services' }]}
+      >
+        <Button asChild variant="brand">
+          <Link href="/request-quote">
+            Request a Proposal <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </PageBanner>
+
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="brand">{service.category}</Badge>
+                    <ArrowRight className="h-4 w-4 text-ink-body/40 group-hover:translate-x-1 group-hover:text-brand-cyan transition-transform" />
+                  </div>
+                  <h2 className="mt-4 font-heading text-xl font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                    {service.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-body">
+                    {service.description}
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-surface-border flex flex-wrap gap-1.5">
+                  {service.technologies.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md bg-surface-light px-2.5 py-1 text-xs font-medium text-ink-body"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

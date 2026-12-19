@@ -1,0 +1,704 @@
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Headphones,
+  Handshake,
+  Cpu,
+  MessageSquareCode,
+  HeartPulse,
+  GraduationCap,
+  Landmark,
+  ShoppingBag,
+  Factory,
+  Truck,
+  Plane,
+  Building2,
+  Quote,
+  Star,
+  Calendar,
+} from 'lucide-react';
+import { BRAND } from '@/config/brand';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { HeroVisualization } from '@/components/website/HeroVisualization';
+import {
+  HomeFaqAccordion,
+  InteractiveProductShowcase,
+  TechStackTabs,
+} from '@/components/website/HomeSections';
+import {
+  getPublishedBlogPosts,
+  getPublishedClients,
+  getPublishedFaqs,
+  getPublishedIndustries,
+  getPublishedPortfolio,
+  getPublishedProducts,
+  getPublishedServices,
+  getPublishedTestimonials,
+} from '@/lib/cms/queries';
+
+export const metadata: Metadata = {
+  title: 'Unbroken Technologies | Technology That Moves Business Forward',
+  description:
+    'Unbroken Technologies helps businesses transform their operations through custom software, enterprise solutions, ERP, CRM, web applications, and intelligent digital experiences.',
+  alternates: {
+    canonical: '/',
+  },
+};
+
+const industryIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  HeartPulse,
+  GraduationCap,
+  Landmark,
+  ShoppingBag,
+  Factory,
+  Truck,
+  Plane,
+  Building2,
+};
+
+const whyChooseUsPillars = [
+  {
+    icon: Code2,
+    title: 'Custom Software Engineering',
+    description: 'Systems designed around your exact operational rules, user roles, and approval flows rather than forcing compromises.',
+  },
+  {
+    icon: Layers,
+    title: 'Scalable Architecture',
+    description: 'Modular PostgreSQL and Next.js foundations engineered to handle growing teams, data volumes, and integrations.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Business-Focused Solutions',
+    description: 'Every feature prioritizes measurable operational clarity, reduced manual effort, and cleaner reporting.',
+  },
+  {
+    icon: MessageSquareCode,
+    title: 'Transparent Communication',
+    description: 'Clear milestone scopes, review builds, and direct collaboration with engineering leadership.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Quality Assurance',
+    description: 'Automated testing, decimal-safe financial validation, and strict server-side authorization before release.',
+  },
+  {
+    icon: Headphones,
+    title: 'Dedicated Technical Support',
+    description: 'Structured post-launch SLA coverage, security patching, backups, and operational documentation.',
+  },
+  {
+    icon: Handshake,
+    title: 'Long-Term Technology Partnership',
+    description: 'Supporting clients since 2015 as their digital platforms evolve alongside business growth.',
+  },
+];
+
+const processSteps = [
+  { step: '01', title: 'Discovery', desc: 'Map users, workflows, constraints, and business objectives.' },
+  { step: '02', title: 'Planning', desc: 'Define architecture, data models, milestones, and acceptance criteria.' },
+  { step: '03', title: 'Design', desc: 'Craft intuitive interfaces, design systems, and clickable prototypes.' },
+  { step: '04', title: 'Development', desc: 'Iterative full-stack engineering with clean TypeScript and APIs.' },
+  { step: '05', title: 'Testing', desc: 'Functional, security, decimal-accuracy, and cross-device validation.' },
+  { step: '06', title: 'Deployment', desc: 'Controlled production rollout with zero-downtime verification.' },
+  { step: '07', title: 'Support', desc: 'Ongoing monitoring, SLA maintenance, and iterative enhancements.' },
+];
+
+export default async function HomePage() {
+  const [services, products, industries, portfolio, clients, testimonials, blogPosts, faqs] =
+    await Promise.all([
+      getPublishedServices(),
+      getPublishedProducts(),
+      getPublishedIndustries(),
+      getPublishedPortfolio(),
+      getPublishedClients(),
+      getPublishedTestimonials(),
+      getPublishedBlogPosts(),
+      getPublishedFaqs('home'),
+    ]);
+
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: BRAND.name,
+    url: BRAND.website,
+    logo: `${BRAND.website}${BRAND.logoPng}`,
+    email: BRAND.email,
+    telephone: BRAND.phone,
+    foundingDate: '2015',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Globsyn Crystal Building, EP Block, Salt Lake City',
+      addressLocality: 'Kolkata',
+      addressRegion: 'WB',
+      postalCode: '700091',
+      addressCountry: 'IN',
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+      />
+
+      {/* SECTION 1: HERO */}
+      <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-28 text-white">
+        <div className="navy-grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-brand-cyan/15 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
+                TECHNOLOGY • INNOVATION • TRANSFORMATION
+              </div>
+              <h1 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+                Technology That Moves{' '}
+                <span className="brand-gradient-text">Business Forward.</span>
+              </h1>
+              <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Unbroken Technologies helps businesses transform their operations through custom
+                software, enterprise solutions, web applications and intelligent digital
+                experiences.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button asChild variant="brand" size="lg">
+                  <Link href="/request-quote">
+                    Start Your Project
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                >
+                  <Link href="/services">Explore Our Services</Link>
+                </Button>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Custom Enterprise Software
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> ERP, CRM &amp; HRMS Suites
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Kolkata &amp; Global Delivery
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <HeroVisualization />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: TRUST AND TECHNOLOGY */}
+      {clients.length > 0 && (
+        <section className="border-b border-surface-border bg-surface-light py-10">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-body">
+              Trusted Across Finance, Logistics, Agribusiness &amp; Enterprise Operations
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+              {clients.map((client) => (
+                <div
+                  key={client.name}
+                  className="flex flex-col items-center justify-center rounded-xl border border-surface-border bg-white px-4 py-3 text-center shadow-enterprise-sm"
+                >
+                  <span className="font-heading text-xs font-bold text-ink-heading">
+                    {client.name}
+                  </span>
+                  {client.industry && (
+                    <span className="mt-0.5 text-[11px] text-ink-body">{client.industry}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 3: ABOUT COMPANY */}
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <Badge variant="brand">About Unbroken Technologies</Badge>
+              <h2 className="font-heading text-3xl font-extrabold tracking-tight text-ink-heading sm:text-4xl">
+                Your Technology Partner for{' '}
+                <span className="brand-gradient-text">Digital Transformation.</span>
+              </h2>
+              <p className="text-base leading-relaxed text-ink-body">
+                Founded in 2015, Unbroken Technologies partners with startups, SMEs, and growing
+                enterprises across West Bengal, India, and international markets to replace manual
+                bottlenecks with resilient digital platforms.
+              </p>
+              <p className="text-base leading-relaxed text-ink-body">
+                From our Corporate Office in Salt Lake City, Kolkata and Registered Office in
+                Medinipur(W), our engineering and solutions architecture teams design custom ERP,
+                CRM, HRMS, web applications, mobile apps, and cloud systems tailored to how your
+                business actually operates.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button asChild variant="default">
+                  <Link href="/about">
+                    Discover Our Story <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/book-consultation">Book a Consultation</Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
+              {[
+                { label: 'Established', value: 'Since 2015', sub: 'Consistent software engineering & client delivery' },
+                { label: 'Core Focus', value: 'B2B & Enterprise', sub: 'Custom ERP, CRM, web portals & mobile systems' },
+                { label: 'Architecture', value: 'Cloud-Native', sub: 'PostgreSQL, Next.js, TypeScript & modern APIs' },
+                { label: 'Engagement', value: 'End-to-End', sub: 'Discovery, build, QA, deployment & SLA support' },
+              ].map((card) => (
+                <div key={card.label} className="enterprise-card enterprise-card-hover p-6">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
+                    {card.label}
+                  </div>
+                  <div className="mt-2 font-heading text-2xl font-extrabold text-ink-heading">
+                    {card.value}
+                  </div>
+                  <p className="mt-1.5 text-sm text-ink-body">{card.sub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: OUR SERVICES (Bento Showcase) */}
+      {services.length > 0 && (
+        <section className="bg-surface-light py-20 lg:py-24 border-y border-surface-border">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <Badge variant="brand">Engineering &amp; Consulting</Badge>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                  Enterprise Services Built for Real Operations
+                </h2>
+                <p className="mt-3 text-base text-ink-body">
+                  Full-lifecycle software delivery spanning web engineering, mobile apps, enterprise
+                  ERP/CRM systems, cloud migration, and practical AI automation.
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="/services">
+                  All Services <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+              {services.slice(0, 8).map((service, idx) => {
+                const spanClass =
+                  idx === 0 || idx === 3
+                    ? 'lg:col-span-6'
+                    : idx < 4
+                    ? 'lg:col-span-3'
+                    : 'lg:col-span-3';
+                return (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className={`group enterprise-card enterprise-card-hover flex flex-col justify-between p-6 ${spanClass}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
+                          {service.category}
+                        </span>
+                        <ArrowRight className="h-4 w-4 text-ink-body/40 transition-transform group-hover:translate-x-1 group-hover:text-brand-cyan" />
+                      </div>
+                      <h3 className="mt-3 font-heading text-xl font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                        {service.tagline || service.description}
+                      </p>
+                    </div>
+                    {service.features.length > 0 && (
+                      <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
+                        {service.technologies.slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 5: SOFTWARE PRODUCTS */}
+      {products.length > 0 && (
+        <section className="py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <Badge variant="purple">Business Software Suite</Badge>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                  Purpose-Built Software Products
+                </h2>
+                <p className="mt-3 text-base text-ink-body">
+                  Configurable enterprise platforms ready for rapid deployment and custom workflow alignment.
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="/products">
+                  Explore All Products <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <InteractiveProductShowcase products={products} />
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 6: INDUSTRIES */}
+      {industries.length > 0 && (
+        <section className="bg-navy-deep py-20 lg:py-24 text-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
+                  Domain Expertise
+                </span>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+                  Industries We Empower
+                </h2>
+                <p className="mt-3 text-base text-slate-300">
+                  Tailored operational software across regulated, high-volume, and service-driven sectors.
+                </p>
+              </div>
+              <Button
+                asChild
+                variant="outline"
+                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              >
+                <Link href="/industries">View All Industries</Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {industries.map((ind) => {
+                const IconComp = industryIconMap[ind.iconName] || Building2;
+                return (
+                  <Link
+                    key={ind.slug}
+                    href={`/industries/${ind.slug}`}
+                    className="group rounded-2xl border border-white/10 bg-navy-dark/90 p-6 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/50"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/15 text-brand-cyan">
+                      <IconComp className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-heading text-lg font-bold text-white group-hover:text-brand-cyan transition-colors">
+                      {ind.name}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-400 leading-relaxed">{ind.description}</p>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 7: WHY CHOOSE US */}
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center mb-14">
+            <Badge variant="brand">Why Unbroken Technologies</Badge>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+              Built for Longevity, Security &amp; Clarity
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {whyChooseUsPillars.map((pillar) => (
+              <div key={pillar.title} className="enterprise-card enterprise-card-hover p-6">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-cyan/15 to-brand-purple/15 text-brand-royal">
+                  <pillar.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-heading text-base font-bold text-ink-heading">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm text-ink-body leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: FEATURED PROJECTS */}
+      {portfolio.length > 0 && (
+        <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <Badge variant="brand">Featured Work</Badge>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                  Selected Client Implementations
+                </h2>
+                <p className="mt-3 text-base text-ink-body">
+                  Verified platforms delivered across microfinance, retail POS, logistics, exports, and enterprise finance.
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="/portfolio">
+                  View Full Portfolio <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {portfolio.slice(0, 4).map((project) => (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant="outline">{project.industry}</Badge>
+                      <ArrowRight className="h-4 w-4 text-ink-body/40 group-hover:translate-x-1 group-hover:text-brand-cyan transition-transform" />
+                    </div>
+                    <h3 className="mt-4 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink-body leading-relaxed line-clamp-3">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
+                    {project.techStack.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 9: DEVELOPMENT PROCESS */}
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center mb-14">
+            <Badge variant="purple">How We Deliver</Badge>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+              Structured Engineering Process
+            </h2>
+            <p className="mt-3 text-base text-ink-body">
+              Seven disciplined stages from requirements discovery to post-launch support.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
+            {processSteps.map((item) => (
+              <div key={item.step} className="enterprise-card p-5 flex flex-col justify-between">
+                <div>
+                  <span className="font-heading text-xs font-extrabold tracking-widest text-brand-cyan">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="mt-2 font-heading text-base font-bold text-ink-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs text-ink-body leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: TECHNOLOGY STACK */}
+      <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center mb-12">
+            <Badge variant="brand">
+              <Cpu className="h-3.5 w-3.5 mr-1" /> Modern Stack
+            </Badge>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+              Proven Enterprise Technologies
+            </h2>
+          </div>
+
+          <TechStackTabs />
+        </div>
+      </section>
+
+      {/* SECTION 11: CLIENT TESTIMONIALS (Strictly shown ONLY when verified published testimonials exist) */}
+      {testimonials.length > 0 && (
+        <section className="py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center mb-12">
+              <Badge variant="brand">Verified Client Feedback</Badge>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                What Our Clients Say
+              </h2>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <div key={t.id} className="enterprise-card p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex gap-1">
+                        {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                        ))}
+                      </div>
+                      <Quote className="h-5 w-5 text-brand-cyan/40" />
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-ink-body">&ldquo;{t.quote}&rdquo;</p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-surface-border">
+                    <div className="font-heading text-sm font-bold text-ink-heading">
+                      {t.author_name}
+                    </div>
+                    <div className="text-xs text-ink-body">
+                      {[t.author_role, t.company_name].filter(Boolean).join(', ')}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 12: BLOG AND INSIGHTS */}
+      {blogPosts.length > 0 && (
+        <section className="py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <Badge variant="brand">Engineering Insights</Badge>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                  Latest Articles &amp; Guides
+                </h2>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="/blog">
+                  All Insights <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {blogPosts.slice(0, 3).map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs text-ink-body">
+                      <Badge variant="outline">{post.category}</Badge>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="h-3.5 w-3.5" /> {post.publishedAt}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink-body line-clamp-3 leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-brand-royal">
+                    <span>Read article</span>
+                    <span>{post.readingTime} min read</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 13: FAQ */}
+      {faqs.length > 0 && (
+        <section className="border-t border-surface-border bg-surface-light py-20 lg:py-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <Badge variant="brand">Questions &amp; Answers</Badge>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <HomeFaqAccordion faqs={faqs} />
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 14: FINAL CTA */}
+      <section className="relative overflow-hidden bg-navy-deep py-20 text-white">
+        <div className="navy-grid-bg absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-heading text-3xl font-extrabold text-white sm:text-5xl">
+            Let&apos;s Build What&apos;s Next.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+            Share your operational goals, product idea, or transformation timeline with our
+            solutions architecture team.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Button asChild variant="brand" size="lg">
+              <Link href="/book-consultation">
+                Get a Consultation <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+            >
+              <Link href="/request-quote">Request a Quote</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,41 @@
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { PageBanner } from '@/components/website/PageBanner';
+import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { Button } from '@/components/ui/button';
+import { getPublishedFaqs } from '@/lib/cms/queries';
+
+export const metadata: Metadata = {
+  title: 'Frequently Asked Questions',
+  description: 'Answers about Unbroken Technologies services, ERP/CRM products, quotations, timelines, and technical support.',
+  alternates: { canonical: '/faq' },
+};
+
+export default async function FaqPage() {
+  const faqs = await getPublishedFaqs('home');
+  return (
+    <>
+      <PageBanner
+        eyebrow="Help & Clarity"
+        title="Frequently Asked Questions"
+        description="Straightforward answers on how we scope, build, price, and support software engagements."
+        breadcrumbs={[{ label: 'FAQ' }]}
+      />
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <HomeFaqAccordion faqs={faqs} />
+          <div className="enterprise-card p-8 bg-surface-light flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h2 className="font-heading text-lg font-bold text-ink-heading">Still have a question?</h2>
+              <p className="text-sm text-ink-body">Speak directly with our solutions team.</p>
+            </div>
+            <Button asChild variant="brand">
+              <Link href="/contact">Contact Us</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
