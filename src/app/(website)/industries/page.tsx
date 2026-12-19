@@ -4,17 +4,46 @@ import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { getPublishedIndustries } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Industries',
-  description: 'Software solutions for Healthcare, Education, Finance, Retail & E-Commerce, Manufacturing, Logistics, Travel, and Real Estate.',
-  alternates: { canonical: '/industries' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/industries',
+    title: 'Industries',
+    description:
+      'Software solutions for Healthcare, Education, Finance, Retail & E-Commerce, Manufacturing, Logistics, Travel, and Real Estate.',
+    keywords: [
+      'Healthcare Software',
+      'Education LMS',
+      'Fintech Software India',
+      'Retail POS Software',
+      'Manufacturing ERP',
+      'Logistics Software',
+    ],
+  });
+}
 
 export default async function IndustriesPage() {
   const industries = await getPublishedIndustries();
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Industries Served — Unbroken Technologies',
+            description:
+              'Software solutions for Healthcare, Education, Finance, Retail & E-Commerce, Manufacturing, Logistics, Travel, and Real Estate.',
+            path: '/industries',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Industries', path: '/industries' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Industries Served"
         title="Domain-Aligned Software Engineering"

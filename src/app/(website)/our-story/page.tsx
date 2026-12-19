@@ -5,16 +5,37 @@ import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
 import { BRAND } from '@/config/brand';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Our Story',
-  description: 'How Unbroken Technologies evolved since 2015 to build enterprise software, ERP, CRM, and digital platforms.',
-  alternates: { canonical: '/our-story' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/our-story',
+    title: 'Our Story',
+    description: 'How Unbroken Technologies evolved since 2015 to build enterprise software, ERP, CRM, and digital platforms.',
+    keywords: ['Unbroken Technologies Story', 'Company History', 'Software Company West Bengal'],
+  });
+}
 
 export default function OurStoryPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Our Story — Unbroken Technologies',
+            description: 'How Unbroken Technologies evolved since 2015 to build enterprise software, ERP, CRM, and digital platforms.',
+            path: '/our-story',
+            type: 'AboutPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'About Us', path: '/about' },
+            { name: 'Our Story', path: '/our-story' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Since 2015"
         title="Our Story: From Local Craft to Enterprise Systems"

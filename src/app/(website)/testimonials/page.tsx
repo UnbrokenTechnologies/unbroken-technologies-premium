@@ -5,18 +5,38 @@ import { Quote, Star } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
 import { getPublishedTestimonials } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Testimonials',
-  description: 'Verified client testimonials and feedback for Unbroken Technologies.',
-  alternates: { canonical: '/testimonials' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/testimonials',
+    title: 'Testimonials',
+    description: 'Verified client testimonials and feedback for Unbroken Technologies.',
+    keywords: ['Client Testimonials', 'Unbroken Technologies Reviews', 'Verified Client Feedback'],
+  });
+}
 
 export default async function TestimonialsPage() {
   const testimonials = await getPublishedTestimonials();
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Verified Client Testimonials — Unbroken Technologies',
+            description: 'Verified client testimonials and feedback for Unbroken Technologies.',
+            path: '/testimonials',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Testimonials', path: '/testimonials' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Client Partnerships"
         title="Verified Client Testimonials"

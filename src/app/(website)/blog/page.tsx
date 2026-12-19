@@ -5,17 +5,39 @@ import { Calendar, ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { getPublishedBlogPosts } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Blog & Insights',
-  description: 'Articles on enterprise ERP, CRM, scalable Next.js engineering, cloud migration, and practical AI.',
-  alternates: { canonical: '/blog' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/blog',
+    title: 'Blog & Insights',
+    description:
+      'Articles on enterprise ERP, CRM, scalable Next.js engineering, cloud migration, and practical AI.',
+    keywords: ['Software Engineering Blog', 'ERP vs CRM', 'Next.js Architecture', 'Cloud Migration'],
+  });
+}
 
 export default async function BlogPage() {
   const posts = await getPublishedBlogPosts();
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Software Engineering & Enterprise Insights — Blog',
+            description:
+              'Articles on enterprise ERP, CRM, scalable Next.js engineering, cloud migration, and practical AI.',
+            path: '/blog',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Insights & Engineering Notes"
         title="Software Engineering & Enterprise Insights"

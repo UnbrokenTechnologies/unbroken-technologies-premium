@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Monitor, Server, Shield, Cpu } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CreditCard, Monitor, ShieldCheck, Sparkles, Webhook } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
@@ -131,7 +132,7 @@ export function TechStackTabs() {
   return (
     <Tabs defaultValue={categories[0]} className="w-full">
       <div className="flex justify-center">
-        <TabsList>
+        <TabsList className="flex-wrap h-auto justify-center gap-1">
           {categories.map((cat) => (
             <TabsTrigger key={cat} value={cat}>
               {cat}
@@ -145,17 +146,40 @@ export function TechStackTabs() {
             {VERIFIED_TECH_STACK[cat].map((tech) => (
               <div
                 key={tech.name}
-                className="enterprise-card enterprise-card-hover p-6 flex items-start gap-4"
+                className="group enterprise-card enterprise-card-hover p-6 flex items-start gap-4"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-royal">
-                  {cat === 'Frontend' ? (
-                    <Monitor className="h-5 w-5" />
-                  ) : cat === 'Backend' ? (
-                    <Server className="h-5 w-5" />
-                  ) : cat === 'Mobile' ? (
-                    <Cpu className="h-5 w-5" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white p-2 shadow-xs transition-transform duration-200 group-hover:scale-105">
+                  {tech.logos.length === 1 ? (
+                    <Image
+                      src={tech.logos[0]}
+                      alt={`${tech.name} logo`}
+                      width={32}
+                      height={32}
+                      unoptimized
+                      className="h-8 w-8 object-contain"
+                    />
+                  ) : tech.logos.length > 1 ? (
+                    <div className="flex items-center justify-center gap-1">
+                      {tech.logos.map((logo, idx) => (
+                        <Image
+                          key={logo}
+                          src={logo}
+                          alt={`${tech.name} logo ${idx + 1}`}
+                          width={18}
+                          height={18}
+                          unoptimized
+                          className="h-[18px] w-[18px] object-contain"
+                        />
+                      ))}
+                    </div>
+                  ) : tech.name.includes('OWASP') ? (
+                    <ShieldCheck className="h-6 w-6 text-brand-royal" />
+                  ) : tech.name.includes('Razorpay') ? (
+                    <CreditCard className="h-6 w-6 text-brand-purple" />
+                  ) : tech.name.includes('LLM') || tech.name.includes('Testing') ? (
+                    <Sparkles className="h-6 w-6 text-brand-cyan" />
                   ) : (
-                    <Shield className="h-5 w-5" />
+                    <Webhook className="h-6 w-6 text-brand-royal" />
                   )}
                 </div>
                 <div>

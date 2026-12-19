@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -140,17 +140,26 @@ interface AdminShellProps {
   children: React.ReactNode;
 }
 
+function findActiveGroupId(pathname: string): string | null {
+  for (const g of SIDEBAR_GROUPS) {
+    if (g.children?.some((c) => pathname === c.href || pathname.startsWith(c.href + '/'))) {
+      return g.id;
+    }
+  }
+  return null;
+}
+
 export function AdminShell({ user, unreadNotifications, children }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    crm: true,
-    sales: true,
-    finance: true,
-  });
+  const [openGroupId, setOpenGroupId] = useState<string | null>(() => findActiveGroupId(pathname));
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setOpenGroupId(findActiveGroupId(pathname));
+  }, [pathname]);
 
   const can = (perm?: PermissionCode) => {
     if (!perm || user.isSuperAdmin) return true;
@@ -158,7 +167,7 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
   };
 
   const toggleGroup = (id: string) => {
-    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenGroupId((prev) => (prev === id ? null : id));
   };
 
   const handleSignOut = async () => {
@@ -177,7 +186,7 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
   const visibleGroups = SIDEBAR_GROUPS.filter((g) => can(g.permission));
 
   const renderNav = () => (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+    <nav className="admin-sidebar-scroll min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4">
       {visibleGroups.map((group) => {
         const Icon = group.icon;
         if (group.href) {
@@ -186,6 +195,7 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
             <Link
               key={group.id}
               href={group.href}
+              title={collapsed ? group.label : undefined}
               onClick={() => setMobileOpen(false)}
               className={cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
@@ -202,13 +212,22 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
 
         const children = (group.children || []).filter((c) => can(c.permission));
         if (children.length === 0) return null;
-        const isOpen = openGroups[group.id] || children.some((c) => pathname.startsWith(c.href));
+        const isOpen = openGroupId === group.id;
 
         return (
           <div key={group.id}>
             <button
               type="button"
-              onClick={() => (collapsed ? setCollapsed(false) : toggleGroup(group.id))}
+              title={collapsed ? group.label : undefined}
+              aria-expanded={isOpen}
+              onClick={() => {
+                if (collapsed) {
+                  setCollapsed(false);
+                  setOpenGroupId(group.id);
+                } else {
+                  toggleGroup(group.id);
+                }
+              }}
               className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
             >
               <span className="flex items-center gap-3">
@@ -250,15 +269,15 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
   const segments = pathname.split('/').filter(Boolean);
 
   return (
-    <div className="flex min-h-screen bg-surface-light">
-      {/* Desktop Collapsible Deep Navy Sidebar */}
+    <div className="min-h-screen bg-surface-light">
+      {/* Fixed Desktop Collapsible Deep Navy Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col bg-navy-deep text-white border-r border-white/10 transition-all duration-200 shrink-0',
+          'hidden lg:flex fixed inset-y-0 left-0 z-40 flex-col bg-navy-deep text-white border-r border-white/10 transition-all duration-200',
           collapsed ? 'w-[74px]' : 'w-[268px]'
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
           {!collapsed && (
             <Link href="/admin/dashboard" className="rounded-lg bg-white px-2.5 py-1">
               <img
@@ -282,10 +301,11 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
 
         {renderNav()}
 
-        <div className="border-t border-white/10 p-3">
+        <div className="shrink-0 border-t border-white/10 p-3">
           <button
             type="button"
             onClick={handleSignOut}
+            title={collapsed ? 'Sign Out' : undefined}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-4 w-4 text-brand-magenta shrink-0" />
@@ -298,22 +318,42 @@ export function AdminShell({ user, unreadNotifications, children }: AdminShellPr
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-navy-deep/60" onClick={() => setMobileOpen(false)} />
-          <aside className="relative flex w-72 flex-col bg-navy-deep text-white">
-            <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+          <aside className="relative flex h-full w-72 flex-col bg-navy-deep text-white">
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
               <div className="rounded-lg bg-white px-2.5 py-1">
                 <img src={BRAND.logoWebp} alt={BRAND.name} className="h-7 w-auto object-contain" />
               </div>
-              <button type="button" onClick={() => setMobileOpen(false)} className="p-1.5 text-slate-300">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
+                className="p-1.5 text-slate-300 hover:text-white"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
             {renderNav()}
+            <div className="shrink-0 border-t border-white/10 p-3">
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white"
+              >
+                <LogOut className="h-4 w-4 text-brand-magenta shrink-0" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </aside>
         </div>
       )}
 
       {/* Main Content Workspace */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div
+        className={cn(
+          'flex min-h-screen flex-1 flex-col min-w-0 transition-all duration-200',
+          collapsed ? 'lg:pl-[74px]' : 'lg:pl-[268px]'
+        )}
+      >
         {/* Top Utility Header */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-surface-border bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">

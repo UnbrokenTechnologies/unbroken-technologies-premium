@@ -3,17 +3,37 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/website/PageBanner';
 import { EnquiryForm } from '@/components/website/EnquiryForm';
 import { getPublishedServices } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Book a Consultation',
-  description: 'Schedule a discovery and architecture consultation with Unbroken Technologies.',
-  alternates: { canonical: '/book-consultation' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/book-consultation',
+    title: 'Book a Consultation',
+    description: 'Schedule a discovery and architecture consultation with Unbroken Technologies.',
+    keywords: ['Book Software Consultation', 'IT Architecture Call Kolkata', 'Discovery Call'],
+  });
+}
 
 export default async function BookConsultationPage() {
   const services = await getPublishedServices();
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Book a Technology Consultation — Unbroken Technologies',
+            description: 'Schedule a discovery and architecture consultation with Unbroken Technologies.',
+            path: '/book-consultation',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Book a Consultation', path: '/book-consultation' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Discovery Call"
         title="Book a Technology Consultation"

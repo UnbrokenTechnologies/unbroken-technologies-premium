@@ -10,12 +10,18 @@ import {
   getPublishedServices,
 } from '@/lib/cms/queries';
 import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'HTML Sitemap',
-  description: 'Complete directory of public pages on Unbroken Technologies.',
-  alternates: { canonical: '/html-sitemap' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/html-sitemap',
+    title: 'HTML Sitemap',
+    description: 'Complete directory of public pages on Unbroken Technologies.',
+    keywords: ['HTML Sitemap', 'Unbroken Technologies Directory'],
+  });
+}
 
 export default async function HtmlSitemapPage() {
   const [services, products, industries, portfolio, posts] = await Promise.all([
@@ -79,6 +85,19 @@ export default async function HtmlSitemapPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'HTML Sitemap — Unbroken Technologies',
+            description: 'Complete directory of public pages on Unbroken Technologies.',
+            path: '/html-sitemap',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'HTML Sitemap', path: '/html-sitemap' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Navigation Directory"
         title="HTML Sitemap"

@@ -1,15 +1,24 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ExternalLink, Building2 } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { EnquiryForm } from '@/components/website/EnquiryForm';
 import { getPublicCompanySettings, getPublishedServices } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Contact Unbroken Technologies in Kolkata or Medinipur(W) to discuss custom software, ERP, CRM, web, or mobile projects.',
-  alternates: { canonical: '/contact' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/contact',
+    title: 'Contact Us',
+    description:
+      'Contact Unbroken Technologies in Kolkata or Medinipur(W) to discuss custom software, ERP, CRM, web, or mobile projects.',
+    keywords: ['Contact Unbroken Technologies', 'Software Company Kolkata Phone', 'Salt Lake City IT Office'],
+  });
+}
 
 export default async function ContactPage() {
   const [company, services] = await Promise.all([
@@ -17,8 +26,50 @@ export default async function ContactPage() {
     getPublishedServices(),
   ]);
 
+  const offices = [
+    {
+      label: 'Corporate Office — Kolkata',
+      badge: 'Salt Lake City',
+      address: company.corporate_address,
+      mapEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+        company.corporate_address || 'Globsyn Crystal Building, EP Block, Salt Lake City, Kolkata, 700091'
+      )}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+      directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        company.corporate_address || 'Globsyn Crystal Building, EP Block, Salt Lake City, Kolkata, 700091'
+      )}`,
+      hours: company.business_hours?.weekdays || 'Monday – Friday: 9:00 AM – 6:00 PM IST',
+    },
+    {
+      label: 'Registered Office — Medinipur(W)',
+      badge: 'Headquarters',
+      address: company.registered_address,
+      mapEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+        `Unbroken Technologies, ${company.registered_address || 'Adalpur, Mohanpur, Medinipur(W), 721436, WB, INDIA'}`
+      )}&t=&z=15&ie=UTF8&iwloc=A&output=embed`,
+      directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        `Unbroken Technologies, ${company.registered_address || 'Adalpur, Mohanpur, Medinipur(W), 721436, WB, INDIA'}`
+      )}`,
+      hours: company.business_hours?.saturday || 'Saturday: 9:00 AM – 5:00 PM IST',
+    },
+  ];
+
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Contact Unbroken Technologies',
+            description:
+              'Contact Unbroken Technologies in Kolkata or Medinipur(W) to discuss custom software, ERP, CRM, web, or mobile projects.',
+            path: '/contact',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Contact Us', path: '/contact' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Get In Touch"
         title="Let's Discuss Your Technology Goals"
@@ -78,6 +129,71 @@ export default async function ContactPage() {
                 <li>{company.business_hours?.sunday}</li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Office Locations & Interactive Maps */}
+      <section className="border-t border-surface-border bg-surface-light py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <Badge variant="brand">Visit Our Offices</Badge>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading">
+              Our West Bengal Office Locations
+            </h2>
+            <p className="mt-2 text-base text-ink-body">
+              Connect with our engineering and operations teams at our Corporate Office in Salt Lake
+              City, Kolkata or our Registered Office in Medinipur(W).
+            </p>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-2">
+            {offices.map((office) => (
+              <div
+                key={office.label}
+                className="enterprise-card overflow-hidden bg-white flex flex-col justify-between"
+              >
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-heading text-xl font-bold text-ink-heading">
+                      <Building2 className="h-5 w-5 text-brand-cyan shrink-0" />
+                      <span>{office.label}</span>
+                    </div>
+                    <Badge variant="outline">{office.badge}</Badge>
+                  </div>
+                  <p className="text-sm text-ink-body leading-relaxed flex items-start gap-2">
+                    <MapPin className="h-4 w-4 text-brand-purple shrink-0 mt-0.5" />
+                    <span>{office.address}</span>
+                  </p>
+                  <p className="text-xs text-ink-body flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-brand-cyan shrink-0" />
+                    <span>{office.hours}</span>
+                  </p>
+                </div>
+
+                <div className="border-y border-surface-border bg-slate-100 h-72 w-full">
+                  <iframe
+                    title={`${office.label} Map`}
+                    src={office.mapEmbedUrl}
+                    className="h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+
+                <div className="p-4 px-6 flex flex-wrap items-center justify-between gap-3 bg-white">
+                  <span className="text-xs text-ink-body">
+                    {company.phone} • {company.email}
+                  </span>
+                  <Button asChild variant="outline" size="sm">
+                    <a href={office.directionsUrl} target="_blank" rel="noopener noreferrer">
+                      Open in Google Maps <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

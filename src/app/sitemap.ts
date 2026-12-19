@@ -3,6 +3,7 @@ import { BRAND } from '@/config/brand';
 import {
   getPublishedBlogPosts,
   getPublishedIndustries,
+  getPublishedJobSlugs,
   getPublishedPortfolio,
   getPublishedProducts,
   getPublishedServices,
@@ -15,12 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || BRAND.website).replace(/\/+$/, '');
   const now = new Date();
 
-  const [services, products, industries, portfolio, posts] = await Promise.all([
+  const [services, products, industries, portfolio, posts, jobSlugs] = await Promise.all([
     getPublishedServices(),
     getPublishedProducts(),
     getPublishedIndustries(),
     getPublishedPortfolio(),
     getPublishedBlogPosts(),
+    getPublishedJobSlugs(),
   ]);
 
   const staticRoutes = [
@@ -85,6 +87,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/blog/${b.slug}`,
       lastModified: b.publishedAt ? new Date(b.publishedAt) : now,
       changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...jobSlugs.map((slug) => ({
+      url: `${siteUrl}/careers/${slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
     ...VERIFIED_CITY_SLUGS.map((c) => ({

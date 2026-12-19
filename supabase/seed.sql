@@ -7,7 +7,8 @@ INSERT INTO public.company_settings (
   company_name, legal_name, tagline, logo_url, logo_png_url,
   email, support_email, phone, whatsapp, website,
   registered_address, corporate_address, country, state, state_code, city, pin_code,
-  gst_registered, default_currency, timezone
+  gst_registered, default_currency, timezone,
+  facebook_url, twitter_url, linkedin_url, instagram_url, youtube_url, github_url
 )
 SELECT
   'Unbroken Technologies',
@@ -29,7 +30,13 @@ SELECT
   '700091',
   FALSE,
   'INR',
-  'Asia/Kolkata'
+  'Asia/Kolkata',
+  'https://www.facebook.com/unbrokentechnologies',
+  'https://x.com/UBTechnologies',
+  'https://www.linkedin.com/company/unbrokentechnologies',
+  'https://www.instagram.com/unbroken_tech',
+  'https://www.youtube.com/@unbrokentechnologies',
+  'https://github.com/UnbrokenTechnologies'
 WHERE NOT EXISTS (SELECT 1 FROM public.company_settings);
 
 INSERT INTO public.site_settings (
@@ -338,20 +345,47 @@ INSERT INTO public.industries (slug, name, tagline, description, challenges, sol
   ('real-estate', 'Real Estate', 'Lead pipelines and property booking management.', 'Property management software, CRM solutions, and lead management systems.', '["Lead leakage across ad channels","Milestone payment tracking"]'::jsonb, '["Automated CRM lead routing","Milestone-based billing schedules"]'::jsonb, 'Building2', FALSE, TRUE, 8)
 ON CONFLICT (slug) DO NOTHING;
 
-INSERT INTO public.technologies (slug, name, category, description, sort_order) VALUES
-  ('nextjs', 'Next.js', 'Frontend', 'React App Router framework with SSR, ISR, and Server Actions.', 1),
-  ('react', 'React', 'Frontend', 'Component architecture for responsive enterprise interfaces.', 2),
-  ('typescript', 'TypeScript', 'Frontend', 'Strict static typing across frontend, APIs, and validation.', 3),
-  ('tailwindcss', 'Tailwind CSS', 'Frontend', 'Utility-first design system with consistent brand tokens.', 4),
-  ('nodejs', 'Node.js', 'Backend', 'High-throughput serverless APIs and PDF/document runtime.', 5),
-  ('postgresql', 'PostgreSQL', 'Database', 'ACID-compliant relational engine with row-level security.', 6),
-  ('supabase', 'Supabase', 'Database', 'Managed Postgres, Auth, Storage, and RLS security.', 7),
-  ('flutter', 'Flutter', 'Mobile', 'Cross-platform native mobile apps from a unified codebase.', 8),
-  ('react-native', 'React Native', 'Mobile', 'Native Android and iOS experiences sharing TypeScript logic.', 9),
-  ('aws', 'AWS', 'Cloud & DevOps', 'Scalable cloud compute, object storage, and networking.', 10),
-  ('docker', 'Docker', 'Cloud & DevOps', 'Consistent containerized builds and deployments.', 11),
-  ('vercel', 'Vercel', 'Cloud & DevOps', 'Global edge network and zero-config Next.js hosting.', 12)
-ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.technologies (slug, name, category, description, logo_url, sort_order) VALUES
+  ('nextjs', 'Next.js', 'Frontend', 'React App Router framework with SSR, ISR, and Server Actions.', '/images/technologies/nextjs.svg', 1),
+  ('react', 'React', 'Frontend', 'Component architecture for responsive enterprise interfaces.', '/images/technologies/react.svg', 2),
+  ('typescript', 'TypeScript', 'Frontend', 'Strict static typing across frontend, APIs, and validation.', '/images/technologies/typescript.svg', 3),
+  ('tailwindcss', 'Tailwind CSS', 'Frontend', 'Utility-first design system with consistent brand tokens.', '/images/technologies/tailwindcss.svg', 4),
+  ('javascript', 'JavaScript ES2024', 'Frontend', 'Interactive browser, edge, and isomorphic application logic.', '/images/technologies/javascript.svg', 5),
+  ('html5', 'HTML5', 'Frontend', 'Semantic accessible document structure for high SEO rankings.', '/images/technologies/html5.svg', 6),
+  ('css3', 'CSS3', 'Frontend', 'Modern grid, flexbox, and hardware-accelerated styling.', '/images/technologies/css3.svg', 7),
+  ('vitejs', 'Vite', 'Frontend', 'Instant module bundling and frontend asset optimization.', '/images/technologies/vitejs.svg', 8),
+  ('figma', 'Figma', 'Frontend', 'Collaborative UI systems and clickable enterprise prototypes.', '/images/technologies/figma.svg', 9),
+  ('nodejs', 'Node.js', 'Backend', 'High-throughput serverless APIs and PDF/document runtime.', '/images/technologies/nodejs.svg', 10),
+  ('nestjs', 'NestJS', 'Backend', 'Modular enterprise TypeScript framework for scalable server architectures.', '/images/technologies/nestjs.svg', 11),
+  ('expressjs', 'Express.js', 'Backend', 'Minimalist, flexible Node.js framework for REST APIs and middleware.', '/images/technologies/express.svg', 12),
+  ('python', 'Python', 'AI & Data', 'Automation workflows, data pipelines, and AI orchestration.', '/images/technologies/python.svg', 13),
+  ('graphql', 'GraphQL', 'Backend', 'Typed schema queries and unified API aggregation.', '/images/technologies/graphql.svg', 14),
+  ('prisma', 'Prisma', 'Backend', 'Type-safe relational schema modeling and query generation.', '/images/technologies/prisma.svg', 15),
+  ('postgresql', 'PostgreSQL', 'Database', 'ACID-compliant relational engine with row-level security.', '/images/technologies/postgresql.svg', 16),
+  ('mongodb', 'MongoDB', 'Database', 'Flexible NoSQL document database for high-throughput operational workloads.', '/images/technologies/mongodb.svg', 17),
+  ('mysql', 'MySQL', 'Database', 'Proven open-source relational database for business applications.', '/images/technologies/mysql.svg', 18),
+  ('supabase', 'Supabase', 'Database', 'Managed Postgres, Auth, Storage, and RLS security.', '/images/technologies/supabase.svg', 19),
+  ('redis', 'Redis', 'Database', 'In-memory caching, queues, and sliding-window rate limiting.', '/images/technologies/redis.svg', 20),
+  ('flutter', 'Flutter', 'Mobile', 'Cross-platform native mobile apps from a unified codebase.', '/images/technologies/flutter.svg', 21),
+  ('dart', 'Dart', 'Mobile', 'Strongly typed language powering high-FPS Flutter interfaces.', '/images/technologies/dart.svg', 22),
+  ('react-native', 'React Native', 'Mobile', 'Native Android and iOS experiences sharing TypeScript logic.', '/images/technologies/react.svg', 23),
+  ('android', 'Android & Kotlin', 'Mobile', 'Native Android applications with modern Jetpack tooling.', '/images/technologies/android.svg', 24),
+  ('ios-swift', 'iOS & Swift', 'Mobile', 'Native Apple applications engineered with Swift & SwiftUI.', '/images/technologies/apple.svg', 25),
+  ('firebase', 'Firebase', 'Mobile', 'Push notifications, mobile analytics, and realtime sync.', '/images/technologies/firebase.svg', 26),
+  ('vercel', 'Vercel', 'Cloud & DevOps', 'Global edge network and zero-config Next.js hosting.', '/images/technologies/vercel.svg', 27),
+  ('aws', 'AWS', 'Cloud & DevOps', 'Scalable cloud compute, object storage, and networking.', '/images/technologies/aws.svg', 28),
+  ('gcp', 'Google Cloud', 'Cloud & DevOps', 'Resilient cloud services, APIs, and Analytics integration.', '/images/technologies/gcp.svg', 29),
+  ('azure', 'Microsoft Azure', 'Cloud & DevOps', 'Enterprise cloud deployments and identity integrations.', '/images/technologies/azure.svg', 30),
+  ('docker', 'Docker', 'Cloud & DevOps', 'Consistent containerized builds and deployments.', '/images/technologies/docker.svg', 31),
+  ('github-actions', 'GitHub Actions', 'Cloud & DevOps', 'Automated linting, testing, and CI/CD release workflows.', '/images/technologies/githubactions.svg', 32),
+  ('cloudflare', 'Cloudflare', 'Security', 'Edge DNS, Turnstile anti-spam verification, and WAF protection.', '/images/technologies/cloudflare.svg', 33),
+  ('linux-nginx', 'Linux & Nginx', 'Cloud & DevOps', 'Hardened reverse proxy routing and container base OS.', '/images/technologies/nginx.svg', 34)
+ON CONFLICT (slug) DO UPDATE SET
+  name = EXCLUDED.name,
+  category = EXCLUDED.category,
+  description = EXCLUDED.description,
+  logo_url = EXCLUDED.logo_url,
+  sort_order = EXCLUDED.sort_order;
 
 -- 11. Verified Portfolio Projects (slugs preserved from unbroken-tech.in sitemap)
 INSERT INTO public.portfolio (slug, title, subtitle, client_name, industry, service_category, summary, challenge, solution, tech_stack, is_featured, is_published, sort_order, meta_title, meta_description) VALUES
@@ -366,14 +400,14 @@ INSERT INTO public.portfolio (slug, title, subtitle, client_name, industry, serv
 ON CONFLICT (slug) DO NOTHING;
 
 -- 12. Verified Clients (from public/clients filenames in reference project)
-INSERT INTO public.clients (name, industry, is_featured, is_published, sort_order) VALUES
-  ('Bandhu Microfinance', 'Finance', TRUE, TRUE, 1),
-  ('Abhi Enterprise', 'Exports & Trade', TRUE, TRUE, 2),
-  ('Sri Ganesh Enterprise', 'Enterprise & Supply', TRUE, TRUE, 3),
-  ('Boma Agric Limited', 'Agribusiness', TRUE, TRUE, 4),
-  ('Intelligent Tracking Limited', 'Logistics', TRUE, TRUE, 5),
-  ('Rydon Shuttle Services', 'Mobility', TRUE, TRUE, 6),
-  ('Zip Solutions Limited', 'Technology', TRUE, TRUE, 7)
+INSERT INTO public.clients (name, industry, logo_url, is_featured, is_published, sort_order) VALUES
+  ('Bandhu Microfinance', 'Finance', '/images/clients/bandhu.png', TRUE, TRUE, 1),
+  ('Abhi Enterprise', 'Exports & Trade', '/images/clients/abhi-enterprise.jpeg', TRUE, TRUE, 2),
+  ('Sri Ganesh Enterprise', 'Enterprise & Supply', '/images/clients/sri-ganesh-enterprise.jpg', TRUE, TRUE, 3),
+  ('Boma Agric Limited', 'Agribusiness', '/images/clients/boma-agric.png', TRUE, TRUE, 4),
+  ('Intelligent Tracking Limited', 'Logistics', '/images/clients/intelligent-tracking.png', TRUE, TRUE, 5),
+  ('Rydon Shuttle Services', 'Mobility', '/images/clients/rydon.png', TRUE, TRUE, 6),
+  ('Zip Solutions Limited', 'Technology', '/images/clients/zip-solutions.png', TRUE, TRUE, 7)
 ON CONFLICT DO NOTHING;
 
 -- 13. Verified FAQs (preserving verified FAQs from home-faqs.ts + practical service FAQs)
@@ -382,7 +416,12 @@ INSERT INTO public.faqs (category, question, answer, page_scope, sort_order) VAL
   ('Products', 'Do you provide CRM Software?', 'Yes. We build and customize CRM software tailored to your lead pipeline, follow-ups, quotation workflow, and customer ledger.', 'home', 2),
   ('Services', 'Do you develop Mobile Apps?', 'Yes. Both Android and iOS applications are available using cross-platform or native architectures depending on your requirements.', 'home', 3),
   ('Quotations & Timeline', 'How do quotations, timelines, and payment milestones work?', 'Every project begins with a scoped quotation valid for 7 days, a typical initial delivery timeline of 45 days for standard builds, and transparent milestone billing (50% advance, 30% second milestone, 20% final delivery).', 'home', 4),
-  ('Support', 'Do you offer ongoing maintenance and post-launch support?', 'Yes. We offer scoped annual maintenance contracts (AMC), cloud monitoring, security updates, and iterative feature enhancements after launch.', 'home', 5)
+  ('Support', 'Do you offer ongoing maintenance and post-launch support?', 'Yes. We offer scoped annual maintenance contracts (AMC), cloud monitoring, security updates, and iterative feature enhancements after launch.', 'home', 5),
+  ('Products', 'Can your ERP, HRMS, or billing software be customized for our workflow?', 'Yes. Every Unbroken Technologies software platform—including ERP, CRM, HRMS, Payroll, Inventory, and POS Billing—can be tailored to match your approval flows, GST or non-GST tax rules, role permissions, and reporting formats.', 'home', 6),
+  ('Engineering & Security', 'How do you handle data security, role permissions, and backups?', 'We implement role-based access control (RBAC), PostgreSQL Row Level Security (RLS), private storage with time-limited signed URLs for financial documents, audit logs, and structured backup procedures.', 'home', 7),
+  ('Delivery & Ownership', 'Do we receive documentation, training, and full system handover?', 'Yes. Every completed engagement includes system documentation, team onboarding sessions, administrative handover, and ongoing technical support options.', 'home', 8),
+  ('Website & SEO', 'Do your websites include technical SEO, mobile responsiveness, and analytics?', 'Yes. Corporate websites and portals are built with responsive mobile-first layouts, clean URLs, Open Graph and Schema.org metadata, dynamic XML sitemaps, and optional GA4 or GTM integration.', 'home', 9),
+  ('Company', 'Where is Unbroken Technologies located and do you serve remote clients?', 'Our Corporate Office is at Globsyn Crystal Building, EP Block, Salt Lake City, Kolkata 700091 and our Registered Office is at Adalpur, Mohanpur, Medinipur(W) 721436, West Bengal. We collaborate seamlessly with clients across India and worldwide.', 'home', 10)
 ON CONFLICT DO NOTHING;
 
 -- 14. Legal Pages & City SEO Pages
@@ -422,44 +461,68 @@ INSERT INTO public.authors (name, role, bio)
 SELECT 'Unbroken Editorial Team', 'Engineering & Architecture', 'Insights from the engineering and solutions architecture team at Unbroken Technologies.'
 WHERE NOT EXISTS (SELECT 1 FROM public.authors);
 
-INSERT INTO public.blog_posts (slug, title, excerpt, content_html, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
+INSERT INTO public.blog_posts (slug, title, excerpt, content_html, cover_image_url, tags, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
 SELECT
   'erp-vs-crm',
   'ERP vs CRM: Which Enterprise System Should Your Business Prioritize First?',
   'Understand the operational differences between ERP and CRM software, how they complement each other, and how growing companies plan phased adoption.',
-  '<h2>Understanding CRM and ERP</h2><p>A Customer Relationship Management (CRM) system governs everything before and around a sale: lead capture, follow-ups, quotations, and customer communication. An Enterprise Resource Planning (ERP) system governs execution after the sale: invoicing, inventory, procurement, projects, and financial ledgers.</p><h2>When to Start With CRM vs. ERP</h2><p>If your team loses track of enquiries or struggles with quotation turnaround, start with CRM. If billing, stock reconciliation, and multi-department reporting are your primary bottlenecks, prioritize ERP—or deploy an integrated platform connecting both.</p>',
+  '<h2>Understanding CRM and ERP in Growing Businesses</h2><p>As companies move past early spreadsheets, leadership frequently faces a pivotal software decision: should we invest first in a <strong>Customer Relationship Management (CRM)</strong> platform or an <strong>Enterprise Resource Planning (ERP)</strong> system? Although both systems store customer details, they govern fundamentally different stages of business execution.</p><p>A <strong>CRM</strong> focuses on everything leading up to and nurturing customer acquisition—capturing website enquiries, tracking UTM sources, scheduling follow-up calls, preparing detailed quotations, and monitoring pipeline conversion. By contrast, an <strong>ERP</strong> governs operational and financial execution after an order is confirmed—generating sequential invoices, managing HSN/SAC tax rules, controlling warehouse inventory, logging expenses, tracking project milestones, and reconciling payments.</p><h3>What Problems Does a Dedicated CRM Solve?</h3><ul><li><strong>Lead Leakage Across Channels:</strong> Centralizes enquiries from website contact forms, quote requests, demo bookings, WhatsApp, and referrals into one searchable pipeline.</li><li><strong>Slow Quotation Turnaround:</strong> Lets sales teams pick saved items from a service master, apply milestone schedules (such as 50% advance, 30% second milestone, 20% final), and send branded A4 PDFs rapidly.</li><li><strong>Missed Follow-Ups:</strong> Assigns clear ownership, priority levels, activity timelines, and reminder schedules to every prospect.</li></ul><h3>What Problems Does an ERP Solve?</h3><ul><li><strong>Billing &amp; Statutory Accuracy:</strong> Ensures issued invoices receive atomic financial-year numbers and preserve tax snapshots without silent edits.</li><li><strong>Receivables &amp; Outstanding Visibility:</strong> Tracks partial payments, advance allocations, credit notes, and invoice ageing buckets (Not Due through 90+ Days).</li><li><strong>Multi-Department Coordination:</strong> Connects sales orders directly to project tasks, inventory stock alerts, vendor expenses, and role-based executive dashboards.</li></ul><h2>Why Integrating Quotation-to-Invoice Workflows Matters</h2><p>The highest operational ROI happens when CRM and ERP share one normalized PostgreSQL foundation. Instead of copying line items manually from an accepted proposal into accounting software, one-click <strong>quotation-to-invoice conversion</strong> copies customer addresses, pricing, discounts, and milestone percentages idempotently while preventing duplicate over-billing.</p><h2>Phased Adoption Checklist for Indian Enterprises</h2><p>Before selecting software, audit where delays hurt cashflow most today: lost prospects (start with CRM) or billing, tax, and inventory reconciliation bottlenecks (start with ERP). Even better, adopt a modular single-company platform without per-user SaaS subscription fees so your team can activate CRM first and layer full ERP, HR, and project reporting cleanly on the same database.</p>',
+  '/og/blog/erp-vs-crm',
+  '["ERP Software","CRM Software","Digital Transformation","GST Invoicing","Business Automation"]'::jsonb,
   (SELECT id FROM public.blog_categories WHERE slug = 'enterprise-erp-crm' LIMIT 1),
   (SELECT id FROM public.authors LIMIT 1),
-  5, TRUE, TRUE, '2026-07-10T09:00:00Z',
+  6, TRUE, TRUE, '2026-07-10T09:00:00Z',
   'ERP vs CRM: Choosing the Right Enterprise System | Unbroken Technologies',
-  'Compare ERP vs CRM software and learn how growing businesses unify sales pipelines, invoicing, and operations.'
-WHERE NOT EXISTS (SELECT 1 FROM public.blog_posts WHERE slug = 'erp-vs-crm');
+  'Compare ERP vs CRM software and learn how growing Indian and global businesses unify sales pipelines, quotations, invoicing, inventory, and operations.'
+ON CONFLICT (slug) DO UPDATE SET
+  content_html = EXCLUDED.content_html,
+  cover_image_url = EXCLUDED.cover_image_url,
+  tags = EXCLUDED.tags,
+  reading_time_minutes = EXCLUDED.reading_time_minutes,
+  meta_title = EXCLUDED.meta_title,
+  meta_description = EXCLUDED.meta_description;
 
-INSERT INTO public.blog_posts (slug, title, excerpt, content_html, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
+INSERT INTO public.blog_posts (slug, title, excerpt, content_html, cover_image_url, tags, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
 SELECT
   'building-scalable-react-applications',
   'Architecting High-Performance Next.js & React Applications for Enterprise Teams',
   'Key architectural patterns—Server Components, strict TypeScript boundaries, decimal-safe math, and edge caching—that keep enterprise web apps fast.',
-  '<h2>Server-First Rendering & Bundle Discipline</h2><p>Separating public marketing surfaces from heavy administrative charts and PDF renderers ensures sub-second page loads while preserving rich internal workflows.</p><h2>Transactional Data Integrity</h2><p>Enterprise frontends must always defer monetary totals, sequential document numbering, and role enforcement to server-side validation and database transactions.</p>',
+  '<h2>Server-First Rendering &amp; Bundle Discipline</h2><p>Modern corporate platforms often serve two very different audiences in one codebase: prospective buyers browsing public marketing pages, and internal staff managing heavy dashboards, tables, charts, and PDF exports. Without strict bundle separation, public visitors end up downloading hundreds of kilobytes of admin JavaScript—hurting <strong>Largest Contentful Paint (LCP)</strong> and <strong>Total Blocking Time (TBT)</strong>.</p><p>By defaulting public routes to <strong>React Server Components</strong> inside Next.js App Router and isolating client-heavy libraries (such as Recharts, TanStack Table, and React PDF) strictly to authenticated admin routes and Node.js API handlers, corporate pages remain under sub-second interaction thresholds while scoring 95+ on PageSpeed Insights.</p><h3>Core Performance Rules We Follow</h3><ul><li><strong>Local Variable Fonts &amp; Static SVG Marks:</strong> Preload fonts via <code>next/font/local</code> and serve crisp technology SVGs locally to eliminate external render-blocking requests and layout shifts (CLS &lt; 0.1).</li><li><strong>Scoped Dynamic Imports:</strong> Load rich charts and rich-text editors only when authenticated staff open those specific views.</li><li><strong>Clean Cache Revalidation:</strong> Pair fast CMS reads with explicit path revalidation whenever content or SEO metadata updates in admin.</li></ul><h2>Transactional Data Integrity &amp; Security Boundaries</h2><p>In business software, visual polish means nothing if numbers drift or authorization can be bypassed. Every production mutation in a TypeScript + PostgreSQL stack should follow defense-in-depth:</p><ul><li><strong>Zod Input Validation:</strong> Parse and constrain all request payloads strictly on the server before database writes.</li><li><strong>Decimal-Safe Monetary Arithmetic:</strong> Represent currency calculations cleanly without raw floating-point inaccuracies, preserving tax-inclusive, tax-exclusive, CGST/SGST, and IGST breakdowns.</li><li><strong>Multi-Layer RBAC:</strong> Enforce permissions in UI navigation, Server Actions, API Route Handlers, and database Row Level Security (RLS).</li></ul><h2>Long-Term Maintainability</h2><p>Shared validation schemas, centralized brand configuration, version-controlled SQL migrations, and automated Vitest financial test suites allow engineering teams to ship new modules rapidly without breaking issued invoices, ledgers, or SEO routes.</p>',
+  '/og/blog/building-scalable-react-applications',
+  '["Next.js","React","TypeScript","Core Web Vitals","Enterprise Architecture"]'::jsonb,
   (SELECT id FROM public.blog_categories WHERE slug = 'software-engineering' LIMIT 1),
   (SELECT id FROM public.authors LIMIT 1),
-  6, TRUE, TRUE, '2026-01-20T09:00:00Z',
+  7, TRUE, TRUE, '2026-01-20T09:00:00Z',
   'Building Scalable React & Next.js Applications | Unbroken Technologies',
-  'Best practices for enterprise React and Next.js architecture, bundle splitting, and Core Web Vitals.'
-WHERE NOT EXISTS (SELECT 1 FROM public.blog_posts WHERE slug = 'building-scalable-react-applications');
+  'Practical enterprise patterns for Next.js App Router, React Server Components, Core Web Vitals optimization, RBAC enforcement, and transactional integrity.'
+ON CONFLICT (slug) DO UPDATE SET
+  content_html = EXCLUDED.content_html,
+  cover_image_url = EXCLUDED.cover_image_url,
+  tags = EXCLUDED.tags,
+  reading_time_minutes = EXCLUDED.reading_time_minutes,
+  meta_title = EXCLUDED.meta_title,
+  meta_description = EXCLUDED.meta_description;
 
-INSERT INTO public.blog_posts (slug, title, excerpt, content_html, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
+INSERT INTO public.blog_posts (slug, title, excerpt, content_html, cover_image_url, tags, category_id, author_id, reading_time_minutes, is_featured, is_published, published_at, meta_title, meta_description)
 SELECT
   'cloud-migration-strategies-2024',
   'Practical Cloud Migration Strategies for Growing Businesses',
   'How to evaluate workloads, plan database cutovers, establish backup verification, and control cloud operating costs.',
-  '<h2>Start With Workload Inventory</h2><p>Every successful cloud migration starts with mapping application dependencies, database sizes, recovery time objectives, and compliance boundaries before selecting hosting tiers.</p><h2>Rollback and Cost Governance</h2><p>Staging rehearsals, automated backups, and budget alerts protect production reliability from day one.</p>',
+  '<h2>Start With a Complete Workload &amp; Dependency Inventory</h2><p>Successful cloud migrations begin long before provisioning servers. Growing organizations often accumulate legacy desktop billing tools, scattered file shares, and ad-hoc databases. Lifting fragile setups directly into expensive always-on virtual machines rarely improves reliability or cost.</p><p>Instead, start by documenting four foundations: relational data workflows, unstructured file attachments (PDFs, images, resumes), scheduled background jobs (overdue invoice checks, email retries), and compliance/access boundaries.</p><h3>Key Architectural Choices During Migration</h3><ul><li><strong>Managed PostgreSQL With Versioned Migrations:</strong> Keep schemas, functions, indexes, and Row Level Security policies in clean, repeatable SQL migrations rather than manual dashboard edits.</li><li><strong>Separate Public Media From Private Business Files:</strong> Serve brand imagery and brochures from CDN-backed public buckets, while locking quotations, invoices, customer KYC files, and payment proofs inside private buckets using short-lived signed URLs.</li><li><strong>Serverless Runtimes &amp; Durable Job Queues:</strong> Replace fragile background daemons with database-backed job tables and authenticated serverless cron triggers.</li></ul><h2>Cutover Rehearsals, Rollback &amp; Backup Governance</h2><p>Never treat production cutover as the first test of a migration script. Rehearse schema transitions, storage policy checks, and environment variable validation on a clean independent project first. Maintain automated daily snapshots alongside exportable JSON/CSV backups and documented restore steps so leadership retains full control over business continuity.</p><h2>Controlling Ongoing Cloud Costs</h2><p>By pairing pay-as-you-scale serverless Next.js hosting with properly indexed PostgreSQL queries and minimal idle compute, SMEs gain enterprise availability and global edge performance without unpredictable fixed VPS maintenance overhead.</p>',
+  '/og/blog/cloud-migration-strategies-2024',
+  '["Cloud Migration","AWS & Vercel","PostgreSQL","Backup & Recovery","DevOps"]'::jsonb,
   (SELECT id FROM public.blog_categories WHERE slug = 'ai-cloud' LIMIT 1),
   (SELECT id FROM public.authors LIMIT 1),
-  5, FALSE, TRUE, '2026-01-20T09:00:00Z',
+  6, FALSE, TRUE, '2026-01-20T09:00:00Z',
   'Practical Cloud Migration Strategies | Unbroken Technologies',
-  'Plan secure, cost-effective cloud migrations with rollback runbooks and tested backups.'
-WHERE NOT EXISTS (SELECT 1 FROM public.blog_posts WHERE slug = 'cloud-migration-strategies-2024');
+  'Plan secure, cost-effective cloud migrations with workload audits, relational database cutovers, private object storage, and tested backup recovery runbooks.'
+ON CONFLICT (slug) DO UPDATE SET
+  content_html = EXCLUDED.content_html,
+  cover_image_url = EXCLUDED.cover_image_url,
+  tags = EXCLUDED.tags,
+  reading_time_minutes = EXCLUDED.reading_time_minutes,
+  meta_title = EXCLUDED.meta_title,
+  meta_description = EXCLUDED.meta_description;
 
 -- 17. Default CMS Navigation Menus
 INSERT INTO public.navigation_menus (code, name, description) VALUES

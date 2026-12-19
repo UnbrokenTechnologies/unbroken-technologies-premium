@@ -5,18 +5,40 @@ import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { getPublishedPortfolio } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Case Studies',
-  description: 'Architecture and business case studies across retail POS, microfinance, exports, logistics, and finance.',
-  alternates: { canonical: '/case-studies' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/case-studies',
+    title: 'Case Studies',
+    description:
+      'Architecture and business case studies across retail POS, microfinance, exports, logistics, and finance.',
+    keywords: ['Software Case Studies', 'Enterprise Architecture', 'Retail POS', 'Microfinance Software'],
+  });
+}
 
 export default async function CaseStudiesPage() {
   const projects = await getPublishedPortfolio();
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Enterprise Case Studies — Unbroken Technologies',
+            description:
+              'Architecture and business case studies across retail POS, microfinance, exports, logistics, and finance.',
+            path: '/case-studies',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Case Studies', path: '/case-studies' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Architecture & Outcomes"
         title="Enterprise Case Studies"

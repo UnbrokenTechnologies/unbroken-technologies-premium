@@ -4,12 +4,24 @@ import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Enterprise Solutions',
-  description: 'End-to-end digital transformation, ERP modernization, cloud migration, and workflow automation solutions.',
-  alternates: { canonical: '/solutions' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/solutions',
+    title: 'Enterprise Solutions',
+    description:
+      'End-to-end digital transformation, ERP modernization, cloud migration, and workflow automation solutions.',
+    keywords: [
+      'Digital Transformation Solutions',
+      'ERP Modernization',
+      'Workflow Automation',
+      'Cloud Migration India',
+    ],
+  });
+}
 
 const solutionTracks = [
   {
@@ -41,6 +53,21 @@ const solutionTracks = [
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Enterprise Digital Transformation Solutions',
+            description:
+              'End-to-end digital transformation, ERP modernization, cloud migration, and workflow automation solutions.',
+            path: '/solutions',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Solutions', path: '/solutions' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Integrated Solutions"
         title="Business-First Digital Transformation Solutions"

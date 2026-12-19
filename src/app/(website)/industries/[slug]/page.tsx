@@ -6,6 +6,9 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
 import { getPublishedIndustries } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 export async function generateMetadata({
   params,
@@ -16,11 +19,16 @@ export async function generateMetadata({
   const industries = await getPublishedIndustries();
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) return { title: 'Industry Not Found' };
-  return {
+  return buildPageMetadata({
+    path: `/industries/${ind.slug}`,
     title: `${ind.name} Software Solutions`,
     description: ind.description,
-    alternates: { canonical: `/industries/${ind.slug}` },
-  };
+    keywords: [
+      `${ind.name} Software`,
+      `${ind.name} ERP CRM`,
+      `${ind.name} Digital Transformation`,
+    ],
+  });
 }
 
 export default async function IndustryDetailPage({
@@ -35,6 +43,21 @@ export default async function IndustryDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildServiceJsonLd({
+            title: `${ind.name} Software & Digital Transformation`,
+            description: ind.description,
+            category: `${ind.name} Solutions`,
+            slug: ind.slug,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Industries', path: '/industries' },
+            { name: ind.name, path: `/industries/${ind.slug}` },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Industry Solutions"
         title={`${ind.name} Software & Digital Transformation`}

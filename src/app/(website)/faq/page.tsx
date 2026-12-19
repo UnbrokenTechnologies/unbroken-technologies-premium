@@ -5,17 +5,33 @@ import { PageBanner } from '@/components/website/PageBanner';
 import { HomeFaqAccordion } from '@/components/website/HomeSections';
 import { Button } from '@/components/ui/button';
 import { getPublishedFaqs } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions',
-  description: 'Answers about Unbroken Technologies services, ERP/CRM products, quotations, timelines, and technical support.',
-  alternates: { canonical: '/faq' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/faq',
+    title: 'Frequently Asked Questions',
+    description:
+      'Answers about Unbroken Technologies services, ERP/CRM products, quotations, timelines, and technical support.',
+    keywords: ['Software Development FAQ', 'ERP Pricing FAQ', 'Unbroken Technologies Questions'],
+  });
+}
 
 export default async function FaqPage() {
   const faqs = await getPublishedFaqs('home');
   return (
     <>
+      <JsonLd
+        data={[
+          buildFaqJsonLd(faqs),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'FAQ', path: '/faq' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Help & Clarity"
         title="Frequently Asked Questions"

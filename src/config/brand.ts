@@ -16,6 +16,14 @@ export const BRAND = {
     saturday: 'Saturday: 9:00 AM – 5:00 PM IST',
     sunday: 'Sunday: Closed',
   },
+  socials: {
+    facebook: 'https://www.facebook.com/unbrokentechnologies',
+    twitter: 'https://x.com/UBTechnologies',
+    linkedin: 'https://www.linkedin.com/company/unbrokentechnologies',
+    instagram: 'https://www.instagram.com/unbroken_tech',
+    youtube: 'https://www.youtube.com/@unbrokentechnologies',
+    github: 'https://github.com/UnbrokenTechnologies',
+  },
   logoWebp: '/branding/unbroken-technologies.webp',
   logoPng: '/branding/unbroken-technologies.png',
   colors: {

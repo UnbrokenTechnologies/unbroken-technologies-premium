@@ -29,6 +29,15 @@ export const metadata: Metadata = {
   },
   description:
     'Unbroken Technologies helps businesses transform their operations through custom software, ERP, CRM, web applications, mobile apps, cloud solutions, and intelligent digital experiences.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/branding/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/branding/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/branding/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -40,12 +49,14 @@ export const metadata: Metadata = {
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
       'Custom software development, enterprise ERP & CRM products, web applications, mobile apps, and cloud engineering.',
+    images: [{ url: '/branding/unbroken-technologies-mark.png', alt: BRAND.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
       'Custom software development, enterprise ERP & CRM products, web applications, and digital transformation.',
+    images: ['/branding/unbroken-technologies-mark.png'],
   },
 };
 

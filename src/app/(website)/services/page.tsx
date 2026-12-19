@@ -6,19 +6,47 @@ import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getPublishedServices } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description:
-    'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
-  alternates: { canonical: '/services' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/services',
+    title: 'Services',
+    description:
+      'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
+    keywords: [
+      'Website Development',
+      'Custom Software Development',
+      'Mobile Application Development',
+      'ERP Development',
+      'CRM Development',
+      'Cloud Solutions',
+    ],
+  });
+}
 
 export default async function ServicesPage() {
   const services = await getPublishedServices();
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Software & Digital Transformation Services',
+            description:
+              'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
+            path: '/services',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Engineering Capabilities"
         title="Software & Digital Transformation Services"

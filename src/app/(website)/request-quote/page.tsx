@@ -3,12 +3,19 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/website/PageBanner';
 import { EnquiryForm } from '@/components/website/EnquiryForm';
 import { getPublishedProducts, getPublishedServices } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Request a Quote',
-  description: 'Request a detailed software development or product implementation quotation from Unbroken Technologies.',
-  alternates: { canonical: '/request-quote' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/request-quote',
+    title: 'Request a Quote',
+    description:
+      'Request a detailed software development or product implementation quotation from Unbroken Technologies.',
+    keywords: ['Software Quotation Request', 'ERP Software Quote India', 'Custom Website Estimate'],
+  });
+}
 
 export default async function RequestQuotePage({
   searchParams,
@@ -21,6 +28,21 @@ export default async function RequestQuotePage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'Request a Software Quotation — Unbroken Technologies',
+            description:
+              'Request a detailed software development or product implementation quotation from Unbroken Technologies.',
+            path: '/request-quote',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Request a Quote', path: '/request-quote' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="Project Estimation"
         title="Request a Detailed Quotation"

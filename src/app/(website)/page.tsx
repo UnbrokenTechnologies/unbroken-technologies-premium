@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
@@ -24,10 +25,15 @@ import {
   Star,
   Calendar,
 } from 'lucide-react';
-import { BRAND } from '@/config/brand';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { HeroVisualization } from '@/components/website/HeroVisualization';
+import { ClientLogoMarquee } from '@/components/website/ClientLogoMarquee';
+import {
+  HeroTextEntrance,
+  RevealBlock,
+  RevealItem,
+} from '@/components/website/MotionReveal';
 import {
   HomeFaqAccordion,
   InteractiveProductShowcase,
@@ -43,15 +49,26 @@ import {
   getPublishedServices,
   getPublishedTestimonials,
 } from '@/lib/cms/queries';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildFaqJsonLd, buildWebSiteJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Unbroken Technologies | Technology That Moves Business Forward',
-  description:
-    'Unbroken Technologies helps businesses transform their operations through custom software, enterprise solutions, ERP, CRM, web applications, and intelligent digital experiences.',
-  alternates: {
-    canonical: '/',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/',
+    title: 'Unbroken Technologies',
+    absoluteTitle: 'Unbroken Technologies | Technology That Moves Business Forward',
+    description:
+      'Unbroken Technologies helps businesses transform their operations through custom software, enterprise solutions, ERP, CRM, web applications, and intelligent digital experiences.',
+    keywords: [
+      'Unbroken Technologies',
+      'Software Development Company Kolkata',
+      'Custom Software Development India',
+      'Enterprise ERP CRM Software',
+      'Web Application Development',
+    ],
+  });
+}
 
 const industryIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   HeartPulse,
@@ -125,31 +142,11 @@ export default async function HomePage() {
       getPublishedFaqs('home'),
     ]);
 
-  const orgJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: BRAND.name,
-    url: BRAND.website,
-    logo: `${BRAND.website}${BRAND.logoPng}`,
-    email: BRAND.email,
-    telephone: BRAND.phone,
-    foundingDate: '2015',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Globsyn Crystal Building, EP Block, Salt Lake City',
-      addressLocality: 'Kolkata',
-      addressRegion: 'WB',
-      postalCode: '700091',
-      addressCountry: 'IN',
-    },
-  };
+  const faqJsonLd = buildFaqJsonLd(faqs);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-      />
+      <JsonLd data={[...buildWebSiteJsonLd(), faqJsonLd]} />
 
       {/* SECTION 1: HERO */}
       <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-28 text-white">
@@ -160,7 +157,7 @@ export default async function HomePage() {
         />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-6">
+            <HeroTextEntrance className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
                 TECHNOLOGY • INNOVATION • TRANSFORMATION
               </div>
@@ -200,7 +197,7 @@ export default async function HomePage() {
                   <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Kolkata &amp; Global Delivery
                 </span>
               </div>
-            </div>
+            </HeroTextEntrance>
 
             <div className="lg:col-span-6">
               <HeroVisualization />
@@ -212,26 +209,12 @@ export default async function HomePage() {
       {/* SECTION 2: TRUST AND TECHNOLOGY */}
       {clients.length > 0 && (
         <section className="border-b border-surface-border bg-surface-light py-10">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <RevealBlock y={14} className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-body">
               Trusted Across Finance, Logistics, Agribusiness &amp; Enterprise Operations
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-              {clients.map((client) => (
-                <div
-                  key={client.name}
-                  className="flex flex-col items-center justify-center rounded-xl border border-surface-border bg-white px-4 py-3 text-center shadow-enterprise-sm"
-                >
-                  <span className="font-heading text-xs font-bold text-ink-heading">
-                    {client.name}
-                  </span>
-                  {client.industry && (
-                    <span className="mt-0.5 text-[11px] text-ink-body">{client.industry}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+            <ClientLogoMarquee clients={clients} />
+          </RevealBlock>
         </section>
       )}
 
@@ -239,7 +222,7 @@ export default async function HomePage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <RevealBlock direction="right" y={18} className="lg:col-span-6 space-y-5">
               <Badge variant="brand">About Unbroken Technologies</Badge>
               <h2 className="font-heading text-3xl font-extrabold tracking-tight text-ink-heading sm:text-4xl">
                 Your Technology Partner for{' '}
@@ -266,7 +249,7 @@ export default async function HomePage() {
                   <Link href="/book-consultation">Book a Consultation</Link>
                 </Button>
               </div>
-            </div>
+            </RevealBlock>
 
             <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
               {[
@@ -274,16 +257,18 @@ export default async function HomePage() {
                 { label: 'Core Focus', value: 'B2B & Enterprise', sub: 'Custom ERP, CRM, web portals & mobile systems' },
                 { label: 'Architecture', value: 'Cloud-Native', sub: 'PostgreSQL, Next.js, TypeScript & modern APIs' },
                 { label: 'Engagement', value: 'End-to-End', sub: 'Discovery, build, QA, deployment & SLA support' },
-              ].map((card) => (
-                <div key={card.label} className="enterprise-card enterprise-card-hover p-6">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
-                    {card.label}
+              ].map((card, idx) => (
+                <RevealItem key={card.label} index={idx}>
+                  <div className="enterprise-card enterprise-card-hover h-full p-6">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
+                      {card.label}
+                    </div>
+                    <div className="mt-2 font-heading text-2xl font-extrabold text-ink-heading">
+                      {card.value}
+                    </div>
+                    <p className="mt-1.5 text-sm text-ink-body">{card.sub}</p>
                   </div>
-                  <div className="mt-2 font-heading text-2xl font-extrabold text-ink-heading">
-                    {card.value}
-                  </div>
-                  <p className="mt-1.5 text-sm text-ink-body">{card.sub}</p>
-                </div>
+                </RevealItem>
               ))}
             </div>
           </div>
@@ -294,7 +279,7 @@ export default async function HomePage() {
       {services.length > 0 && (
         <section className="bg-surface-light py-20 lg:py-24 border-y border-surface-border">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <Badge variant="brand">Engineering &amp; Consulting</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
@@ -310,51 +295,42 @@ export default async function HomePage() {
                   All Services <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </div>
+            </RevealBlock>
 
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
-              {services.slice(0, 8).map((service, idx) => {
-                const spanClass =
-                  idx === 0 || idx === 3
-                    ? 'lg:col-span-6'
-                    : idx < 4
-                    ? 'lg:col-span-3'
-                    : 'lg:col-span-3';
-                return (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {services.slice(0, 8).map((service, idx) => (
+                <RevealItem key={service.slug} index={idx} stagger={0.05}>
                   <Link
-                    key={service.slug}
                     href={`/services/${service.slug}`}
-                    className={`group enterprise-card enterprise-card-hover flex flex-col justify-between p-6 ${spanClass}`}
+                    className="group enterprise-card enterprise-card-hover h-full flex flex-col justify-between p-6"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-royal truncate">
                           {service.category}
                         </span>
-                        <ArrowRight className="h-4 w-4 text-ink-body/40 transition-transform group-hover:translate-x-1 group-hover:text-brand-cyan" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-ink-body/40 transition-transform group-hover:translate-x-1 group-hover:text-brand-cyan" />
                       </div>
-                      <h3 className="mt-3 font-heading text-xl font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                      <h3 className="mt-3 font-heading text-lg font-bold text-ink-heading line-clamp-2 min-h-[3.5rem] group-hover:text-brand-royal transition-colors">
                         {service.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                      <p className="mt-2 text-sm leading-relaxed text-ink-body line-clamp-3">
                         {service.tagline || service.description}
                       </p>
                     </div>
-                    {service.features.length > 0 && (
-                      <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
-                        {service.technologies.slice(0, 3).map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                    <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
+                      {service.technologies.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body whitespace-nowrap"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </Link>
-                );
-              })}
+                </RevealItem>
+              ))}
             </div>
           </div>
         </section>
@@ -364,7 +340,7 @@ export default async function HomePage() {
       {products.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <Badge variant="purple">Business Software Suite</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
@@ -379,9 +355,11 @@ export default async function HomePage() {
                   Explore All Products <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </div>
+            </RevealBlock>
 
-            <InteractiveProductShowcase products={products} />
+            <RevealBlock delay={0.08}>
+              <InteractiveProductShowcase products={products} />
+            </RevealBlock>
           </div>
         </section>
       )}
@@ -390,7 +368,7 @@ export default async function HomePage() {
       {industries.length > 0 && (
         <section className="bg-navy-deep py-20 lg:py-24 text-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
                   Domain Expertise
@@ -409,25 +387,26 @@ export default async function HomePage() {
               >
                 <Link href="/industries">View All Industries</Link>
               </Button>
-            </div>
+            </RevealBlock>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {industries.map((ind) => {
+              {industries.map((ind, idx) => {
                 const IconComp = industryIconMap[ind.iconName] || Building2;
                 return (
-                  <Link
-                    key={ind.slug}
-                    href={`/industries/${ind.slug}`}
-                    className="group rounded-2xl border border-white/10 bg-navy-dark/90 p-6 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/50"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/15 text-brand-cyan">
-                      <IconComp className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-white group-hover:text-brand-cyan transition-colors">
-                      {ind.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-400 leading-relaxed">{ind.description}</p>
-                  </Link>
+                  <RevealItem key={ind.slug} index={idx} stagger={0.05}>
+                    <Link
+                      href={`/industries/${ind.slug}`}
+                      className="group block h-full rounded-2xl border border-white/10 bg-navy-dark/90 p-6 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/50"
+                    >
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/15 text-brand-cyan">
+                        <IconComp className="h-5 w-5" />
+                      </div>
+                      <h3 className="mt-4 font-heading text-lg font-bold text-white group-hover:text-brand-cyan transition-colors">
+                        {ind.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-400 leading-relaxed">{ind.description}</p>
+                    </Link>
+                  </RevealItem>
                 );
               })}
             </div>
@@ -438,24 +417,26 @@ export default async function HomePage() {
       {/* SECTION 7: WHY CHOOSE US */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center mb-14">
+          <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
             <Badge variant="brand">Why Unbroken Technologies</Badge>
             <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
               Built for Longevity, Security &amp; Clarity
             </h2>
-          </div>
+          </RevealBlock>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChooseUsPillars.map((pillar) => (
-              <div key={pillar.title} className="enterprise-card enterprise-card-hover p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-cyan/15 to-brand-purple/15 text-brand-royal">
-                  <pillar.icon className="h-5 w-5" />
+            {whyChooseUsPillars.map((pillar, idx) => (
+              <RevealItem key={pillar.title} index={idx} stagger={0.05}>
+                <div className="enterprise-card enterprise-card-hover h-full p-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-cyan/15 to-brand-purple/15 text-brand-royal">
+                    <pillar.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 font-heading text-base font-bold text-ink-heading">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-ink-body leading-relaxed">{pillar.description}</p>
                 </div>
-                <h3 className="mt-4 font-heading text-base font-bold text-ink-heading">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm text-ink-body leading-relaxed">{pillar.description}</p>
-              </div>
+              </RevealItem>
             ))}
           </div>
         </div>
@@ -465,7 +446,7 @@ export default async function HomePage() {
       {portfolio.length > 0 && (
         <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <Badge variant="brand">Featured Work</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
@@ -480,38 +461,62 @@ export default async function HomePage() {
                   View Full Portfolio <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </div>
+            </RevealBlock>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {portfolio.slice(0, 4).map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline">{project.industry}</Badge>
-                      <ArrowRight className="h-4 w-4 text-ink-body/40 group-hover:translate-x-1 group-hover:text-brand-cyan transition-transform" />
+              {portfolio.slice(0, 4).map((project, idx) => (
+                <RevealItem key={project.slug} index={idx} stagger={0.07}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="group enterprise-card enterprise-card-hover h-full overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-surface-border bg-navy-deep">
+                        <Image
+                          src={project.coverImageUrl || `/og/project/${project.slug}`}
+                          alt={project.title}
+                          width={640}
+                          height={360}
+                          unoptimized
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        {project.clientLogoUrl && (
+                          <div className="absolute bottom-2.5 left-2.5 rounded-lg bg-white/95 px-2 py-1 shadow-sm">
+                            <Image
+                              src={project.clientLogoUrl}
+                              alt={project.clientName}
+                              width={72}
+                              height={24}
+                              className="h-5 w-auto object-contain"
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-6 pb-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="outline">{project.industry}</Badge>
+                          <ArrowRight className="h-4 w-4 text-ink-body/40 group-hover:translate-x-1 group-hover:text-brand-cyan transition-transform" />
+                        </div>
+                        <h3 className="mt-3 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-ink-body leading-relaxed line-clamp-3">
+                          {project.summary}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-ink-body leading-relaxed line-clamp-3">
-                      {project.summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
-                    {project.techStack.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
+                    <div className="m-6 mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-surface-border">
+                      {project.techStack.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md bg-surface-light px-2 py-0.5 text-[11px] font-medium text-ink-body"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </Link>
+                </RevealItem>
               ))}
             </div>
           </div>
@@ -521,7 +526,7 @@ export default async function HomePage() {
       {/* SECTION 9: DEVELOPMENT PROCESS */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center mb-14">
+          <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
             <Badge variant="purple">How We Deliver</Badge>
             <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
               Structured Engineering Process
@@ -529,22 +534,66 @@ export default async function HomePage() {
             <p className="mt-3 text-base text-ink-body">
               Seven disciplined stages from requirements discovery to post-launch support.
             </p>
-          </div>
+          </RevealBlock>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
-            {processSteps.map((item) => (
-              <div key={item.step} className="enterprise-card p-5 flex flex-col justify-between">
-                <div>
-                  <span className="font-heading text-xs font-extrabold tracking-widest text-brand-cyan">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-2 font-heading text-base font-bold text-ink-heading">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-ink-body leading-relaxed">{item.desc}</p>
+          <div className="process-wave-group relative pt-2 pb-3">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1400 120"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-4 top-1/2 hidden h-28 w-[calc(100%-2rem)] -translate-y-1/2 lg:block"
+            >
+              <defs>
+                <linearGradient id="processWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#08A9DB" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#3467C8" stopOpacity="0.4" />
+                  <stop offset="100%" stopColor="#B51B83" stopOpacity="0.35" />
+                </linearGradient>
+                <linearGradient id="processWaveGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#08A9DB" stopOpacity="0.7" />
+                  <stop offset="50%" stopColor="#7849B5" stopOpacity="0.7" />
+                  <stop offset="100%" stopColor="#B51B83" stopOpacity="0.7" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 0 60 Q 100 12, 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60"
+                fill="none"
+                stroke="url(#processWaveGrad)"
+                strokeWidth="3"
+              />
+              <path
+                d="M 0 60 Q 100 12, 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60"
+                fill="none"
+                stroke="url(#processWaveGlow)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                className="animate-wave-line"
+              />
+            </svg>
+
+            <div className="relative z-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
+              {processSteps.map((item, idx) => (
+                <div
+                  key={item.step}
+                  style={{ animationDelay: `${idx * 280}ms` }}
+                  className="enterprise-card animate-process-wave relative overflow-hidden p-5 flex flex-col justify-between transition-shadow duration-300 hover:shadow-lg hover:border-brand-cyan/40"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-brand-gradient opacity-80"
+                  />
+                  <div>
+                    <span className="font-heading text-xs font-extrabold tracking-widest text-brand-cyan">
+                      STEP {item.step}
+                    </span>
+                    <h3 className="mt-2 font-heading text-base font-bold text-ink-heading">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-ink-body leading-relaxed">{item.desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -552,16 +601,18 @@ export default async function HomePage() {
       {/* SECTION 10: TECHNOLOGY STACK */}
       <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center mb-12">
+          <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
             <Badge variant="brand">
               <Cpu className="h-3.5 w-3.5 mr-1" /> Modern Stack
             </Badge>
             <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
               Proven Enterprise Technologies
             </h2>
-          </div>
+          </RevealBlock>
 
-          <TechStackTabs />
+          <RevealBlock delay={0.08}>
+            <TechStackTabs />
+          </RevealBlock>
         </div>
       </section>
 
@@ -569,36 +620,38 @@ export default async function HomePage() {
       {testimonials.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center mb-12">
+            <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
               <Badge variant="brand">Verified Client Feedback</Badge>
               <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
                 What Our Clients Say
               </h2>
-            </div>
+            </RevealBlock>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {testimonials.map((t) => (
-                <div key={t.id} className="enterprise-card p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex gap-1">
-                        {Array.from({ length: t.rating || 5 }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                        ))}
+              {testimonials.map((t, idx) => (
+                <RevealItem key={t.id} index={idx} stagger={0.08}>
+                  <div className="enterprise-card enterprise-card-hover h-full p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-1">
+                          {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                            <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                          ))}
+                        </div>
+                        <Quote className="h-5 w-5 text-brand-cyan/40" />
                       </div>
-                      <Quote className="h-5 w-5 text-brand-cyan/40" />
+                      <p className="mt-4 text-sm leading-relaxed text-ink-body">&ldquo;{t.quote}&rdquo;</p>
                     </div>
-                    <p className="mt-4 text-sm leading-relaxed text-ink-body">&ldquo;{t.quote}&rdquo;</p>
+                    <div className="mt-6 pt-4 border-t border-surface-border">
+                      <div className="font-heading text-sm font-bold text-ink-heading">
+                        {t.author_name}
+                      </div>
+                      <div className="text-xs text-ink-body">
+                        {[t.author_role, t.company_name].filter(Boolean).join(', ')}
+                      </div>
+                    </div>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-surface-border">
-                    <div className="font-heading text-sm font-bold text-ink-heading">
-                      {t.author_name}
-                    </div>
-                    <div className="text-xs text-ink-body">
-                      {[t.author_role, t.company_name].filter(Boolean).join(', ')}
-                    </div>
-                  </div>
-                </div>
+                </RevealItem>
               ))}
             </div>
           </div>
@@ -609,7 +662,7 @@ export default async function HomePage() {
       {blogPosts.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <Badge variant="brand">Engineering Insights</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
@@ -621,34 +674,35 @@ export default async function HomePage() {
                   All Insights <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </div>
+            </RevealBlock>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {blogPosts.slice(0, 3).map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-ink-body">
-                      <Badge variant="outline">{post.category}</Badge>
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" /> {post.publishedAt}
-                      </span>
+              {blogPosts.slice(0, 3).map((post, idx) => (
+                <RevealItem key={post.slug} index={idx} stagger={0.08}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group enterprise-card enterprise-card-hover h-full flex flex-col justify-between p-6"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-ink-body">
+                        <Badge variant="outline">{post.category}</Badge>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5" /> {post.publishedAt}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-ink-body line-clamp-3 leading-relaxed">
+                        {post.excerpt}
+                      </p>
                     </div>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-ink-heading group-hover:text-brand-royal transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-ink-body line-clamp-3 leading-relaxed">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-brand-royal">
-                    <span>Read article</span>
-                    <span>{post.readingTime} min read</span>
-                  </div>
-                </Link>
+                    <div className="mt-5 pt-4 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-brand-royal">
+                      <span>Read article</span>
+                      <span>{post.readingTime} min read</span>
+                    </div>
+                  </Link>
+                </RevealItem>
               ))}
             </div>
           </div>
@@ -659,14 +713,16 @@ export default async function HomePage() {
       {faqs.length > 0 && (
         <section className="border-t border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
+            <RevealBlock className="text-center mb-12">
               <Badge variant="brand">Questions &amp; Answers</Badge>
               <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
                 Frequently Asked Questions
               </h2>
-            </div>
+            </RevealBlock>
 
-            <HomeFaqAccordion faqs={faqs} />
+            <RevealBlock delay={0.08}>
+              <HomeFaqAccordion faqs={faqs} />
+            </RevealBlock>
           </div>
         </section>
       )}
@@ -674,7 +730,7 @@ export default async function HomePage() {
       {/* SECTION 14: FINAL CTA */}
       <section className="relative overflow-hidden bg-navy-deep py-20 text-white">
         <div className="navy-grid-bg absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+        <RevealBlock className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-heading text-3xl font-extrabold text-white sm:text-5xl">
             Let&apos;s Build What&apos;s Next.
           </h2>
@@ -697,7 +753,7 @@ export default async function HomePage() {
               <Link href="/request-quote">Request a Quote</Link>
             </Button>
           </div>
-        </div>
+        </RevealBlock>
       </section>
     </>
   );

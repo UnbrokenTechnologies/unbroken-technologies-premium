@@ -5,17 +5,38 @@ import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Target, Compass } from '
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
 import { BRAND } from '@/config/brand';
+import { buildPageMetadata } from '@/lib/seo/page-metadata';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
+import { JsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'About Us',
-  description:
-    'Learn about Unbroken Technologies, an IT services and custom software engineering company founded in 2015 in West Bengal serving businesses worldwide.',
-  alternates: { canonical: '/about' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: '/about',
+    title: 'About Us',
+    description:
+      'Learn about Unbroken Technologies, an IT services and custom software engineering company founded in 2015 in West Bengal serving businesses worldwide.',
+    keywords: ['About Unbroken Technologies', 'IT Services Kolkata', 'Software Engineering Company India'],
+  });
+}
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            name: 'About Unbroken Technologies',
+            description:
+              'Learn about Unbroken Technologies, an IT services and custom software engineering company founded in 2015 in West Bengal serving businesses worldwide.',
+            path: '/about',
+            type: 'AboutPage',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'About Us', path: '/about' },
+          ]),
+        ]}
+      />
       <PageBanner
         eyebrow="About Unbroken Technologies"
         title="Engineering Practical Digital Systems Since 2015"
