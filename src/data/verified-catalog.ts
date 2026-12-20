@@ -61,6 +61,7 @@ export interface VerifiedPortfolioItem {
   isFeatured: boolean;
   deliverables?: string[];
   architectureOverview?: string;
+  liveUrl?: string;
   metaTitle?: string;
   metaDescription?: string;
   faqs?: { question: string; answer: string }[];
@@ -694,6 +695,48 @@ export const VERIFIED_PRODUCTS: VerifiedProduct[] = [
 
 export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
   {
+    slug: 'smart-aquarium-flower-decoration',
+    title: 'Smart Aquarium & Flower Decoration — E-Commerce, Logo & Admin',
+    subtitle: 'Brand logo identity, online store & integrated admin panel',
+    clientName: 'Smart Aquariums and Flowers',
+    clientLogoUrl: '/images/clients/smart-aquarium-flower.webp',
+    coverImageUrl: '/images/projects/smart-aquarium-flower-decoration.jpg',
+    liveUrl: 'https://www.smart-aquarium-flower.in/',
+    industry: 'Retail & E-Commerce',
+    serviceCategory: 'Branding, E-Commerce & Admin Panel',
+    summary:
+      'Complete brand identity and logo creation alongside a responsive e-commerce storefront and integrated admin panel for custom aquarium designs, aquascaping, event flower decoration, and online order fulfillment.',
+    challenge:
+      'Smart Aquariums and Flowers needed a memorable visual identity plus an all-in-one digital storefront where Ramnagar and West Bengal customers could browse custom aquarium installations and wedding floral arrangements, place orders online, and let staff manage catalogs and fulfillment from an admin panel.',
+    solution:
+      'Designed the custom brand logo, engineered a fast React, TypeScript, and Tailwind CSS e-commerce platform with category browsing, product pages, cart/checkout, wishlist, order tracking, and built a Supabase PostgreSQL-backed admin panel for catalog, orders, blogs, and SEO management.',
+    architectureOverview:
+      'Full-stack React + TypeScript storefront connected to Supabase PostgreSQL for product inventory, authenticated customer accounts/wishlists, order lifecycle tracking, blog publishing, and role-protected admin panel management.',
+    deliverables: [
+      'Custom brand logo design and digital brand identity',
+      'E-commerce storefront for Aquarium designs & Event Flower decoration',
+      'Shopping cart, checkout flow, customer dashboard & order tracking',
+      'Admin panel for products, orders, blog publishing & SEO metadata',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Vite'],
+    metaTitle: 'Smart Aquarium & Flower Decoration — Logo, E-Commerce & Admin Panel Case Study',
+    metaDescription:
+      'How Unbroken Technologies designed the brand logo and engineered the custom e-commerce site and admin panel for Smart Aquariums and Flowers (smart-aquarium-flower.in).',
+    faqs: [
+      {
+        question: 'What did Unbroken Technologies deliver for Smart Aquarium & Flower Decoration?',
+        answer:
+          'We delivered the end-to-end digital launch: original brand logo design, custom responsive e-commerce storefront, customer order/wishlist dashboard, and integrated admin panel.',
+      },
+      {
+        question: 'Can store staff update products, categories, and floral packages independently?',
+        answer:
+          'Yes. The integrated admin panel enables store administrators to add products, adjust stock and pricing, publish blog guides, and track customer orders in real time.',
+      },
+    ],
+    isFeatured: true,
+  },
+  {
     slug: 'retailpro-pos',
     title: 'RetailPro POS & Inventory Platform',
     subtitle: 'Multi-store counter billing and stock control',
@@ -711,6 +754,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
       'Multi-role cashier and store manager access controls',
     ],
     techStack: ['React', 'TypeScript', 'PostgreSQL', 'Node.js'],
+    coverImageUrl: '/images/projects/retailpro-pos.webp',
     metaTitle: 'RetailPro POS & Inventory Platform Case Study',
     metaDescription: 'How Unbroken Technologies engineered a multi-store retail POS billing and real-time inventory control platform with React, TypeScript, Node.js, and PostgreSQL.',
     faqs: [
@@ -743,6 +787,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
       'Role-restricted accountant and executive views',
     ],
     techStack: ['Next.js', 'PostgreSQL', 'Recharts', 'TypeScript'],
+    coverImageUrl: '/images/projects/finflow-dashboard.webp',
     metaTitle: 'FinFlow Enterprise Finance Dashboard Case Study',
     metaDescription: 'Case study on building an enterprise receivables, cashflow, and invoice ageing analytics portal using Next.js, TypeScript, Recharts, and PostgreSQL.',
     faqs: [
@@ -755,77 +800,123 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
   },
   {
     slug: 'bandhu-powering-microfinance-operations-with-comprehensive-solutions',
-    title: 'Bandhu Microfinance Operations Suite',
-    subtitle: 'Digitized lending, collection, and member management',
-    clientName: 'Bandhu',
+    title: 'Bandhu Micro Service Foundation — Microfinance Loan & Collection Management System',
+    subtitle: 'Microfinance Website, Admin Panel, Customer, Employee & Field Collection Officer Portals',
+    clientName: 'Bandhu Micro Service Foundation',
     clientLogoUrl: '/images/clients/bandhu.png',
     industry: 'Finance & Fintech',
-    serviceCategory: 'Custom Software',
-    summary: 'Comprehensive microfinance operations platform streamlining member onboarding, repayment schedules, and field collection tracking.',
-    challenge: 'Paper-based collection logs delayed daily branch reconciliation.',
-    solution: 'Implemented role-based branch portals with automated repayment tracking and audit logs.',
-    architectureOverview: 'Engineered a branch-aware financial workflow system connecting field member onboarding, installment schedules, receipt validation, and immutable audit history.',
+    serviceCategory: 'Microfinance Website & Multi-Panel ERP',
+    summary:
+      'End-to-end microfinance lending website and 5-portal operations suite engineered with Laravel, PHP, MySQL, Bootstrap, SMS Gateway, and Payment Gateway integration for Bandhu Micro Service Foundation — powering Personal Loans, Shop Loans, Group Loans, Daily Loans, Deposit Schemes, EMI calculation, and field recovery.',
+    challenge:
+      'Bandhu Micro Service Foundation needed to replace paper passbooks and manual branch registers with a unified digital microfinance software platform supporting online loan applications, EMI transparency, deposit tracking, customer self-service, and real-time field collection officer reconciliation.',
+    solution:
+      'Developed a Laravel and MySQL microfinance platform spanning five dedicated interfaces — Public Website, Admin Panel, Customer Panel, Employee Panel, and Field & Collection Officer Panel — featuring an interactive EMI calculator, online loan application and status tracking, automated SMS Gateway alerts, and Payment Gateway EMI collection.',
+    architectureOverview:
+      'Built on a modular PHP/Laravel MVC backend and relational MySQL ledger database styled with HTML5, CSS3, and Bootstrap, featuring role-based portal authentication for admins, employees, field & collection officers, and customers alongside transactional SMS Gateway notifications and Payment Gateway checkout.',
     deliverables: [
-      'KYC-structured member onboarding and branch assignment',
-      'Installment schedule generation and due-date tracking',
-      'Field collection logging with supervisor verification',
-      'Branch-level audit logs and exportable collection registers',
+      'SEO-optimized Microfinance Website covering Personal, Shop, Group & Daily Loans plus Savings, Recurring Deposit, Monthly Income & Monthly Profit Schemes',
+      'Interactive EMI Calculator, Online Loan Application workflow, and Real-Time Application Tracking system',
+      'Admin Panel & Employee Panel for branch management, loan approvals, interest schedules, and financial audit reporting',
+      'Customer Panel for viewing active loans, repayment schedules, deposit accounts, and online payment history',
+      'Field & Collection Officer Panel for doorstep daily collection logging, member follow-ups, and supervisor verification',
+      'SMS Gateway alerts (application status, EMI reminders & collection receipts) and Payment Gateway integration for online repayments',
     ],
-    techStack: ['React', 'Node.js', 'PostgreSQL'],
-    metaTitle: 'Bandhu Microfinance Operations Suite Case Study',
-    metaDescription: 'Digital microfinance lending, member onboarding, and branch collection platform delivered by Unbroken Technologies for Bandhu.',
+    techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'HTML5', 'CSS3', 'SMS Gateway', 'Payment Gateway'],
+    coverImageUrl: '/images/projects/bandhu-powering-microfinance-operations-with-comprehensive-solutions.webp',
+    liveUrl: 'https://www.bandhuonline.in/',
+    metaTitle: 'Bandhu Micro Service Foundation | Microfinance Software & Portal Case Study — Unbroken Technologies',
+    metaDescription:
+      'Custom Laravel microfinance loan website, Admin, Customer, Employee & Field Collection Officer panels with EMI calculator, SMS & Payment Gateway built for Bandhu Micro Service Foundation.',
     faqs: [
       {
-        question: 'How does the system improve branch accountability?',
-        answer: 'Every repayment entry records actor attribution, timestamp, and approval state inside an append-only audit trail.',
+        question: 'Which portals were built for Bandhu Micro Service Foundation?',
+        answer:
+          'We engineered five integrated portals: the public microfinance website, Admin Panel, Customer Panel, Employee Panel, and a dedicated Field & Collection Officer Panel for daily and group loan collections.',
+      },
+      {
+        question: 'What loan and deposit services are supported on bandhuonline.in?',
+        answer:
+          'The platform manages Personal Loans, Shop Loans, Group Loans, and Daily Loans alongside Recurring Deposit, Monthly Income Scheme, Monthly Profit Scheme, and Savings accounts with an interactive EMI calculator and application tracker.',
+      },
+      {
+        question: 'How do SMS Gateway and Payment Gateway integrations help microfinance operations?',
+        answer:
+          'The SMS Gateway automates application updates, EMI reminders, and collection confirmations, while the Payment Gateway supports digital installment collections synced with branch and customer ledgers.',
       },
     ],
     isFeatured: true,
   },
   {
     slug: 'streamlined-exports-abhi-enterprise-digital-portal',
-    title: 'Abhi Enterprise Digital Export Portal',
-    subtitle: 'Digital export workflow and client portal',
+    title: 'Abhi Enterprise — Garments Manufacturing Brand Identity & Logo Design',
+    subtitle: 'Custom corporate logo design & brand mark for a garments manufacturing company',
     clientName: 'Abhi Enterprise',
     clientLogoUrl: '/images/clients/abhi-enterprise.jpeg',
-    industry: 'Logistics & Supply Chain',
-    serviceCategory: 'Web Development',
-    summary: 'Structured corporate web portal and enquiry workflow for Abhi Enterprise to showcase export capabilities globally.',
-    challenge: 'International buyers lacked a clear digital catalog and enquiry channel.',
-    solution: 'Built a fast, SEO-structured web presence with direct export enquiry capture.',
-    architectureOverview: 'Built on Next.js server rendering with semantic HTML metadata, structured product/export capability pages, and validated international buyer enquiry routing.',
+    industry: 'Garments & Apparel Manufacturing',
+    serviceCategory: 'Branding & Logo Design',
+    summary:
+      'Custom corporate brand identity and logo design crafted for Abhi Enterprise, a garments manufacturing company — delivering a distinctive geometric emblem suited for woven garment labels, hang tags, packaging, and digital branding.',
+    challenge:
+      'Abhi Enterprise needed a memorable, high-contrast garments manufacturing brand logo capable of reproducing cleanly across apparel neck labels, hang tags, shipping cartons, invoices, and digital business profiles.',
+    solution:
+      'Designed a vibrant geometric triangle emblem paired with crisp ABHI ENTERPRISE wordmark typography in scalable print-ready and web-optimized formats tailored for apparel manufacturing and B2B visibility.',
+    architectureOverview:
+      'Created scalable master logo artwork alongside print-ready and digital RGB/WebP variants optimized for garment woven labels, embroidery, packaging stickers, letterheads, and online directories.',
     deliverables: [
-      'Search-optimized corporate export showcase and catalog pages',
-      'Validated global trade enquiry capture and lead notifications',
-      'Mobile-responsive buyer experience across regions',
-      'Technical SEO metadata, sitemap, and Open Graph integration',
+      'Primary geometric emblem and ABHI ENTERPRISE brand wordmark',
+      'Apparel-ready lockups for garment hang tags, woven labels, and carton packaging',
+      'High-resolution print and web-optimized logo exports (JPEG, WebP, transparent assets)',
+      'Consistent brand color palette guidelines for corporate stationery and digital profiles',
     ],
-    techStack: ['Next.js', 'Tailwind CSS', 'SEO'],
-    metaTitle: 'Abhi Enterprise Digital Export Portal Case Study',
-    metaDescription: 'How Unbroken Technologies built a fast, SEO-structured corporate export portal and international enquiry system for Abhi Enterprise.',
+    techStack: ['Logo Design', 'Brand Identity', 'Figma', 'Vector Graphics'],
+    coverImageUrl: '/images/projects/streamlined-exports-abhi-enterprise-digital-portal.webp',
+    metaTitle: 'Abhi Enterprise Logo Design | Garments Manufacturing Branding — Unbroken Technologies',
+    metaDescription:
+      'Custom corporate logo design and apparel brand identity crafted by Unbroken Technologies for Abhi Enterprise, a garments manufacturing company.',
+    faqs: [
+      {
+        question: 'What branding work did Unbroken Technologies deliver for Abhi Enterprise?',
+        answer:
+          'We designed the official Abhi Enterprise corporate logo and geometric emblem tailored for garments manufacturing labels, apparel hang tags, packaging, invoices, and digital business channels.',
+      },
+    ],
     isFeatured: true,
   },
   {
     slug: 'sri-ganesh-enterprise-digital-transformation',
-    title: 'Sri Ganesh Enterprise Digital Transformation',
-    subtitle: 'Modernized operations and digital storefront',
+    title: 'Sri Ganesh Enterprise — Garments Manufacturing Brand Identity & Logo Design',
+    subtitle: 'Custom SGE monogram & emblem design for a garments manufacturing company',
     clientName: 'Sri Ganesh Enterprise',
     clientLogoUrl: '/images/clients/sri-ganesh-enterprise.jpg',
-    industry: 'Manufacturing',
-    serviceCategory: 'Digital Transformation',
-    summary: 'Modernized business visibility and B2B order enquiry management for Sri Ganesh Enterprise.',
-    challenge: 'Reliance on manual phone orders slowed B2B customer turnaround.',
-    solution: 'Delivered an organized product showcase and structured lead capture workflow.',
-    architectureOverview: 'Replaced scattered offline inquiries with a structured B2B product directory, specification sheets, and routed quotation request forms.',
+    industry: 'Garments & Apparel Manufacturing',
+    serviceCategory: 'Branding & Logo Design',
+    summary:
+      'Bespoke corporate monogram and brand emblem designed for Sri Ganesh Enterprise, a garments manufacturing company — uniting a stylized Ganesh icon, SGE initials, and bold lettering ready for apparel branding and wholesale packaging.',
+    challenge:
+      'Sri Ganesh Enterprise sought an authoritative, distinctive garments manufacturing brand mark that stands out on apparel boxes, stitched labels, wholesale catalogs, and corporate stationery.',
+    solution:
+      'Crafted the signature SGE circular crest featuring a stylized golden Ganesh emblem framed by an emerald arc and custom SRI GANESH ENTERPRISE typography balanced for packaging, fabric tags, and digital use.',
+    architectureOverview:
+      'Produced precision-balanced monogram geometry, high-contrast golden crest variants, embroidery/screen-print friendly adaptations, and web-ready brand logo exports.',
     deliverables: [
-      'Categorized industrial product catalog UI',
-      'Structured B2B quotation request and callback workflows',
-      'Responsive tablet and desktop interface for procurement teams',
-      'Cloud deployment with SSL and performance optimization',
+      'Custom SGE stylized Ganesh emblem and circular corporate crest',
+      'Print-safe and embroidery-adaptable mark for garment labels and apparel packaging',
+      'High-resolution digital and print logo assets (JPG, WebP)',
+      'Typography lockup and color specification for B2B garments branding',
     ],
-    techStack: ['React', 'TypeScript', 'Cloud Hosting'],
-    metaTitle: 'Sri Ganesh Enterprise Digital Transformation Case Study',
-    metaDescription: 'Modernizing B2B visibility and structured enquiry workflows for Sri Ganesh Enterprise using React and TypeScript.',
+    techStack: ['Logo Design', 'Brand Identity', 'Figma', 'Vector Graphics'],
+    coverImageUrl: '/images/projects/sri-ganesh-enterprise-digital-transformation.webp',
+    metaTitle: 'Sri Ganesh Enterprise Logo Design | Garments Manufacturing Branding — Unbroken Technologies',
+    metaDescription:
+      'Custom SGE monogram and corporate logo design built by Unbroken Technologies for Sri Ganesh Enterprise, a garments manufacturing company.',
+    faqs: [
+      {
+        question: 'What branding work was created for Sri Ganesh Enterprise?',
+        answer:
+          'Unbroken Technologies created the custom SGE stylized crest and SRI GANESH ENTERPRISE logo designed for garments manufacturing packaging, labels, invoices, and online brand visibility.',
+      },
+    ],
     isFeatured: false,
   },
   {
@@ -847,6 +938,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
       'Maintainable React and Node.js backend integration',
     ],
     techStack: ['React', 'Node.js', 'PostgreSQL'],
+    coverImageUrl: '/images/projects/boma-agric-revolutionizing-agriculture-with-digital-insights.webp',
     metaTitle: 'Boma Agric Digital Insights Platform Case Study',
     metaDescription: 'Agribusiness stakeholder portal and digital operations platform developed for Boma Agric Limited.',
     isFeatured: false,
@@ -870,54 +962,962 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioItem[] = [
       'Performance-tuned responsive frontend',
     ],
     techStack: ['React', 'TypeScript', 'Cloud APIs'],
+    coverImageUrl: '/images/projects/optimized-global-logistics-with-intelligent-tracking.webp',
     metaTitle: 'Intelligent Tracking Global Logistics Portal Case Study',
     metaDescription: 'Logistics service discovery and API-ready operational portal built for Intelligent Tracking Limited.',
     isFeatured: false,
   },
   {
     slug: 'rydon-shuttle-services-digitally',
-    title: 'Rydon Shuttle Services Digital Platform',
-    subtitle: 'Digitized shuttle booking and fleet showcase',
+    title: 'Rydon Shuttle Platform — Website, User & Driver Apps & Admin',
+    subtitle: 'React Native User & Driver apps (Google Play), React web & Supabase admin panel',
     clientName: 'Rydon',
     clientLogoUrl: '/images/clients/rydon.png',
+    coverImageUrl: '/images/projects/rydon-shuttle-services-digitally.webp',
+    liveUrl: 'https://www.rydon.co.in/',
     industry: 'Travel & Mobility',
-    serviceCategory: 'Web & Mobile',
-    summary: 'Digitized commuter and corporate shuttle service discovery and booking enquiries for Rydon.',
-    challenge: 'Manual booking requests created scheduling friction.',
-    solution: 'Built a mobile-first booking enquiry platform with clear route and fleet presentation.',
-    architectureOverview: 'Mobile-first Next-gen frontend focusing on rapid route discovery, corporate shuttle inquiry capture, and zero-clutter commuter scheduling requests.',
+    serviceCategory: 'Mobile Apps, Web Platform & Admin Panel',
+    summary:
+      'Complete daily shuttle ecosystem for Rydon (available on Google Play Store as "Rydon") comprising the React public website (rydon.co.in), React Native User & Driver mobile apps, web admin panel, Supabase Auth & PostgreSQL database, Firebase notifications, and real-time shuttle tracking.',
+    challenge:
+      'Commuters and shuttle operators needed unified seat booking, monthly pass management, driver trip coordination, and live GPS tracking instead of fragmented manual scheduling.',
+    solution:
+      'Built a four-part ecosystem using React for the web storefront and admin panel, React Native for User & Driver mobile apps (published as "Rydon" on Google Play Store), Supabase PostgreSQL & Auth, Firebase push notifications, and real-time shuttle GPS tracking.',
+    architectureOverview:
+      'Centralized Supabase PostgreSQL & Supabase Auth backend synchronizing React web bookings and monthly passes, React Native User and Driver mobile apps, real-time GPS tracking telemetry, Razorpay payments, and Firebase Cloud Messaging alerts.',
     deliverables: [
-      'Mobile-first route and fleet showcase interface',
-      'Commuter and corporate shuttle enquiry forms',
-      'Fast responsive layout built with Tailwind CSS',
-      'SEO-friendly service overview pages',
+      'Public React booking website, route explorer & monthly pass portal (rydon.co.in)',
+      'React Native User Mobile App (published as "Rydon" on Google Play Store)',
+      'React Native Driver Mobile App with live trip tracking & boarding verification',
+      'React Web Admin Panel for fleet, routes, passes, bookings, Supabase Auth & Firebase alerts',
     ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS'],
-    metaTitle: 'Rydon Shuttle Services Digital Platform Case Study',
-    metaDescription: 'Mobile-first commuter and corporate shuttle booking enquiry platform engineered for Rydon.',
+    techStack: ['React Native', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Firebase'],
+    metaTitle: 'Rydon Shuttle Platform — Website, React Native Apps & Admin Panel Case Study',
+    metaDescription:
+      'Full-stack shuttle ecosystem built by Unbroken Technologies for Rydon (rydon.co.in): React website & admin panel, React Native User & Driver apps on Google Play Store, Supabase Auth/DB, Firebase notifications, and real-time tracking.',
+    faqs: [
+      {
+        question: 'What platforms and technologies power the Rydon shuttle ecosystem?',
+        answer:
+          'We built the React web platform and admin panel alongside React Native User and Driver mobile apps, powered by Supabase Database, Supabase Auth, Firebase push notifications, and real-time GPS shuttle tracking.',
+      },
+      {
+        question: 'Is the Rydon shuttle app available on Google Play Store?',
+        answer:
+          'Yes. The Rydon commuter shuttle mobile application is published on the Google Play Store under the name "Rydon".',
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    slug: 'qubrixa',
+    title: 'Qubrixa – Online Quiz & Assessment Platform',
+    subtitle: 'Timed examinations, real-time leaderboards & admin portal',
+    clientName: 'Qubrixa',
+    coverImageUrl: '/images/projects/qubrixa.webp',
+    industry: 'Education & EdTech',
+    serviceCategory: 'Web Application',
+    summary:
+      'Modern online quiz and assessment platform for educational institutions and training organizations with timed quizzes, instant scoring, leaderboards, and complete admin controls.',
+    challenge:
+      'Educational institutions and training centers needed a concurrent multi-user online examination platform with role-based access, instant grading, and fast mobile responsiveness.',
+    solution:
+      'Built a responsive React, TypeScript, and Tailwind CSS assessment portal backed by Supabase Auth, PostgreSQL, and TanStack Query with full quiz, question bank, timer, and analytics administration.',
+    architectureOverview:
+      'Engineered separated User and Admin portals using Supabase PostgreSQL Row Level Security (RLS), timed exam execution state, instant score computation, and real-time leaderboard queries.',
+    deliverables: [
+      'Timed examination player with instant scoring & leaderboards',
+      'Category & question bank administration dashboard',
+      'Supabase Auth role-based user and admin access control',
+      'Responsive desktop, tablet, and mobile assessment UX',
+    ],
+    techStack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    metaTitle: 'Qubrixa Online Quiz & Assessment Platform Case Study',
+    metaDescription:
+      'Scalable EdTech quiz, examination, and leaderboard platform built by Unbroken Technologies using React, TypeScript, Supabase, PostgreSQL, and Tailwind CSS.',
+    isFeatured: true,
+  },
+  {
+    slug: 'zip-solutions',
+    title: 'ZIP Solutions — Biometric Identity Website & Admin Panel',
+    subtitle: 'Full website, biometric hardware/document catalog & CodeIgniter admin panel',
+    clientName: 'ZIP Solutions Ltd.',
+    clientLogoUrl: '/images/clients/zip-solutions.png',
+    coverImageUrl: '/images/projects/zip-solutions-cover.jpg',
+    liveUrl: 'https://zipsolutionsltd.com/',
+    industry: 'Government & Security Tech',
+    serviceCategory: 'Website & Admin Panel',
+    summary:
+      'Full enterprise website and integrated admin panel for ZIP Solutions Ltd. (zipsolutionsltd.com) showcasing biometric enrolment systems, ABIS/AFIS matching, biometric hardware, and secure ID documents/e-passports across Africa.',
+    challenge:
+      'ZIP Solutions required an authoritative multi-category enterprise website and easy-to-manage backend to showcase government ID, elections, banking e-KYC, biometric terminals, and secure ID documents alongside lead enquiry routing.',
+    solution:
+      'Built a full website and CodeIgniter MVC admin panel powered by PHP and MySQL—enabling dynamic management of biometric products, multi-sector solutions, secure documents, ISO certifications, and customer enquiries.',
+    architectureOverview:
+      'Clean MVC backend on PHP & CodeIgniter connected to a MySQL database, separating public catalog/solutions/documents rendering from authenticated administrative CRUD, enquiry tracking, and SEO metadata controls.',
+    deliverables: [
+      'Full enterprise website covering Solutions, Biometric Products & Secure Documents',
+      'Custom PHP & CodeIgniter Admin Panel for catalog, content & enquiry management',
+      'MySQL relational database for multi-category products and technical specs',
+      'Responsive UI with ISO 9001 / 27001 / 14298 trust presentation and SEO routing',
+    ],
+    techStack: ['PHP', 'CodeIgniter', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
+    metaTitle: 'ZIP Solutions Website & CodeIgniter Admin Panel Case Study',
+    metaDescription:
+      'Full biometric identity website and CodeIgniter admin panel built by Unbroken Technologies for ZIP Solutions Ltd. (zipsolutionsltd.com) using PHP, CodeIgniter, and MySQL.',
+    faqs: [
+      {
+        question: 'What was delivered for ZIP Solutions Ltd. (zipsolutionsltd.com)?',
+        answer:
+          'We built the full enterprise corporate website—spanning Biometric Solutions, Hardware Products, and Secure ID Documents—paired with a custom Admin Panel for managing catalog records and client enquiries.',
+      },
+      {
+        question: 'Which backend stack powers the ZIP Solutions website and admin panel?',
+        answer:
+          'The platform was engineered with PHP, the CodeIgniter MVC framework, and a MySQL relational database alongside HTML5, CSS3, and JavaScript.',
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    slug: 'intelligent-computing-group',
+    title: 'Intelligent Computing Group AI Analytics',
+    subtitle: 'AI-powered financial analytics and predictive insights platform',
+    clientName: 'Intelligent Computing Group',
+    clientLogoUrl: '/images/clients/intelligent-computing-group.jpg',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'AI & Web Platform',
+    summary:
+      'AI-driven financial analytics platform combining predictive modeling, real-time data pipelines, and interactive visualizations to support data-driven investment analysis.',
+    challenge:
+      'Traditional manual analysis could not keep pace with high-volume financial datasets, news sentiment signals, and rapidly shifting market correlations.',
+    solution:
+      'Engineered an interactive React and D3.js analytics dashboard connected to AWS cloud infrastructure, Kafka/Flink streaming pipelines, and custom predictive ML models.',
+    architectureOverview:
+      'Modular analytics architecture separating real-time data ingestion, ML model inference on AWS SageMaker, secure API gateways, and interactive analyst dashboards.',
+    deliverables: [
+      'Interactive React & D3.js financial visualization workspace',
+      'Scalable stream-ingestion pipeline and distributed lakehouse storage',
+      'Predictive modeling and anomaly detection API endpoints',
+      'Secure API layer integrating external market data feeds',
+    ],
+    techStack: ['React', 'Python', 'AWS', 'Node.js'],
+    metaTitle: 'Intelligent Computing Group AI Analytics Case Study',
+    metaDescription:
+      'AI-driven financial analytics platform delivered by Unbroken Technologies with React, Python, streaming data pipelines, and AWS cloud infrastructure.',
+    isFeatured: false,
+  },
+  {
+    slug: 'algoradex-advanced-real-time-algorithmic-trading-platform',
+    title: 'Algoradex Crypto Investment Platform & Member Portal',
+    subtitle: 'Crypto investment website, USDT profit calculator, member portal & admin panel',
+    clientName: 'Algoradex',
+    clientLogoUrl: '/images/clients/algoradex.webp',
+    coverImageUrl:
+      '/images/projects/algoradex-advanced-real-time-algorithmic-trading-platform.webp',
+    liveUrl: 'https://www.algoradex.com/',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'Crypto Investment Platform',
+    summary:
+      'End-to-end crypto investment platform and digital portal engineered for Algoradex (algoradex.com)—featuring public USDT investment plan documentation, an interactive crypto profit/loss calculator, learning center, authenticated member investment portal, and admin panel.',
+    challenge:
+      'Algoradex needed a fast, search-indexed crypto investment website with educational USDT wallet safety & plan due-diligence guides, alongside a secure member investment portal (wallet balances, deposits, withdrawals, KYC, team referrals) and administrative oversight.',
+    solution:
+      'Built a scalable crypto investment web platform with React, TypeScript, Tailwind CSS, Supabase Auth & PostgreSQL, and Web3 wallet connectivity—integrating public SEO education pages, investor account dashboards, and centralized admin operations.',
+    architectureOverview:
+      'Designed with strict boundaries between public SEO content (/learn, /crypto-profit-calculator, /white-paper), authenticated investor portal workflows (/dashboard, /investment, /wallet, /deposit, /withdrawal, /kyc, /transactions), and role-protected /admin controls backed by Supabase PostgreSQL.',
+    deliverables: [
+      'SEO-structured crypto investment website, USDT profit calculator & learning center',
+      'Authenticated member investment portal for plans, wallet, deposits & withdrawals',
+      'KYC verification, referral team hierarchy, fund transfers & support desk workflows',
+      'Admin operations panel for investment plans, user KYC approvals & transaction monitoring',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Vite'],
+    metaTitle: 'Algoradex Crypto Investment Platform Development Case Study | Unbroken Technologies',
+    metaDescription:
+      'How Unbroken Technologies engineered the Algoradex crypto investment platform (algoradex.com) with SEO learning guides, USDT profit calculator, member investment portal, KYC, Web3 wallets, and admin panel.',
+    faqs: [
+      {
+        question: 'What modules were engineered for the Algoradex crypto investment platform?',
+        answer:
+          'We built the public SEO website (investment plan documentation, USDT calculator, and learning center), the authenticated investor member portal (/dashboard, /investment, /wallet, /deposit, /withdrawal, /kyc), and the centralized /admin panel.',
+      },
+      {
+        question: 'Which technologies power Algoradex security and investor workflows?',
+        answer:
+          'The platform runs on React, TypeScript, Tailwind CSS, Supabase Auth, and PostgreSQL alongside Web3 wallet connectivity for structured investor onboarding, KYC, and ledger operations.',
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    slug: 'paisatracking-financial-mastery-on-the-go',
+    title: 'PaisaTracking Personal Finance App & Portal',
+    subtitle: 'Cross-platform daily income, expense & bill alert suite',
+    clientName: 'PaisaTracking Financials Inc.',
+    coverImageUrl: '/images/projects/paisatracking-financial-mastery-on-the-go.webp',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'Mobile & Web',
+    summary:
+      'Cross-platform personal finance app for Android, iOS, and web offering daily income/expense tracking, visual budgeting insights, and proactive upcoming bill reminders.',
+    challenge:
+      'Users struggled with fragmented mobile/web apps, overly complex interfaces, and missed recurring bills due to missing proactive reminders.',
+    solution:
+      'Built unified React Native (iOS & Android) apps and a React web portal backed by Node.js, Express.js, PostgreSQL, Firebase Cloud Messaging, and AWS.',
+    architectureOverview:
+      'Unified REST API connecting React Native mobile clients and React web users to encrypted PostgreSQL financial records with scheduled FCM push notification triggers.',
+    deliverables: [
+      'Cross-platform iOS and Android apps built with React Native',
+      'Complementary React web financial dashboard with visual charts',
+      'Firebase Cloud Messaging (FCM) upcoming bill & budget alert engine',
+      'Encrypted PostgreSQL storage on AWS infrastructure',
+    ],
+    techStack: ['React Native', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Firebase'],
+    metaTitle: 'PaisaTracking Personal Finance Mobile & Web Case Study',
+    metaDescription:
+      'Cross-platform income, expense, and smart bill notification suite built with React Native, React, Node.js, Express.js, PostgreSQL, and Firebase.',
+    isFeatured: false,
+  },
+  {
+    slug: 'coinforex-next-gen-cryptocurrency-trading-platform',
+    title: 'CoinForex Crypto Investment Platform & Member Portal',
+    subtitle: 'Crypto investment website, investor member panel & administrative control suite',
+    clientName: 'CoinForex',
+    clientLogoUrl: '/images/clients/coinforex.webp',
+    coverImageUrl:
+      '/images/projects/coinforex-next-gen-cryptocurrency-trading-platform.webp',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'Crypto Investment Platform',
+    summary:
+      'Complete crypto investment platform engineered with PHP, Laravel, Bootstrap, HTML5, CSS3, and MySQL for CoinForex — combining a conversion-focused public crypto investment website, an authenticated member investment panel, and a centralized administrative operations panel.',
+    challenge:
+      'CoinForex needed an SEO-ready crypto investment corporate website paired with a secure, role-separated investor member portal and admin control panel capable of managing investment packages, crypto wallet deposits, payout ledgers, KYC verification, and referral tracking reliably on MySQL.',
+    solution:
+      'Engineered a full-stack Laravel and PHP web application styled with responsive Bootstrap UI and backed by transactional MySQL tables — delivering public crypto investment plan showcases, a self-service Member Panel for deposits, investments & withdrawals, and a comprehensive Admin Panel for plan configuration, KYC review, and payout approvals.',
+    architectureOverview:
+      'Built on PHP and Laravel MVC architecture with Bootstrap, HTML5, CSS3, and JavaScript frontend views connected to a normalized MySQL database, enforcing role-based access between public pages, the authenticated Member Investment Panel, and the Admin Panel with transaction-safe wallet ledger entries and audit logging.',
+    deliverables: [
+      'SEO-optimized crypto investment corporate website with investment plans, FAQ & onboarding flows',
+      'Authenticated Member Panel for portfolio balance, package subscriptions, deposit requests & withdrawal history',
+      'Member KYC verification, referral team overview, transaction ledger & support ticket center',
+      'Centralized Admin Panel for investment plan setup, user management, KYC approvals & payout processing',
+    ],
+    techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'HTML5', 'CSS3', 'JavaScript'],
+    metaTitle: 'CoinForex Crypto Investment Platform Case Study | Unbroken Technologies',
+    metaDescription:
+      'Custom PHP, Laravel, Bootstrap, and MySQL crypto investment website, member panel, and admin panel engineered for CoinForex by Unbroken Technologies.',
+    faqs: [
+      {
+        question: 'What panels were developed for the CoinForex crypto investment platform?',
+        answer:
+          'Unbroken Technologies built the public SEO corporate website, a self-service Member Panel for managing crypto investments, deposits, withdrawals, KYC, and referrals, and an Admin Panel for plan management and financial approvals.',
+      },
+      {
+        question: 'Which technologies power the CoinForex website and portals?',
+        answer:
+          'The entire platform was developed using PHP, Laravel, Bootstrap, HTML5, CSS3, JavaScript, and MySQL for structured relational ledger tracking and responsive cross-device performance.',
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    slug: 'digital-trading-workflows-for-influitive',
+    title: 'Digital Trading Workflows for Influitive',
+    subtitle: 'Automated risk assessment & high-speed trading workflows',
+    clientName: 'Influitive Digital Trading',
+    coverImageUrl: '/images/projects/digital-trading-workflows-for-influitive.webp',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'Custom Software',
+    summary:
+      'Cloud-native digital trading infrastructure streamlining high-volume trade workflows, automated reconciliation, real-time data ingestion, and risk visibility.',
+    challenge:
+      'Legacy systems suffered peak-hour slowdowns, inconsistent data feeds, manual trade reconciliation, and rigid third-party provider integrations.',
+    solution:
+      'Developed an event-driven microservices platform with Node.js, Python, automated anomaly detection, and a responsive React trader & compliance workspace on AWS.',
+    architectureOverview:
+      'Modular event-driven trading and risk evaluation pipeline enabling rapid integration of external market data providers alongside encrypted compliance audit trails.',
+    deliverables: [
+      'Event-driven Node.js & Python trading workflow services',
+      'Unified real-time market data ingestion & reconciliation dashboard',
+      'Automated anomaly detection and compliance rule checks',
+      'Modular connector layer for third-party financial data feeds',
+    ],
+    techStack: ['React', 'Node.js', 'Python', 'AWS'],
+    metaTitle: 'Digital Trading Workflows for Influitive Case Study',
+    metaDescription:
+      'Cloud-native digital trading workflow and risk automation platform engineered with React, Node.js, Python, and AWS.',
+    isFeatured: false,
+  },
+  {
+    slug: 'digital-heaven-a-decentralized-marketplace-revolution',
+    title: 'Digital Heaven Decentralized Marketplace',
+    subtitle: 'Blockchain digital asset & Web3 e-commerce marketplace',
+    clientName: 'Digital Heaven Labs',
+    coverImageUrl:
+      '/images/projects/digital-heaven-a-decentralized-marketplace-revolution.webp',
+    industry: 'Finance & Fintech',
+    serviceCategory: 'E-Commerce & Web3',
+    summary:
+      'Decentralized e-commerce marketplace for digital assets featuring Polygon smart contracts, IPFS metadata storage, Web3 wallet authentication, and Next.js storefront UX.',
+    challenge:
+      'Creators and buyers needed transparent digital asset ownership, decentralized storage, seamless Web3 wallet onboarding, and scalable marketplace discovery.',
+    solution:
+      'Built a Next.js, TypeScript, Node.js, Express.js, and PostgreSQL marketplace integrated with Polygon smart contracts, IPFS decentralized storage, and AWS.',
+    architectureOverview:
+      'Hybrid Web2/Web3 marketplace architecture pairing off-chain PostgreSQL search/indexing with on-chain smart contract ownership verification and IPFS asset storage.',
+    deliverables: [
+      'Next.js & TypeScript digital marketplace with search & filters',
+      'Smart contract ownership & Web3 wallet authentication flows',
+      'IPFS decentralized metadata storage and creator dashboard',
+      'Node.js, Express.js & PostgreSQL admin & analytics backend',
+    ],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'AWS'],
+    metaTitle: 'Digital Heaven Decentralized Marketplace Case Study',
+    metaDescription:
+      'Web3 digital asset marketplace engineered with Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and AWS.',
+    isFeatured: false,
+  },
+  {
+    slug: 'ecotrack-platform',
+    title: 'EcoTrack Carbon & Sustainability Platform',
+    subtitle: 'AI-powered emissions tracking & ESG sustainability reporting',
+    clientName: 'GreenCorp',
+    coverImageUrl: '/images/projects/ecotrack-platform.webp',
+    industry: 'Sustainability',
+    serviceCategory: 'AI & Analytics',
+    summary:
+      'Sustainability intelligence platform helping organizations measure carbon footprints, automate emissions calculations, and generate ESG reporting insights.',
+    challenge:
+      'Businesses lacked straightforward tools to aggregate operational activity data, calculate emissions accurately, and produce sustainability reports.',
+    solution:
+      'Built an analytics-driven sustainability portal combining automated emissions calculation models in Python with an interactive web reporting dashboard.',
+    architectureOverview:
+      'Python emissions-factor calculation engine exposing structured ESG metrics and reduction recommendations via an intuitive dashboard interface.',
+    deliverables: [
+      'Automated organizational carbon emissions calculator',
+      'ESG & sustainability report generation views',
+      'AI-assisted reduction strategy recommendations',
+      'Clean activity data intake and historical trend charts',
+    ],
+    techStack: ['Python', 'Vue.js', 'TensorFlow'],
+    metaTitle: 'EcoTrack Carbon & Sustainability Platform Case Study',
+    metaDescription:
+      'AI-powered carbon footprint tracking and sustainability reporting platform built by Unbroken Technologies.',
     isFeatured: false,
   },
 ];
 
 export const VERIFIED_CLIENTS = [
-  { name: 'Bandhu Microfinance', industry: 'Finance', logo_url: '/images/clients/bandhu.png' },
-  { name: 'Abhi Enterprise', industry: 'Exports & Trade', logo_url: '/images/clients/abhi-enterprise.jpeg' },
-  { name: 'Sri Ganesh Enterprise', industry: 'Enterprise & Supply', logo_url: '/images/clients/sri-ganesh-enterprise.jpg' },
+  { name: 'Bandhu Micro Service Foundation', industry: 'Finance & Microfinance', logo_url: '/images/clients/bandhu.png' },
+  { name: 'Abhi Enterprise', industry: 'Garments Manufacturing', logo_url: '/images/clients/abhi-enterprise.jpeg' },
+  { name: 'Sri Ganesh Enterprise', industry: 'Garments Manufacturing', logo_url: '/images/clients/sri-ganesh-enterprise.jpg' },
   { name: 'Boma Agric Limited', industry: 'Agribusiness', logo_url: '/images/clients/boma-agric.png' },
   { name: 'Intelligent Tracking Limited', industry: 'Logistics', logo_url: '/images/clients/intelligent-tracking.png' },
   { name: 'Rydon Shuttle Services', industry: 'Mobility', logo_url: '/images/clients/rydon.png' },
   { name: 'Zip Solutions Limited', industry: 'Technology', logo_url: '/images/clients/zip-solutions.png' },
+  { name: 'Smart Aquariums & Flowers', industry: 'Retail & E-Commerce', logo_url: '/images/clients/smart-aquarium-flower.webp' },
+  { name: 'Algoradex', industry: 'Finance & Fintech', logo_url: '/images/clients/algoradex.webp' },
+  { name: 'Intelligent Computing Group', industry: 'Finance & AI', logo_url: '/images/clients/intelligent-computing-group.jpg' },
+  { name: 'CoinForex', industry: 'Finance & Crypto', logo_url: '/images/clients/coinforex.webp' },
 ];
 
-export const VERIFIED_INDUSTRIES = [
-  { slug: 'healthcare', name: 'Healthcare', tagline: 'Connected clinical and administrative operations.', description: 'Digital healthcare solutions, patient management systems, and workflow automation.', iconName: 'HeartPulse' },
-  { slug: 'education', name: 'Education', tagline: 'Modern campus and digital learning infrastructure.', description: 'Learning management systems, student portals, and educational platforms.', iconName: 'GraduationCap' },
-  { slug: 'finance', name: 'Finance & Fintech', tagline: 'High-integrity ledgers and reporting systems.', description: 'Financial management software, loan systems, and reporting solutions.', iconName: 'Landmark' },
-  { slug: 'retail-ecommerce', name: 'Retail & E-Commerce', tagline: 'Omnichannel storefronts and real-time stock control.', description: 'Online stores, inventory management, and customer engagement platforms.', iconName: 'ShoppingBag' },
-  { slug: 'manufacturing', name: 'Manufacturing', tagline: 'Production planning and multi-department ERP.', description: 'ERP systems, production tracking, and business process automation.', iconName: 'Factory' },
-  { slug: 'logistics', name: 'Logistics', tagline: 'Real-time fleet, shipment, and export operations.', description: 'Fleet management, shipment tracking, and operational software solutions.', iconName: 'Truck' },
-  { slug: 'travel-tourism', name: 'Travel & Tourism', tagline: 'B2B travel portals and itinerary automation.', description: 'B2B travel portals, booking engines, and customer management solutions.', iconName: 'Plane' },
-  { slug: 'real-estate', name: 'Real Estate', tagline: 'Lead pipelines and property booking management.', description: 'Property management software, CRM solutions, and lead management systems.', iconName: 'Building2' },
+export interface VerifiedIndustry {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  iconName: string;
+  overview: string[];
+  challenges: string[];
+  solutions: string[];
+  keyModules: { title: string; description: string }[];
+  benefits: string[];
+  complianceNotes: string[];
+  recommendedProductSlugs: string[];
+  recommendedServiceSlugs: string[];
+  metaTitle: string;
+  metaDescription: string;
+  seoKeywords: string[];
+  faqs: { question: string; answer: string }[];
+}
+
+export const VERIFIED_INDUSTRIES: VerifiedIndustry[] = [
+  {
+    slug: 'healthcare',
+    name: 'Healthcare',
+    tagline: 'Connected clinical and administrative operations.',
+    description: 'Digital healthcare solutions, patient management systems, and workflow automation.',
+    iconName: 'HeartPulse',
+    overview: [
+      'Clinics, diagnostic centers, and multi-specialty hospitals handle high daily volumes of patient registrations, OPD appointments, laboratory investigations, pharmacy billing, and departmental reconciliations. Relying on disconnected desktop tools or paper registers leads to billing leakages, long waiting queues, and incomplete audit trails.',
+      'Unbroken Technologies engineers custom healthcare management software, patient portals, and diagnostic workflow platforms tailored to hospital and clinic operations in Kolkata, West Bengal, and across India. Every module connects front-desk reception, doctors, pharmacy counters, lab technicians, and finance teams inside one role-restricted system.',
+    ],
+    challenges: [
+      'Fragmented patient records across OPD reception, pathology labs, and billing desks',
+      'Manual OPD, IPD, and diagnostic billing reconciliation causing end-of-day cash variances',
+      'Slow appointment scheduling and lack of structured follow-up reminders',
+      'Missing pharmacy stock batch, expiry tracking, and automated low-stock alerts',
+      'Weak role separation between front-office staff, clinicians, and accounting teams',
+    ],
+    solutions: [
+      'Unified patient registration, UHID tracking, and digital OPD/IPD encounter history',
+      'Instant print-ready consultation, pathology, and pharmacy invoices with GST/tax support',
+      'Role-based access controls (RBAC) protecting sensitive patient records and financial approvals',
+      'Real-time pharmacy & consumable inventory tracking with batch and expiry alerts',
+      'Daily collection registers, doctor payout summaries, and executive MIS dashboards',
+    ],
+    keyModules: [
+      { title: 'OPD & Appointment Desk', description: 'Token queues, doctor slot calendars, walk-in registration, and consultation fee receipts.' },
+      { title: 'EMR & Diagnostic Workflows', description: 'Structured clinical notes, lab test requisitions, sample status tracking, and PDF report delivery.' },
+      { title: 'Hospital & Clinic Billing', description: 'Unified OPD/IPD billing, advance deposits, split payments, and automated ledger posting.' },
+      { title: 'Pharmacy & Store Inventory', description: 'Batch-wise stock control, expiry warnings, purchase orders, and counter sales sync.' },
+      { title: 'Patient Portal & Notifications', description: 'Digital report access, follow-up alerts, and appointment confirmations via email or WhatsApp.' },
+      { title: 'Staff Rostering & Payroll', description: 'Doctor consultation fee splits, shift attendance, and integrated HRMS payroll workflows.' },
+    ],
+    benefits: [
+      'Faster patient check-in and zero duplicate data entry across departments',
+      'Clear daily shift-wise cash, UPI, and card collection reconciliation',
+      'Complete audit history for sensitive billing edits, refunds, and discounts',
+    ],
+    complianceNotes: [
+      'Strict role-based permissions separating clinical, billing, and super-admin actions',
+      'Private encrypted storage for patient reports and PDF invoices via time-limited signed URLs',
+      'Decimal-safe accounting ledger with irreversible audit trail for cancelled bills',
+    ],
+    recommendedProductSlugs: ['hospital-management-software', 'hrms-software', 'inventory-management-software'],
+    recommendedServiceSlugs: ['custom-software', 'web-development', 'mobile-development'],
+    metaTitle: 'Healthcare Software Development & Hospital Management Systems | Unbroken Technologies',
+    metaDescription:
+      'Custom hospital management software, OPD/IPD billing, pathology lab workflows, pharmacy inventory, and healthcare portals built by Unbroken Technologies.',
+    seoKeywords: [
+      'Healthcare Software Development India',
+      'Hospital Management Software Kolkata',
+      'Clinic OPD Billing System',
+      'Diagnostic Lab Workflow Software',
+      'Patient Portal Development',
+    ],
+    faqs: [
+      {
+        question: 'Can you customize the hospital software for multi-doctor clinics or diagnostic labs?',
+        answer:
+          'Yes. We tailor OPD queues, investigation rate cards, referral doctor reporting, and department-wise billing rules to match your facility structure.',
+      },
+      {
+        question: 'How are patient records and financial bills secured?',
+        answer:
+          'Access is enforced server-side with Role-Based Access Control (RBAC), PostgreSQL Row Level Security (RLS), and private document storage accessible only via authorized signed URLs.',
+      },
+      {
+        question: 'Can it run without per-user monthly SaaS fees?',
+        answer:
+          'Yes. Unbroken Technologies builds single-company ownership platforms deployed on your infrastructure with zero per-seat SaaS subscription lock-in.',
+      },
+    ],
+  },
+  {
+    slug: 'education',
+    name: 'Education',
+    tagline: 'Modern campus and digital learning infrastructure.',
+    description: 'Learning management systems, student portals, and educational platforms.',
+    iconName: 'GraduationCap',
+    overview: [
+      'Schools, colleges, coaching institutes, and corporate training organizations manage admissions, fee installments, timetables, attendance, examinations, and online course delivery simultaneously. When fee registers and student communication stay on spreadsheets, administrative staff spend weeks chasing overdue installments and manually issuing receipts.',
+      'Unbroken Technologies builds unified School Management Systems, Learning Management Systems (LMS), and student-parent portals engineered for clarity, speed, and zero duplicate clerical work. Administrators gain real-time visibility into admissions, fee collections, and academic progress from any browser.',
+    ],
+    challenges: [
+      'Manual fee register updates and time-consuming receipt issuance during admission seasons',
+      'Disconnected student attendance, timetable, and parent-teacher communication channels',
+      'Lack of structured online course delivery, assignment tracking, and assessment analytics',
+      'Difficulty tracking transport routes, hostel dues, and class-wise pending fee ageing',
+      'Fragile third-party portals with recurring per-student SaaS pricing overheads',
+    ],
+    solutions: [
+      'Automated student fee schedules, installment reminders, and branded A4 PDF fee receipts',
+      'Role-based portals for principals, teachers, accountants, students, and parents',
+      'Structured LMS modules with video lessons, downloadable notes, quizzes, and certificates',
+      'Digital attendance, exam marks entry, and automated report card generation',
+      'Real-time collection vs. expense reports and class-wise outstanding registers',
+    ],
+    keyModules: [
+      { title: 'Admissions & Student SIS', description: 'Enquiry tracking, online admission forms, document uploads, and centralized student profiles.' },
+      { title: 'Fee Billing & Installment Ledgers', description: 'Class-wise fee structures, late-fee rules, concession approvals, and instant PDF receipts.' },
+      { title: 'Learning Management (LMS)', description: 'Course chapters, video streaming integration, quizzes, assignments, and learner progress tracking.' },
+      { title: 'Attendance & Examinations', description: 'Daily student & faculty attendance, marks entry, grading scales, and printable marksheets.' },
+      { title: 'Parent & Student Mobile/Web Portal', description: 'Notices, fee status, homework updates, and downloadable receipts in one clean interface.' },
+      { title: 'Faculty HR & Payroll', description: 'Staff profiles, leave approvals, and monthly salary slip generation integrated with campus finance.' },
+    ],
+    benefits: [
+      'Eliminates manual fee receipt errors and accelerates daily counter reconciliation',
+      'Keeps parents, teachers, and students aligned on attendance and academic milestones',
+      'Full institutional data ownership without per-student recurring subscription fees',
+    ],
+    complianceNotes: [
+      'Separated academic, administrative, and accountant role permissions',
+      'Immutable receipt numbering sequenced cleanly by academic/financial year',
+      'Mobile-responsive portals optimized for low-bandwidth access across regional towns',
+    ],
+    recommendedProductSlugs: ['school-management-software', 'learning-management-system', 'hrms-software'],
+    recommendedServiceSlugs: ['web-development', 'mobile-development', 'custom-software'],
+    metaTitle: 'Education Software, School ERP & LMS Development | Unbroken Technologies',
+    metaDescription:
+      'Custom school management software, student fee billing, parent portals, and LMS platforms engineered by Unbroken Technologies in Kolkata & West Bengal.',
+    seoKeywords: [
+      'School Management Software India',
+      'LMS Development Company Kolkata',
+      'Student Fee Management System',
+      'Education ERP West Bengal',
+      'E-Learning Portal Development',
+    ],
+    faqs: [
+      {
+        question: 'Does the fee system support partial installments and multiple fee heads?',
+        answer:
+          'Yes. Tuition, transport, exam, and lab fees can be billed per term or installment with automatic outstanding tracking and instant PDF receipts.',
+      },
+      {
+        question: 'Can coaching institutes or training centers use the LMS standalone?',
+        answer:
+          'Yes. Our Learning Management System can be deployed independently for online courses, batches, assessments, and digital certificates.',
+      },
+      {
+        question: 'Is a mobile app or mobile-friendly parent portal included?',
+        answer:
+          'Every portal works cleanly on mobile browsers, and native/cross-platform Android & iOS companion apps can be added as needed.',
+      },
+    ],
+  },
+  {
+    slug: 'finance',
+    name: 'Finance & Fintech',
+    tagline: 'High-integrity ledgers, tracking, and reporting systems.',
+    description: 'Financial management software, loan systems, and reporting solutions.',
+    iconName: 'Landmark',
+    overview: [
+      'Microfinance institutions, NBFCs, credit societies, and corporate finance teams require rock-solid arithmetic precision, multi-branch accountability, and auditable financial workflows. Standard off-the-shelf CRMs or floating-point spreadsheets cannot protect installment schedules, GST tax splits, credit notes, or multi-invoice payment allocations.',
+      'Backed by our proven delivery for Bandhu Microfinance and enterprise finance operations, Unbroken Technologies builds transactional PostgreSQL financial systems with decimal-safe calculations, automated ageing reports, customer ledgers, and branch-level RBAC.',
+    ],
+    challenges: [
+      'Strict audit, KYC, and multi-branch reconciliation requirements across field staff',
+      'Floating-point rounding errors or inconsistent accrual vs. cash collection reporting',
+      'Lack of real-time outstanding ageing visibility across overdue accounts',
+      'Risk of silent edits or unauthorized deletions on issued invoices and posted receipts',
+      'Time-consuming manual preparation of customer statements and tax summaries',
+    ],
+    solutions: [
+      'Database-transactional PostgreSQL ledgers with decimal-safe server-side math',
+      'Strict separation of quotations, proforma documents, issued invoices, credit notes, and cash receipts',
+      'Automated outstanding ageing buckets (Not Due, 1–30, 31–60, 61–90, 90+ days)',
+      'Branch and collector role restrictions with maker-checker approvals and audit logs',
+      'Verified Razorpay/Stripe payment webhooks alongside audited manual collection entry',
+    ],
+    keyModules: [
+      { title: 'Member Onboarding & KYC Vault', description: 'Branch assignment, verification checklists, and private document storage via signed URLs.' },
+      { title: 'Invoicing, Credit Notes & Quotations', description: 'Atomic FY document sequences, tax-exclusive/inclusive modes, and PDF templates.' },
+      { title: 'Collections & Multi-Invoice Allocation', description: 'Split receipts, customer advances, payment reversals via reversing entries, and PDF receipts.' },
+      { title: 'Loan & Repayment Schedules', description: 'Installment tracking, due alerts, field collection logs, and daily branch closing.' },
+      { title: 'Financial Dashboards & Ledger Exports', description: 'Invoiced vs. cash collection charts, customer statements, and Excel/CSV/PDF registers.' },
+      { title: 'Granular Finance RBAC', description: 'Separate permissions for viewing, creating drafts, issuing documents, and reversing payments.' },
+    ],
+    benefits: [
+      'Eliminates double-counting between invoiced revenue and collected payments',
+      'Instant visibility into overdue receivables and branch collection performance',
+      'Full audit trail recording user identity and timestamp for every financial state change',
+    ],
+    complianceNotes: [
+      'Issued financial documents are locked against silent edits; adjustments use Credit Notes or reversals',
+      'All calculations run server-side using decimal-safe precision (never raw JS floats)',
+      'Configurable Indian GST (CGST/SGST/IGST) or Non-GST operation per company settings',
+    ],
+    recommendedProductSlugs: ['enterprise-resource-planning-software', 'customer-relationship-management-software'],
+    recommendedServiceSlugs: ['custom-software', 'enterprise-software-development', 'api-integration'],
+    metaTitle: 'Finance & Microfinance Software Development | Unbroken Technologies',
+    metaDescription:
+      'Transactional financial management platforms, microfinance collection suites, invoicing ledgers, and custom fintech portals built by Unbroken Technologies.',
+    seoKeywords: [
+      'Microfinance Software Development India',
+      'Fintech Software Company Kolkata',
+      'Enterprise Invoicing & Ledger System',
+      'Loan Collection Management Software',
+      'Custom Accounting Portal Development',
+    ],
+    faqs: [
+      {
+        question: 'How do you prevent duplicate document numbers or race conditions?',
+        answer:
+          'Quotation, invoice, and receipt numbers are generated atomically inside PostgreSQL database functions using row-locked financial-year sequences.',
+      },
+      {
+        question: 'Can field agents record collections without deleting posted transactions?',
+        answer:
+          'Yes. Field or executive roles can record collections subject to configured permissions, while issued invoices and verified receipts remain protected from deletion.',
+      },
+      {
+        question: 'Do you support Indian GST rules as well as Non-GST invoicing?',
+        answer:
+          'Yes. GST registration, HSN/SAC codes, CGST/SGST/IGST place-of-supply splits, and Non-GST billing are configurable per company profile.',
+      },
+    ],
+  },
+  {
+    slug: 'retail-ecommerce',
+    name: 'Retail & E-Commerce',
+    tagline: 'Omnichannel storefronts and real-time stock control.',
+    description: 'Online stores, POS billing, inventory management, and customer engagement platforms.',
+    iconName: 'ShoppingBag',
+    overview: [
+      'Modern retail businesses operate across physical store counters, warehouses, wholesale buyers, and online e-commerce storefronts. When store POS systems and online stores run on disconnected databases, businesses face oversold stock, manual price updates, and messy GST reconciliation at month-end.',
+      'Unbroken Technologies builds unified Retail Management, POS Billing, and custom E-Commerce platforms that keep SKUs, pricing tiers, warehouse inventory, and GST billing synchronized in real time—complete with barcode support and Razorpay/Stripe checkout integrations.',
+    ],
+    challenges: [
+      'Stock mismatches between physical retail counters, godowns, and online storefronts',
+      'Slow checkout queues caused by legacy billing software lacking keyboard/barcode shortcuts',
+      'Complex GST rate slabs, HSN codes, customer discounts, and return/credit note handling',
+      'Limited visibility into fast-moving SKUs, dead stock, and store-wise profit margins',
+      'High marketplace commissions or inflexible SaaS storefront plugins',
+    ],
+    solutions: [
+      'Real-time multi-warehouse stock deduction across POS counters and online orders',
+      'Fast barcode/SKU search, split tender payments (Cash/UPI/Card), and instant GST bills',
+      'SEO-structured custom e-commerce storefronts built on Next.js for sub-second page loads',
+      'Supplier purchase orders, GRN stock-in workflows, and automated low-stock alerts',
+      'Unified customer loyalty profiles, credit balances, and automated WhatsApp/email receipts',
+    ],
+    keyModules: [
+      { title: 'Counter POS Billing Terminal', description: 'Barcode scanning, quick item lookup, hold-bill queues, and thermal/A4 GST receipts.' },
+      { title: 'Custom E-Commerce Storefront', description: 'SEO-optimized product catalogs, variant filtering, cart recovery, and verified payment gateways.' },
+      { title: 'Multi-Store Inventory Control', description: 'Godown-to-store stock transfers, batch tracking, stock adjustments, and reorder levels.' },
+      { title: 'Purchase & Vendor Ledgers', description: 'Supplier POs, purchase bills, vendor payments, and landed cost calculations.' },
+      { title: 'Returns & Credit Notes', description: 'Seamless sales return processing with automatic stock restocking and credit note issuance.' },
+      { title: 'Store Analytics & GST Summary', description: 'Daily counter closing, category margins, HSN-wise tax reports, and Excel exports.' },
+    ],
+    benefits: [
+      'Zero overselling between physical stores and online e-commerce checkout',
+      'Faster checkout turnaround at peak retail hours with keyboard-friendly POS UI',
+      'Direct-to-consumer digital storefront engineered for high Google PageSpeed & SEO',
+    ],
+    complianceNotes: [
+      'Supports HSN-wise tax slabs with CGST/SGST (intra-state) and IGST (inter-state) splits',
+      'Verified payment provider webhook confirmation for online orders (no unverified status updates)',
+      'Cashier and store-manager permission boundaries preventing unauthorized discount overrides',
+    ],
+    recommendedProductSlugs: ['pos-billing-software', 'retail-management-software', 'inventory-management-software'],
+    recommendedServiceSlugs: ['e-commerce-development', 'web-development', 'seo-digital-marketing'],
+    metaTitle: 'Retail POS Billing, Inventory & E-Commerce Software | Unbroken Technologies',
+    metaDescription:
+      'Custom retail management software, GST POS billing systems, warehouse inventory control, and high-speed Next.js e-commerce platforms by Unbroken Technologies.',
+    seoKeywords: [
+      'Retail POS Billing Software India',
+      'E-Commerce Development Company Kolkata',
+      'Inventory Management Software West Bengal',
+      'Omnichannel Retail ERP',
+      'GST Billing & Stock Control Software',
+    ],
+    faqs: [
+      {
+        question: 'Can one backend inventory power both our physical store POS and online storefront?',
+        answer:
+          'Yes. Both channels read and deduct atomically from the same PostgreSQL stock ledger so inventory stays accurate across every location.',
+      },
+      {
+        question: 'Do you integrate Indian payment gateways and shipping APIs?',
+        answer:
+          'Yes. We integrate Razorpay, Stripe, UPI workflows, and third-party courier/shipping webhooks cleanly.',
+      },
+      {
+        question: 'Will our e-commerce storefront rank well on Google Search?',
+        answer:
+          'We build storefronts with server-rendered product URLs, Product Schema.org structured data, XML sitemaps, and optimized WebP imagery.',
+      },
+    ],
+  },
+  {
+    slug: 'manufacturing',
+    name: 'Manufacturing',
+    tagline: 'Production planning and multi-department ERP.',
+    description: 'ERP systems, production tracking, and business process automation.',
+    iconName: 'Factory',
+    overview: [
+      'Manufacturing units and B2B industrial suppliers coordinate raw material procurement, Bills of Material (BOM), shop-floor job work, quality checks, finished-goods warehousing, B2B quotations, and GST dispatch invoicing. Relying on isolated spreadsheets obscures true job costing and delays production schedules.',
+      'Unbroken Technologies designs modular Manufacturing ERP and B2B operations portals—proven through engagements like Sri Ganesh Enterprise—that connect procurement, production, inventory, sales quotations, and finance under one transparent workflow.',
+    ],
+    challenges: [
+      'Raw material shortages, over-ordering, and wastage due to manual BOM tracking',
+      'Spreadsheet-bound job costing making per-batch profitability hard to measure',
+      'Slow turnaround on custom B2B dealer/distributor quotations and purchase orders',
+      'Disconnected dispatch challans, e-way references, and tax invoices',
+      'Lack of real-time visibility across factory floors, stores, and sales offices',
+    ],
+    solutions: [
+      'Multi-level Bill of Materials (BOM), material requisition, and production batch tracking',
+      'Procurement-to-pay workflow linking supplier RFQs, POs, GRN quality checks, and stock entry',
+      'One-click B2B quotation-to-invoice conversion with partial dispatch support',
+      'Real-time raw material vs. finished goods inventory valuation and consumption variance reports',
+      'Dealer/distributor portal for structured B2B order requests and payment status tracking',
+    ],
+    keyModules: [
+      { title: 'BOM & Production Planning', description: 'Define component recipes, work orders, stage progress, and finished goods output.' },
+      { title: 'Procurement & Vendor Management', description: 'Material indents, purchase orders, GRN verification, and vendor balance tracking.' },
+      { title: 'B2B Quotations & Tax Invoicing', description: 'Tiered B2B pricing, custom discounts, delivery challans, and GST tax invoices.' },
+      { title: 'Raw Material & Finished Warehouse', description: 'Lot/batch traceability, minimum stock alerts, and warehouse transfer logs.' },
+      { title: 'Quality Control & Dispatch', description: 'Pre-dispatch inspection checklists, packing slips, and shipment tracking notes.' },
+      { title: 'Workforce Attendance & Payroll', description: 'Shift tracking, overtime rules, and salary calculations via integrated HRMS.' },
+    ],
+    benefits: [
+      'Reduces material wastage and prevents unexpected production stoppages',
+      'Gives management clear visibility into order-wise costs, margins, and receivables',
+      'Accelerates B2B buyer quotation turnaround and dispatch accuracy',
+    ],
+    complianceNotes: [
+      'Full HSN/SAC product master with custom units (pcs, kg, ton, meter, box)',
+      'Immutable quotation revision history and partial-invoicing controls',
+      'Department-wise RBAC isolating shop-floor, storekeeper, sales, and finance permissions',
+    ],
+    recommendedProductSlugs: ['enterprise-resource-planning-software', 'inventory-management-software', 'hrms-software'],
+    recommendedServiceSlugs: ['erp-development', 'custom-software', 'enterprise-software-development'],
+    metaTitle: 'Manufacturing ERP & B2B Industrial Software | Unbroken Technologies',
+    metaDescription:
+      'Custom manufacturing ERP software covering BOM, procurement, production tracking, warehouse inventory, B2B quotations, and GST invoicing by Unbroken Technologies.',
+    seoKeywords: [
+      'Manufacturing ERP Software India',
+      'Custom ERP Development Kolkata',
+      'Production & BOM Tracking Software',
+      'B2B Industrial Ordering Portal',
+      'Howrah Manufacturing Software Company',
+    ],
+    faqs: [
+      {
+        question: 'Can we start with inventory and invoicing first and add production modules later?',
+        answer:
+          'Yes. Our modular ERP architecture lets you roll out core inventory, quotations, and billing in Phase 1 and layer BOM or shop-floor tracking cleanly in Phase 2.',
+      },
+      {
+        question: 'Does the ERP handle partial deliveries and milestone billing?',
+        answer:
+          'Yes. Accepted B2B quotations support partial invoicing and balance tracking so linked invoices never exceed the approved order value.',
+      },
+      {
+        question: 'Can field dealers or procurement buyers submit orders online?',
+        answer:
+          'Yes. We can include an authenticated B2B dealer portal connected directly to your CRM and order fulfillment pipeline.',
+      },
+    ],
+  },
+  {
+    slug: 'logistics',
+    name: 'Logistics & Supply Chain',
+    tagline: 'Real-time fleet, shipment, and export operations.',
+    description: 'Fleet management, shipment tracking, and operational software solutions.',
+    iconName: 'Truck',
+    overview: [
+      'Logistics operators, freight forwarders, export houses, and fleet networks depend on timely shipment visibility, error-free dispatch documentation, and responsive client communication. Manual Excel trackers and phone-based status updates create operational blind spots and delay billing cycles.',
+      'Drawing on our client platforms for Abhi Enterprise, Intelligent Tracking Limited, and Rydon, Unbroken Technologies delivers fleet portals, shipment status tracking workflows, export enquiry engines, and automated trip/consignment billing systems.',
+    ],
+    challenges: [
+      'Delayed visibility into consignment status, route milestones, and proof of delivery (POD)',
+      'Manual preparation of export/dispatch quotes, bills, and client status updates',
+      'High enquiry drop-off when international or B2B shippers lack a clear digital catalog',
+      'Fleet maintenance expenses, fuel logs, and driver settlements tracked in separate sheets',
+      'Difficulty reconciling trip revenues against vendor and operational expenses',
+    ],
+    solutions: [
+      'Interactive shipment & consignment portals with milestone status timelines and POD uploads',
+      'SEO-structured B2B export & logistics portals capturing validated trade enquiries into CRM',
+      'Automated consignment/freight invoicing, credit notes, and customer ledger statements',
+      'Vehicle maintenance, fuel, and trip expense tracking with category-wise margin reports',
+      'API integrations with GPS telemetry, webhook notifications, and client ERP systems',
+    ],
+    keyModules: [
+      { title: 'Consignment & Shipment Tracking', description: 'Booking numbers, origin/destination checkpoints, status updates, and POD attachments.' },
+      { title: 'Fleet & Trip Management', description: 'Vehicle registry, route assignments, service due reminders, and trip sheets.' },
+      { title: 'Freight Quotations & Billing', description: 'Route/weight-based quoting, multi-trip invoicing, and automated outstanding ageing.' },
+      { title: 'Export Trade & Client Portal', description: 'Global service showcase, trade inquiry pipelines, and downloadable shipment documents.' },
+      { title: 'Fleet & Route Expense Control', description: 'Fuel, toll, repair, and vendor payout tracking tied directly to monthly cashflow.' },
+      { title: 'API & Webhook Integrations', description: 'Connect GPS providers, courier APIs, WhatsApp alerts, and customer ERP endpoints.' },
+    ],
+    benefits: [
+      'Cuts manual status-check calls with clear digital shipment visibility',
+      'Improves B2B export lead capture and international buyer credibility',
+      'Gives operations managers real-time trip revenue vs. expense clarity',
+    ],
+    complianceNotes: [
+      'Private cloud document storage for PODs, export files, and invoices with signed URLs',
+      'Role-based access separating dispatch coordinators, drivers/vendors, and finance',
+      'Mobile-friendly portals accessible across field operations and low-bandwidth routes',
+    ],
+    recommendedProductSlugs: ['enterprise-resource-planning-software', 'customer-relationship-management-software', 'inventory-management-software'],
+    recommendedServiceSlugs: ['custom-software', 'api-integration', 'web-development'],
+    metaTitle: 'Logistics, Fleet & Export Portal Software Development | Unbroken Technologies',
+    metaDescription:
+      'Custom logistics portals, fleet management, shipment tracking workflows, and B2B export web platforms engineered by Unbroken Technologies.',
+    seoKeywords: [
+      'Logistics Software Development India',
+      'Fleet Management Portal Kolkata',
+      'Shipment Tracking System Development',
+      'Export Business Web Portal',
+      'Supply Chain Automation West Bengal',
+    ],
+    faqs: [
+      {
+        question: 'Can you integrate existing GPS hardware or third-party courier APIs?',
+        answer:
+          'Yes. Our API Integration team builds typed REST and webhook connectors to ingest live location or shipment status events into your portal.',
+      },
+      {
+        question: 'Can clients log in to view shipment progress and download invoices?',
+        answer:
+          'Yes. We build customer-facing portals where buyers securely view shipment milestones and download authorized PDF invoices via time-limited signed links.',
+      },
+      {
+        question: 'Do you build SEO portals for international export businesses?',
+        answer:
+          'Yes. We design fast, search-indexed export capability portals that capture global trade enquiries directly into your Lead CRM.',
+      },
+    ],
+  },
+  {
+    slug: 'travel-tourism',
+    name: 'Travel & Tourism',
+    tagline: 'B2B travel portals and itinerary automation.',
+    description: 'B2B travel portals, booking engines, and customer management solutions.',
+    iconName: 'Plane',
+    overview: [
+      'Travel agencies, tour operators, corporate mobility providers, and B2B destination management companies juggle custom multi-day itineraries, supplier rate sheets, group bookings, shuttle scheduling, and staged customer advances. Building quotes manually in Word documents slows response times and causes pricing errors.',
+      'Unbroken Technologies builds Travel Management Software, booking & shuttle enquiry platforms (as delivered for Rydon Shuttle Services), and itinerary quotation builders that help travel teams respond to travellers faster and track supplier vs. client balances cleanly.',
+    ],
+    challenges: [
+      'Time-consuming manual creation of multi-day tour itineraries and revised quotations',
+      'Frequent package price revisions leading to version confusion with clients',
+      'Supplier, hotel, and transport vendor settlements tracked outside core accounting',
+      'No centralized CRM reminder system for seasonal leads and corporate shuttle renewals',
+      'Difficulty tracking advance deposits, milestone collections, and cancellations/refunds',
+    ],
+    solutions: [
+      'Template-driven itinerary and package quotation builder with multi-version history',
+      'Shareable online quotation approval links + branded A4 PDF itineraries and invoices',
+      'Automated advance, second-installment, and final pre-departure payment schedules',
+      'Integrated Lead CRM capturing website trip inquiries, WhatsApp leads, and follow-up dates',
+      'Customer and vendor booking ledgers tracking receipts, commissions, and refunds',
+    ],
+    keyModules: [
+      { title: 'Itinerary & Package Builder', description: 'Day-wise schedules, hotel/transfer inclusions, exclusions, and PDF proposals.' },
+      { title: 'Travel Lead CRM & Follow-Ups', description: 'Destination enquiry capture, priority tagging, agent assignment, and reminder queues.' },
+      { title: 'Shuttle & Fleet Scheduling', description: 'Route schedules, commuter/corporate shuttle enquiry flows, and capacity planning.' },
+      { title: 'Staged Payments & Receipts', description: 'Booking deposits, installment reminders, multi-payment receipts, and cancellation logs.' },
+      { title: 'Vendor & Hotel Settlement Tracker', description: 'Monitor supplier payouts against customer bookings to safeguard trip margins.' },
+      { title: 'SEO Travel Website & Booking Intake', description: 'High-speed package showcase pages optimized for search and mobile conversions.' },
+    ],
+    benefits: [
+      'Sends polished itinerary quotations in minutes instead of hours—winning more bookings',
+      'Keeps client advances, vendor dues, and net trip profitability crystal clear',
+      'Eliminates missed follow-ups during peak holiday and corporate travel seasons',
+    ],
+    complianceNotes: [
+      'Preserves immutable quotation versions whenever itineraries or pax counts are revised',
+      'Tracks refunds and cancellations with audited reversing entries rather than overwriting payments',
+      'Mobile-first booking enquiry UX built for high conversion rates on smartphones',
+    ],
+    recommendedProductSlugs: ['travel-management-software', 'customer-relationship-management-software'],
+    recommendedServiceSlugs: ['web-development', 'mobile-development', 'crm-development'],
+    metaTitle: 'Travel Management Software, B2B Portals & Booking Systems | Unbroken Technologies',
+    metaDescription:
+      'Custom travel management software, itinerary quotation builders, shuttle booking portals, and travel CRM systems developed by Unbroken Technologies.',
+    seoKeywords: [
+      'Travel Management Software India',
+      'Tour Operator CRM & Itinerary Builder',
+      'B2B Travel Portal Development Kolkata',
+      'Shuttle Booking Platform Development',
+      'Siliguri Travel Agency Software',
+    ],
+    faqs: [
+      {
+        question: 'Can agents revise a tour quote while keeping earlier pricing versions?',
+        answer:
+          'Yes. Revising a sent quotation automatically creates a new numbered version while preserving previous versions for complete reference.',
+      },
+      {
+        question: 'Can travellers view and approve their quotation online?',
+        answer:
+          'Yes. Our secure expiring share links allow clients to review deliverables, pricing, and payment milestones and submit acceptance online.',
+      },
+      {
+        question: 'Does it support mobile booking enquiries for shuttle or cab services?',
+        answer:
+          'Yes. We build mobile-first route discovery and instant WhatsApp/web booking enquiry workflows tailored to commuter and tour fleets.',
+      },
+    ],
+  },
+  {
+    slug: 'real-estate',
+    name: 'Real Estate',
+    tagline: 'Lead pipelines and property booking management.',
+    description: 'Property management software, CRM solutions, and lead management systems.',
+    iconName: 'Building2',
+    overview: [
+      'Real estate developers, property consultants, and commercial leasing teams invest heavily in digital marketing and channel partners—yet high-intent buyer enquiries frequently slip through spreadsheets without timely site-visit follow-ups or transparent unit availability tracking.',
+      'Unbroken Technologies delivers purpose-built Real Estate CRM, property inventory & unit booking systems, and milestone payment portals that guide buyers seamlessly from first ad click and site visit to allotment, construction-linked demand notes, and final handover.',
+    ],
+    challenges: [
+      'Lead leakage across Google Ads, Meta forms, property portals, and broker referrals',
+      'Outdated unit/flat availability spreadsheets causing booking conflicts across sales teams',
+      'Missed site-visit reminders and lack of visibility into broker/executive pipeline performance',
+      'Complex milestone/construction-linked payment demands and overdue follow-ups',
+      'Manual generation of cost sheets, allotment quotations, and payment receipts',
+    ],
+    solutions: [
+      'Centralized Real Estate CRM with UTM source attribution, Kanban stages, and automated follow-up reminders',
+      'Live unit inventory matrix (Available, Blocked, Booked, Allotted) across towers and projects',
+      'Instant cost-sheet quotations with milestone payment schedules and PDF download',
+      'Milestone invoicing, advance tracking, receipt PDFs, and buyer ledger statements',
+      'High-converting property landing pages with interactive floor/location showcases',
+    ],
+    keyModules: [
+      { title: 'Omnichannel Lead CRM', description: 'Capture website, Google, Meta, WhatsApp, and broker leads with agent routing.' },
+      { title: 'Project & Unit Inventory Matrix', description: 'Real-time status tracking for plots, flats, and commercial units across phases.' },
+      { title: 'Site Visit & Activity Timeline', description: 'Schedule site visits, log call outcomes, and track executive follow-up discipline.' },
+      { title: 'Cost Sheet & Milestone Billing', description: 'Generate booking quotations, demand notices, tax breakdowns, and PDF receipts.' },
+      { title: 'Channel Partner / Broker Tracking', description: 'Attribute broker referrals, track bookings, and manage commission approvals cleanly.' },
+      { title: 'Buyer Document Vault', description: 'Store KYC, allotment letters, and payment proofs inside private signed storage.' },
+    ],
+    benefits: [
+      'Maximizes ROI on property ad spend by ensuring zero uncontacted leads',
+      'Prevents double-booking with a single real-time source of unit availability truth',
+      'Standardizes buyer cost sheets, payment schedules, and ledger statements',
+    ],
+    complianceNotes: [
+      'Configurable tax rules for statutory applicability and customizable demand schedules',
+      'Role-based sales executive vs. finance approvals for discounts, cancellations, and refunds',
+      'Clean analytics tracking (`generate_lead`, `quote_request`) without exposing buyer PII',
+    ],
+    recommendedProductSlugs: ['customer-relationship-management-software', 'enterprise-resource-planning-software'],
+    recommendedServiceSlugs: ['crm-development', 'web-development', 'seo-digital-marketing'],
+    metaTitle: 'Real Estate CRM, Property Booking & Lead Management Software | Unbroken Technologies',
+    metaDescription:
+      'Custom real estate CRM, unit inventory tracking, site-visit pipelines, milestone billing, and property portals built by Unbroken Technologies.',
+    seoKeywords: [
+      'Real Estate CRM Software India',
+      'Property Management Software Kolkata',
+      'Builder Milestone Billing Software',
+      'Real Estate Lead Management System',
+      'Channel Partner CRM Development',
+    ],
+    faqs: [
+      {
+        question: 'Can leads from website enquiry forms and ad campaigns flow directly into the CRM?',
+        answer:
+          'Yes. Website forms automatically capture UTM source/campaign parameters and route enquiries into your CRM pipeline with notifications.',
+      },
+      {
+        question: 'How does milestone-based buyer billing work?',
+        answer:
+          'Accepted booking quotations convert seamlessly into milestone invoices with automated tracking of received advances, partial payments, and remaining balance due.',
+      },
+      {
+        question: 'Can sales executives create quotes without modifying posted receipts?',
+        answer:
+          'Yes. Granular RBAC separates lead and quotation creation from payment verification, reversals, and financial settings.',
+      },
+    ],
+  },
 ];
 
 export const VERIFIED_TECH_STACK: Record<string, { name: string; description: string; logos: string[] }[]> = {
@@ -1525,7 +2525,10 @@ const TECH_LOGO_MAP: Record<string, string> = {
   typescript: '/images/technologies/typescript.svg',
   javascript: '/images/technologies/javascript.svg',
   html5: '/images/technologies/html5.svg',
+  html: '/images/technologies/html5.svg',
   css3: '/images/technologies/css3.svg',
+  css: '/images/technologies/css3.svg',
+  bootstrap: '/images/technologies/bootstrap.svg',
   vite: '/images/technologies/vitejs.svg',
   figma: '/images/technologies/figma.svg',
   'tailwind css': '/images/technologies/tailwindcss.svg',
@@ -1543,6 +2546,9 @@ const TECH_LOGO_MAP: Record<string, string> = {
   postgresql: '/images/technologies/postgresql.svg',
   mongodb: '/images/technologies/mongodb.svg',
   mysql: '/images/technologies/mysql.svg',
+  php: '/images/technologies/php.svg',
+  laravel: '/images/technologies/laravel.svg',
+  codeigniter: '/images/technologies/codeigniter.svg',
   supabase: '/images/technologies/supabase.svg',
   flutter: '/images/technologies/flutter.svg',
   dart: '/images/technologies/dart.svg',

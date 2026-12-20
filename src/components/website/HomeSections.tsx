@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, CheckCircle2, CreditCard, Monitor, ShieldCheck, Sparkles, Webhook } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -63,7 +64,13 @@ export function InteractiveProductShowcase({ products }: { products: ProductPrev
       </div>
 
       {/* Interactive Dashboard Preview Card */}
-      <div className="lg:col-span-7 rounded-2xl border border-surface-border bg-navy-deep p-6 sm:p-8 text-white shadow-enterprise-lg">
+      <motion.div
+        key={active.slug}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="lg:col-span-7 rounded-2xl border border-surface-border bg-navy-deep p-6 sm:p-8 text-white shadow-enterprise-lg"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-brand-cyan">
@@ -122,76 +129,182 @@ export function InteractiveProductShowcase({ products }: { products: ProductPrev
             </Link>
           </Button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
 
 export function TechStackTabs() {
   const categories = Object.keys(VERIFIED_TECH_STACK);
+  const [activeCategory, setActiveCategory] = useState<string>(categories[0] || '');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.08 });
+  const prefersReduced = useReducedMotion();
+
+  // Flatten unique SVG technology items for the continuous ambient logo ribbon
+  const marqueeTechs = React.useMemo(() => {
+    const seen = new Set<string>();
+    const items: { name: string; logo: string }[] = [];
+    for (const list of Object.values(VERIFIED_TECH_STACK)) {
+      for (const item of list) {
+        if (item.logos.length > 0) {
+          const primaryLogo = item.logos[0];
+          if (!seen.has(primaryLogo)) {
+            seen.add(primaryLogo);
+            items.push({ name: item.name, logo: primaryLogo });
+          }
+        }
+      }
+    }
+    return items;
+  }, []);
+
   return (
-    <Tabs defaultValue={categories[0]} className="w-full">
-      <div className="flex justify-center">
-        <TabsList className="flex-wrap h-auto justify-center gap-1">
-          {categories.map((cat) => (
-            <TabsTrigger key={cat} value={cat}>
-              {cat}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </div>
-      {categories.map((cat) => (
-        <TabsContent key={cat} value={cat}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {VERIFIED_TECH_STACK[cat].map((tech) => (
-              <div
-                key={tech.name}
-                className="group enterprise-card enterprise-card-hover p-6 flex items-start gap-4"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white p-2 shadow-xs transition-transform duration-200 group-hover:scale-105">
-                  {tech.logos.length === 1 ? (
-                    <Image
-                      src={tech.logos[0]}
-                      alt={`${tech.name} logo`}
-                      width={32}
-                      height={32}
-                      unoptimized
-                      className="h-8 w-8 object-contain"
+    <div ref={containerRef} className="w-full space-y-10">
+      <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
+        <div className="flex justify-center">
+          <TabsList className="flex-wrap h-auto justify-center gap-1 bg-white/80 p-1.5 shadow-enterprise-xs">
+            {categories.map((cat) => {
+              const isActive = cat === activeCategory;
+              return (
+                <TabsTrigger
+                  key={cat}
+                  value={cat}
+                  className="relative z-10 data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-colors"
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="tech-stack-active-tab"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 380, damping: 32 }
+                      }
+                      className="absolute inset-0 -z-10 rounded-lg bg-white shadow-enterprise-sm ring-1 ring-brand-cyan/25"
                     />
-                  ) : tech.logos.length > 1 ? (
-                    <div className="flex items-center justify-center gap-1">
-                      {tech.logos.map((logo, idx) => (
-                        <Image
-                          key={logo}
-                          src={logo}
-                          alt={`${tech.name} logo ${idx + 1}`}
-                          width={18}
-                          height={18}
-                          unoptimized
-                          className="h-[18px] w-[18px] object-contain"
-                        />
-                      ))}
-                    </div>
-                  ) : tech.name.includes('OWASP') ? (
-                    <ShieldCheck className="h-6 w-6 text-brand-royal" />
-                  ) : tech.name.includes('Razorpay') ? (
-                    <CreditCard className="h-6 w-6 text-brand-purple" />
-                  ) : tech.name.includes('LLM') || tech.name.includes('Testing') ? (
-                    <Sparkles className="h-6 w-6 text-brand-cyan" />
-                  ) : (
-                    <Webhook className="h-6 w-6 text-brand-royal" />
                   )}
-                </div>
-                <div>
-                  <h3 className="font-heading text-base font-bold text-ink-heading">{tech.name}</h3>
-                  <p className="mt-1 text-xs text-ink-body leading-relaxed">{tech.description}</p>
-                </div>
+                  <span className={isActive ? 'font-semibold text-navy-deep' : ''}>{cat}</span>
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <TabsContent key={activeCategory} value={activeCategory} forceMount className="mt-8">
+            <motion.div
+              key={activeCategory}
+              initial={prefersReduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReduced ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {(VERIFIED_TECH_STACK[activeCategory] || []).map((tech, idx) => (
+                <motion.div
+                  key={tech.name}
+                  initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.96 }}
+                  animate={
+                    prefersReduced || isInView
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: 18, scale: 0.96 }
+                  }
+                  whileHover={
+                    prefersReduced
+                      ? undefined
+                      : { y: -4, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }
+                  }
+                  transition={{
+                    duration: 0.38,
+                    delay: prefersReduced ? 0 : Math.min(idx, 11) * 0.045,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group enterprise-card enterprise-card-hover p-6 flex items-start gap-4 transition-colors hover:border-brand-cyan/40"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white p-2 shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:border-brand-cyan/40 group-hover:shadow-enterprise-sm">
+                    {tech.logos.length === 1 ? (
+                      <Image
+                        src={tech.logos[0]}
+                        alt={`${tech.name} logo`}
+                        width={32}
+                        height={32}
+                        unoptimized
+                        className="h-8 w-8 object-contain"
+                      />
+                    ) : tech.logos.length > 1 ? (
+                      <div className="flex items-center justify-center gap-1">
+                        {tech.logos.map((logo, logoIdx) => (
+                          <Image
+                            key={logo}
+                            src={logo}
+                            alt={`${tech.name} logo ${logoIdx + 1}`}
+                            width={18}
+                            height={18}
+                            unoptimized
+                            className="h-[18px] w-[18px] object-contain"
+                          />
+                        ))}
+                      </div>
+                    ) : tech.name.includes('OWASP') ? (
+                      <ShieldCheck className="h-6 w-6 text-brand-royal" />
+                    ) : tech.name.includes('Razorpay') ? (
+                      <CreditCard className="h-6 w-6 text-brand-purple" />
+                    ) : tech.name.includes('LLM') || tech.name.includes('Testing') ? (
+                      <Sparkles className="h-6 w-6 text-brand-cyan" />
+                    ) : (
+                      <Webhook className="h-6 w-6 text-brand-royal" />
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-base font-bold text-ink-heading transition-colors group-hover:text-brand-royal">
+                      {tech.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-ink-body leading-relaxed">{tech.description}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </TabsContent>
+        </AnimatePresence>
+      </Tabs>
+
+      {/* Continuous Animated Technology Ecosystem Ribbon */}
+      {marqueeTechs.length > 0 && (
+        <div className="group relative overflow-hidden rounded-2xl border border-surface-border bg-white/80 py-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-surface-light to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-surface-light to-transparent"
+          />
+
+          <div className="flex w-max animate-tech-marquee group-hover:[animation-play-state:paused]">
+            {[0, 1].map((dup) => (
+              <div key={dup} aria-hidden={dup === 1} className="flex items-center gap-4 pr-4">
+                {marqueeTechs.map((item) => (
+                  <div
+                    key={`${dup}-${item.name}`}
+                    className="flex items-center gap-2.5 rounded-xl border border-surface-border bg-surface-light/70 px-4 py-2 text-xs font-semibold text-ink-heading shadow-2xs transition-colors hover:border-brand-cyan/40 hover:bg-white"
+                  >
+                    <Image
+                      src={item.logo}
+                      alt={dup === 1 ? '' : `${item.name} icon`}
+                      width={20}
+                      height={20}
+                      unoptimized
+                      className="h-5 w-5 object-contain"
+                    />
+                    <span className="whitespace-nowrap">{item.name}</span>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
-        </TabsContent>
-      ))}
-    </Tabs>
+        </div>
+      )}
+    </div>
   );
 }
 

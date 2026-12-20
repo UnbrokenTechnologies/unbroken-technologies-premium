@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireStaffSession } from '@/lib/auth/session';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { slugify } from '@/lib/utils';
@@ -10,6 +10,7 @@ export async function toggleServicePublishAction(id: string, isPublished: boolea
   const admin = createSupabaseAdminClient();
   if (!admin) throw new Error('Database not configured');
   await admin.from('services').update({ is_published: isPublished, updated_by: session.userId }).eq('id', id);
+  revalidateTag('cms');
   revalidatePath('/admin/cms/services');
   revalidatePath('/services');
   revalidatePath('/');
@@ -49,6 +50,7 @@ export async function saveServiceCmsAction(input: {
     const { error } = await admin.from('services').insert({ ...payload, created_by: session.userId });
     if (error) throw new Error(error.message);
   }
+  revalidateTag('cms');
   revalidatePath('/admin/cms/services');
   revalidatePath('/services');
   revalidatePath('/');
@@ -59,6 +61,7 @@ export async function toggleProductPublishAction(id: string, isPublished: boolea
   const admin = createSupabaseAdminClient();
   if (!admin) throw new Error('Database not configured');
   await admin.from('products').update({ is_published: isPublished, updated_by: session.userId }).eq('id', id);
+  revalidateTag('cms');
   revalidatePath('/admin/cms/products');
   revalidatePath('/products');
   revalidatePath('/');
@@ -93,36 +96,111 @@ export async function saveBlogPostAction(input: {
     const { error } = await admin.from('blog_posts').insert({ ...payload, created_by: session.userId });
     if (error) throw new Error(error.message);
   }
+  revalidateTag('cms');
   revalidatePath('/admin/cms/blog');
   revalidatePath('/blog');
   revalidatePath('/');
 }
 
 export async function savePortfolioAction(input: {
+  id?: string;
   title: string;
   slug: string;
+  subtitle?: string;
   clientName: string;
   industry: string;
+  serviceCategory?: string;
   summary: string;
+  challenge?: string;
+  solution?: string;
+  architectureNotes?: string;
+  deliverables?: string[];
+  techStack?: string[];
+  coverImageUrl?: string;
+  liveUrl?: string;
+  sortOrder?: number;
+  isFeatured?: boolean;
   isPublished: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
 }) {
   const session = await requireStaffSession('cms.manage');
   const admin = createSupabaseAdminClient();
   if (!admin) throw new Error('Database not configured');
 
-  const { error } = await admin.from('portfolio').insert({
+  const cleanSlug = slugify(input.slug || input.title);
+  const payload = {
     title: input.title.trim(),
-    slug: slugify(input.slug || input.title),
+    slug: cleanSlug,
+    subtitle: input.subtitle?.trim() || null,
     client_name: input.clientName.trim(),
     industry: input.industry.trim(),
+    service_category: input.serviceCategory?.trim() || null,
     summary: input.summary.trim(),
+    challenge: input.challenge?.trim() || null,
+    solution: input.solution?.trim() || null,
+    architecture_notes: input.architectureNotes?.trim() || null,
+    deliverables: Array.isArray(input.deliverables) ? input.deliverables.filter(Boolean) : [],
+    tech_stack: Array.isArray(input.techStack) ? input.techStack.filter(Boolean) : [],
+    cover_image_url: input.coverImageUrl?.trim() || null,
+    live_url: input.liveUrl?.trim() || null,
+    sort_order: typeof input.sortOrder === 'number' ? input.sortOrder : 0,
+    is_featured: Boolean(input.isFeatured),
     is_published: input.isPublished,
-    created_by: session.userId,
+    meta_title: input.metaTitle?.trim() || null,
+    meta_description: input.metaDescription?.trim() || null,
     updated_by: session.userId,
-  });
-  if (error) throw new Error(error.message);
+  };
+
+  if (input.id) {
+    const { error } = await admin.from('portfolio').update(payload).eq('id', input.id);
+    if (error) throw new Error(error.message);
+  } else {
+    const { error } = await admin.from('portfolio').insert({
+      ...payload,
+      created_by: session.userId,
+    });
+    if (error) throw new Error(error.message);
+  }
+
+  revalidateTag('cms');
   revalidatePath('/admin/cms/portfolio');
   revalidatePath('/portfolio');
+  revalidatePath('/case-studies');
+  revalidatePath(`/projects/${cleanSlug}`);
+  revalidatePath('/');
+}
+
+export async function togglePortfolioPublishAction(id: string, isPublished: boolean) {
+  const session = await requireStaffSession('cms.manage');
+  const admin = createSupabaseAdminClient();
+  if (!admin) throw new Error('Database not configured');
+
+  const { error } = await admin
+    .from('portfolio')
+    .update({ is_published: isPublished, updated_by: session.userId })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+
+  revalidateTag('cms');
+  revalidatePath('/admin/cms/portfolio');
+  revalidatePath('/portfolio');
+  revalidatePath('/case-studies');
+  revalidatePath('/');
+}
+
+export async function deletePortfolioAction(id: string) {
+  await requireStaffSession('cms.manage');
+  const admin = createSupabaseAdminClient();
+  if (!admin) throw new Error('Database not configured');
+
+  const { error } = await admin.from('portfolio').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+
+  revalidateTag('cms');
+  revalidatePath('/admin/cms/portfolio');
+  revalidatePath('/portfolio');
+  revalidatePath('/case-studies');
   revalidatePath('/');
 }
 
@@ -149,6 +227,101 @@ export async function saveTestimonialAction(input: {
     is_published: input.isPublished,
   });
   if (error) throw new Error(error.message);
+  revalidateTag('cms');
+  revalidatePath('/admin/cms/collections');
+  revalidatePath('/testimonials');
+  revalidatePath('/');
+}
+
+export async function importGmbReviewsAction(
+  entries: Array<{
+    authorName: string;
+    rating?: number;
+    quote: string;
+    relativeTime?: string;
+  }>
+): Promise<{ imported: number; skipped: number }> {
+  await requireStaffSession('cms.manage');
+  const admin = createSupabaseAdminClient();
+  if (!admin) throw new Error('Database not configured');
+
+  const { data: existing } = await admin.from('testimonials').select('author_name, quote');
+  const seen = new Set(
+    (existing || []).map(
+      (r) =>
+        `${String(r.author_name).trim().toLowerCase()}::${String(r.quote).trim().slice(0, 60).toLowerCase()}`
+    )
+  );
+
+  let imported = 0;
+  let skipped = 0;
+
+  for (const item of entries) {
+    const authorName = (item.authorName || '').trim();
+    const quote = (item.quote || '').trim();
+    if (!authorName || !quote) {
+      skipped += 1;
+      continue;
+    }
+    const key = `${authorName.toLowerCase()}::${quote.slice(0, 60).toLowerCase()}`;
+    if (seen.has(key)) {
+      skipped += 1;
+      continue;
+    }
+    const rating =
+      typeof item.rating === 'number' && !Number.isNaN(item.rating)
+        ? Math.max(1, Math.min(5, Math.round(item.rating)))
+        : 5;
+
+    const { error } = await admin.from('testimonials').insert({
+      author_name: authorName,
+      author_role: (item.relativeTime || 'Google Review').trim(),
+      company_name: 'Google Business Profile',
+      quote,
+      rating,
+      is_verified: true,
+      is_published: true,
+    });
+    if (!error) {
+      seen.add(key);
+      imported += 1;
+    }
+  }
+
+  revalidateTag('cms');
+  revalidatePath('/admin/cms/collections');
+  revalidatePath('/testimonials');
+  revalidatePath('/');
+
+  return { imported, skipped };
+}
+
+export async function toggleTestimonialPublishAction(id: string, isPublished: boolean) {
+  await requireStaffSession('cms.manage');
+  const admin = createSupabaseAdminClient();
+  if (!admin) throw new Error('Database not configured');
+
+  const { error } = await admin
+    .from('testimonials')
+    .update({ is_published: isPublished })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+
+  revalidateTag('cms');
+  revalidatePath('/admin/cms/collections');
+  revalidatePath('/testimonials');
+  revalidatePath('/');
+}
+
+export async function deleteTestimonialAction(id: string) {
+  await requireStaffSession('cms.manage');
+  const admin = createSupabaseAdminClient();
+  if (!admin) throw new Error('Database not configured');
+
+  const { error } = await admin.from('testimonials').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+
+  revalidateTag('cms');
   revalidatePath('/admin/cms/collections');
   revalidatePath('/testimonials');
   revalidatePath('/');
@@ -171,6 +344,7 @@ export async function saveFaqAction(input: {
     is_published: input.isPublished,
   });
   if (error) throw new Error(error.message);
+  revalidateTag('cms');
   revalidatePath('/admin/cms/collections');
   revalidatePath('/faq');
   revalidatePath('/');
@@ -272,6 +446,7 @@ export async function saveCompanyAndSiteSettingsAction(input: {
     new_values: { gstRegistered: input.gstRegistered, gstin: input.gstin, defaultPdfTemplate: input.defaultPdfTemplate },
   });
 
+  revalidateTag('cms');
   revalidatePath('/admin/settings');
   revalidatePath('/');
 }

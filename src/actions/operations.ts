@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireStaffSession } from '@/lib/auth/session';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { getIndianFinancialYearCode } from '@/lib/finance/fy';
@@ -330,6 +330,7 @@ export async function saveJobOpeningAction(input: {
     created_by: session.userId,
   });
   if (error) throw new Error(error.message);
+  revalidateTag('cms');
   revalidatePath('/admin/hr/careers');
   revalidatePath('/careers');
 }

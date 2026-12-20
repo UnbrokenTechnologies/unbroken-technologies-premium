@@ -13,14 +13,6 @@ import {
   Handshake,
   Cpu,
   MessageSquareCode,
-  HeartPulse,
-  GraduationCap,
-  Landmark,
-  ShoppingBag,
-  Factory,
-  Truck,
-  Plane,
-  Building2,
   Quote,
   Star,
   Calendar,
@@ -29,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { HeroVisualization } from '@/components/website/HeroVisualization';
 import { ClientLogoMarquee } from '@/components/website/ClientLogoMarquee';
+import { IndustriesGrid } from '@/components/website/IndustriesGrid';
 import {
   HeroTextEntrance,
   RevealBlock,
@@ -69,17 +62,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
   });
 }
-
-const industryIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  HeartPulse,
-  GraduationCap,
-  Landmark,
-  ShoppingBag,
-  Factory,
-  Truck,
-  Plane,
-  Building2,
-};
 
 const whyChooseUsPillars = [
   {
@@ -153,7 +135,12 @@ export default async function HomePage() {
         <div className="navy-grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
         <div
           aria-hidden="true"
-          className="absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-brand-cyan/15 blur-3xl"
+          className="animate-hero-orb absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-brand-cyan/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          style={{ animationDelay: '2.5s' }}
+          className="animate-hero-orb absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-brand-purple/15 blur-3xl"
         />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -366,8 +353,17 @@ export default async function HomePage() {
 
       {/* SECTION 6: INDUSTRIES */}
       {industries.length > 0 && (
-        <section className="bg-navy-deep py-20 lg:py-24 text-white">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-24 text-white">
+          <div
+            aria-hidden="true"
+            className="animate-hero-orb pointer-events-none -top-24 left-10 absolute h-72 w-72 rounded-full bg-brand-cyan/10 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            style={{ animationDelay: '3s' }}
+            className="animate-hero-orb pointer-events-none -bottom-24 right-10 absolute h-72 w-72 rounded-full bg-brand-purple/15 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
@@ -389,27 +385,7 @@ export default async function HomePage() {
               </Button>
             </RevealBlock>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {industries.map((ind, idx) => {
-                const IconComp = industryIconMap[ind.iconName] || Building2;
-                return (
-                  <RevealItem key={ind.slug} index={idx} stagger={0.05}>
-                    <Link
-                      href={`/industries/${ind.slug}`}
-                      className="group block h-full rounded-2xl border border-white/10 bg-navy-dark/90 p-6 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/50"
-                    >
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/15 text-brand-cyan">
-                        <IconComp className="h-5 w-5" />
-                      </div>
-                      <h3 className="mt-4 font-heading text-lg font-bold text-white group-hover:text-brand-cyan transition-colors">
-                        {ind.name}
-                      </h3>
-                      <p className="mt-2 text-sm text-slate-400 leading-relaxed">{ind.description}</p>
-                    </Link>
-                  </RevealItem>
-                );
-              })}
-            </div>
+            <IndustriesGrid industries={industries} variant="dark" />
           </div>
         </section>
       )}
@@ -730,6 +706,10 @@ export default async function HomePage() {
       {/* SECTION 14: FINAL CTA */}
       <section className="relative overflow-hidden bg-navy-deep py-20 text-white">
         <div className="navy-grid-bg absolute inset-0 opacity-50" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="animate-hero-orb absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-brand-cyan/15 blur-3xl"
+        />
         <RevealBlock className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-heading text-3xl font-extrabold text-white sm:text-5xl">
             Let&apos;s Build What&apos;s Next.

@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ['@react-pdf/renderer', 'nodemailer', 'exceljs'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'motion'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

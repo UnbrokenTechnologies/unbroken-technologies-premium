@@ -16,11 +16,11 @@ import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { HomeFaqAccordion } from '@/components/website/HomeSections';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize';
 import { BRAND } from '@/config/brand';
 import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
 import {
+  getPublishedCmsPageBySlug,
   getPublishedIndustries,
   getPublishedProducts,
   getPublishedServices,
@@ -58,21 +58,13 @@ export async function generateMetadata({
       ],
     });
   }
-  const supabase = await createSupabaseServerClient();
-  if (supabase) {
-    const { data } = await supabase
-      .from('pages')
-      .select('title, hero_description')
-      .eq('slug', slug)
-      .eq('is_published', true)
-      .maybeSingle();
-    if (data) {
-      return buildPageMetadata({
-        path: `/${slug}`,
-        title: data.title,
-        description: data.hero_description || `${data.title} — Unbroken Technologies`,
-      });
-    }
+  const pageData = await getPublishedCmsPageBySlug(slug);
+  if (pageData) {
+    return buildPageMetadata({
+      path: `/${slug}`,
+      title: pageData.title,
+      description: pageData.hero_description || `${pageData.title} — Unbroken Technologies`,
+    });
   }
   return { title: 'Page Not Found' };
 }
@@ -90,21 +82,13 @@ export default async function DynamicCmsOrCityPage({
   let contentHtml = '';
   let hasCmsOverride = false;
 
-  const supabase = await createSupabaseServerClient();
-  if (supabase) {
-    const { data } = await supabase
-      .from('pages')
-      .select('*')
-      .eq('slug', slug)
-      .eq('is_published', true)
-      .maybeSingle();
-    if (data) {
-      hasCmsOverride = true;
-      title = data.hero_heading || data.title;
-      eyebrow = data.hero_eyebrow || eyebrow;
-      description = data.hero_description || '';
-      contentHtml = data.content_html || '';
-    }
+  const pageData = await getPublishedCmsPageBySlug(slug);
+  if (pageData) {
+    hasCmsOverride = true;
+    title = pageData.hero_heading || pageData.title;
+    eyebrow = pageData.hero_eyebrow || eyebrow;
+    description = pageData.hero_description || '';
+    contentHtml = pageData.content_html || '';
   }
 
   const city = VERIFIED_CITY_SLUGS.find((c) => c.slug === slug);

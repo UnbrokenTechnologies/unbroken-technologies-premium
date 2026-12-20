@@ -9,6 +9,7 @@ import {
   Building2,
   CheckCircle2,
   Cpu,
+  ExternalLink,
   Layers,
   ShieldCheck,
 } from 'lucide-react';
@@ -159,6 +160,17 @@ export default async function ProjectDetailPage({
         >
           <Link href="/book-consultation">Book Discovery Call</Link>
         </Button>
+        {project.liveUrl && (
+          <Button
+            asChild
+            variant="outline"
+            className="border-brand-cyan/40 bg-brand-cyan/10 text-white hover:bg-brand-cyan/20 hover:text-white"
+          >
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Visit Live Website <ExternalLink className="h-4 w-4" />
+            </a>
+          </Button>
+        )}
       </PageBanner>
 
       {/* Project Snapshot Bar */}

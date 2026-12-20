@@ -24,6 +24,11 @@ export const BRAND = {
     youtube: 'https://www.youtube.com/@unbrokentechnologies',
     github: 'https://github.com/UnbrokenTechnologies',
   },
+  gmb: {
+    placeId: 'ChIJafzCgJApHToRgg1HpEoUtg0',
+    mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJafzCgJApHToRgg1HpEoUtg0',
+    writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJafzCgJApHToRgg1HpEoUtg0',
+  },
   logoWebp: '/branding/unbroken-technologies.webp',
   logoPng: '/branding/unbroken-technologies.png',
   colors: {

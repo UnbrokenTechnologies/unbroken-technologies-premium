@@ -1,6 +1,35 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { isSupabaseConfigured } from '@/config/env';
+
+let publicClientSingleton: SupabaseClient | null = null;
+
+/**
+ * Cookieless read-only Supabase client for public website CMS/SEO queries.
+ * Avoids calling cookies(), allowing Next.js ISR (revalidate) and static caching to work.
+ */
+export function createSupabasePublicClient(): SupabaseClient | null {
+  if (!isSupabaseConfigured()) {
+    return null;
+  }
+
+  if (!publicClientSingleton) {
+    publicClientSingleton = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false,
+        },
+      }
+    );
+  }
+
+  return publicClientSingleton;
+}
 
 export async function createSupabaseServerClient() {
   if (!isSupabaseConfigured()) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageBanner } from '@/components/website/PageBanner';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getPublishedCmsPageBySlug } from '@/lib/cms/queries';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize';
 import { BRAND } from '@/config/brand';
 
@@ -19,23 +19,11 @@ export async function LegalPageTemplate({
   let description = fallbackDescription;
   let contentHtml = fallbackHtml;
 
-  try {
-    const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      const { data } = await supabase
-        .from('pages')
-        .select('title, hero_description, content_html')
-        .eq('slug', slug)
-        .eq('is_published', true)
-        .maybeSingle();
-      if (data) {
-        title = data.title || title;
-        description = data.hero_description || description;
-        contentHtml = data.content_html || contentHtml;
-      }
-    }
-  } catch {
-    // use fallback
+  const page = await getPublishedCmsPageBySlug(slug);
+  if (page) {
+    title = page.title || title;
+    description = page.hero_description || description;
+    contentHtml = page.content_html || contentHtml;
   }
 
   return (

@@ -71,14 +71,16 @@ export function buildServiceJsonLd(input: {
   category: string;
   slug: string;
   features?: string[];
+  basePath?: '/services' | '/industries';
 }) {
+  const prefix = input.basePath || '/services';
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: input.title,
     serviceType: input.category,
     description: input.description,
-    url: `${BRAND.website}/services/${input.slug}`,
+    url: `${BRAND.website}${prefix}/${input.slug}`,
     provider: orgSchema,
     areaServed: [
       { '@type': 'City', name: 'Kolkata' },

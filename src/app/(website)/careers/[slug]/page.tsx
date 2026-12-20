@@ -5,8 +5,9 @@ import type { Metadata } from 'next';
 import { ArrowLeft, CheckCircle2, MapPin } from 'lucide-react';
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getPublishedJobOpeningBySlug } from '@/lib/cms/queries';
 import { JobApplicationForm } from '@/components/website/JobApplicationForm';
+import { RevealBlock } from '@/components/website/MotionReveal';
 import { buildPageMetadata } from '@/lib/seo/page-metadata';
 import { buildBreadcrumbJsonLd, buildJobPostingJsonLd } from '@/lib/seo/structured-data';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -17,22 +18,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createSupabaseServerClient();
-  if (supabase) {
-    const { data: job } = await supabase
-      .from('job_openings')
-      .select('title, summary, department_name, location, employment_type')
-      .eq('slug', slug)
-      .eq('is_published', true)
-      .maybeSingle();
-    if (job) {
-      return buildPageMetadata({
-        path: `/careers/${slug}`,
-        title: `${job.title} — Careers`,
-        description: job.summary || `Apply for ${job.title} at Unbroken Technologies.`,
-        keywords: [job.title, job.department_name, job.location, job.employment_type, 'IT Jobs Kolkata'],
-      });
-    }
+  const job = await getPublishedJobOpeningBySlug(slug);
+  if (job) {
+    return buildPageMetadata({
+      path: `/careers/${slug}`,
+      title: `${job.title} — Careers`,
+      description: job.summary || `Apply for ${job.title} at Unbroken Technologies.`,
+      keywords: [job.title, job.department_name, job.location, job.employment_type, 'IT Jobs Kolkata'],
+    });
   }
   return buildPageMetadata({
     path: `/careers/${slug}`,
@@ -47,15 +40,7 @@ export default async function JobDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) notFound();
-
-  const { data: job } = await supabase
-    .from('job_openings')
-    .select('*')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .maybeSingle();
+  const job = await getPublishedJobOpeningBySlug(slug);
 
   if (!job) notFound();
 
@@ -80,6 +65,7 @@ export default async function JobDetailPage({
         ]}
       />
       <PageBanner
+        animate
         eyebrow={job.department_name}
         title={job.title}
         description={job.summary}
@@ -97,7 +83,7 @@ export default async function JobDetailPage({
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-8">
+          <RevealBlock className="lg:col-span-7 space-y-8">
             {Array.isArray(job.responsibilities) && job.responsibilities.length > 0 && (
               <div>
                 <h2 className="font-heading text-2xl font-bold text-ink-heading mb-4">Responsibilities</h2>
@@ -140,13 +126,13 @@ export default async function JobDetailPage({
             <Link href="/careers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-royal hover:underline">
               <ArrowLeft className="h-4 w-4" /> Back to Careers
             </Link>
-          </div>
-          <div className="lg:col-span-5">
+          </RevealBlock>
+          <RevealBlock direction="left" delay={0.08} className="lg:col-span-5">
             <div className="enterprise-card p-7">
               <h2 className="font-heading text-xl font-bold text-ink-heading mb-4">Apply for this Role</h2>
               <JobApplicationForm jobId={job.id} jobTitle={job.title} />
             </div>
-          </div>
+          </RevealBlock>
         </div>
       </section>
     </>

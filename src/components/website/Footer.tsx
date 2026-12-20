@@ -229,6 +229,7 @@ export function WebsiteFooter({ company, services, products }: FooterProps) {
                 { label: 'Our Story', href: '/our-story' },
                 { label: 'Portfolio', href: '/portfolio' },
                 { label: 'Case Studies', href: '/case-studies' },
+                { label: 'Testimonials', href: '/testimonials' },
                 { label: 'Blog & Insights', href: '/blog' },
                 { label: 'Careers', href: '/careers' },
                 { label: 'FAQ', href: '/faq' },

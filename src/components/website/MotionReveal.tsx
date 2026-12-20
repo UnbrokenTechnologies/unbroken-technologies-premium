@@ -17,7 +17,7 @@ export function RevealBlock({
   children,
   className,
   delay = 0,
-  y = 20,
+  y = 26,
   direction = 'up',
 }: RevealBlockProps) {
   const prefersReduced = useReducedMotion();
@@ -62,9 +62,9 @@ interface RevealItemProps {
 export function RevealItem({
   children,
   index = 0,
-  stagger = 0.06,
+  stagger = 0.065,
   delay = 0,
-  y = 18,
+  y = 24,
   className = 'h-full',
 }: RevealItemProps) {
   const prefersReduced = useReducedMotion();
@@ -75,11 +75,11 @@ export function RevealItem({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.48,
+        duration: 0.52,
         delay: delay + Math.min(index, 8) * stagger,
         ease: ENTERPRISE_EASE,
       }}

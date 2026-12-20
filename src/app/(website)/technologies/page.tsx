@@ -6,6 +6,7 @@ import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TechStackTabs } from '@/components/website/HomeSections';
+import { RevealBlock, RevealItem } from '@/components/website/MotionReveal';
 import { buildPageMetadata } from '@/lib/seo/page-metadata';
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -74,6 +75,7 @@ export default function TechnologiesPage() {
         ]}
       />
       <PageBanner
+        animate
         eyebrow="Engineering Stack"
         title="Technologies Powering Our Platforms"
         description="We choose proven, maintainable technologies backed by strong typing, transactional databases, and modern cloud infrastructure."
@@ -88,10 +90,12 @@ export default function TechnologiesPage() {
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-16">
-          <TechStackTabs />
+          <RevealBlock delay={0.04}>
+            <TechStackTabs />
+          </RevealBlock>
 
           <div className="border-t border-surface-border pt-14">
-            <div className="max-w-2xl mb-8">
+            <RevealBlock className="max-w-2xl mb-8">
               <Badge variant="brand">Architecture Principles</Badge>
               <h2 className="mt-3 font-heading text-2xl font-extrabold text-ink-heading sm:text-3xl">
                 How We Choose Technologies for Each Client System
@@ -100,55 +104,70 @@ export default function TechnologiesPage() {
                 Every technology choice is evaluated against operational workload, long-term
                 maintainability, security boundaries, and total cost of ownership.
               </p>
-            </div>
+            </RevealBlock>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {SELECTION_PRINCIPLES.map((item) => {
+              {SELECTION_PRINCIPLES.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="enterprise-card p-6 space-y-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-royal">
-                      <Icon className="h-5 w-5" />
+                  <RevealItem key={item.title} index={idx} stagger={0.07}>
+                    <div className="group enterprise-card enterprise-card-hover h-full p-6 space-y-3 transition-colors hover:border-brand-cyan/40">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-royal transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-cyan/15">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="font-heading text-base font-bold text-ink-heading transition-colors group-hover:text-brand-royal">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-ink-body leading-relaxed">{item.detail}</p>
                     </div>
-                    <h3 className="font-heading text-base font-bold text-ink-heading">{item.title}</h3>
-                    <p className="text-xs text-ink-body leading-relaxed">{item.detail}</p>
-                  </div>
+                  </RevealItem>
                 );
               })}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-navy-deep p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <h2 className="font-heading text-2xl font-bold">
-                Planning an Enterprise Migration or New Build?
-              </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Our architects can audit your existing system, recommend the right database and
-                cloud footprint, and deliver a phased milestone roadmap.
-              </p>
-              <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Zero SaaS Lock-in
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Source &amp; Schema Ownership
-                </span>
+          <RevealBlock delay={0.08}>
+            <div className="relative overflow-hidden rounded-2xl bg-navy-deep p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div
+                aria-hidden="true"
+                className="animate-hero-orb pointer-events-none absolute -top-20 right-10 h-56 w-56 rounded-full bg-brand-cyan/15 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                style={{ animationDelay: '2.5s' }}
+                className="animate-hero-orb pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full bg-brand-purple/20 blur-3xl"
+              />
+              <div className="relative space-y-2 max-w-2xl">
+                <h2 className="font-heading text-2xl font-bold">
+                  Planning an Enterprise Migration or New Build?
+                </h2>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Our architects can audit your existing system, recommend the right database and
+                  cloud footprint, and deliver a phased milestone roadmap.
+                </p>
+                <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Zero SaaS Lock-in
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Source &amp; Schema Ownership
+                  </span>
+                </div>
+              </div>
+              <div className="relative flex flex-wrap gap-3 shrink-0">
+                <Button asChild variant="brand">
+                  <Link href="/book-consultation">Book Architecture Review</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                >
+                  <Link href="/services">Explore Services</Link>
+                </Button>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Button asChild variant="brand">
-                <Link href="/book-consultation">Book Architecture Review</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-              >
-                <Link href="/services">Explore Services</Link>
-              </Button>
-            </div>
-          </div>
+          </RevealBlock>
         </div>
       </section>
     </>

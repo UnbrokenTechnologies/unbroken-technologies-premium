@@ -1,10 +1,11 @@
+import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import type { PermissionCode, StaffSession } from '@/lib/permissions/rbac';
 import { assertPermission } from '@/lib/permissions/rbac';
 
-export async function getStaffSession(): Promise<StaffSession | null> {
+export const getStaffSession = cache(async (): Promise<StaffSession | null> => {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
 
@@ -16,18 +17,19 @@ export async function getStaffSession(): Promise<StaffSession | null> {
 
   const admin = createSupabaseAdminClient() || supabase;
 
-  const { data: profile } = await admin
-    .from('profiles')
-    .select('id, full_name, email, is_active')
-    .eq('id', user.id)
-    .maybeSingle();
+  const [{ data: profile }, { data: userRoles }] = await Promise.all([
+    admin
+      .from('profiles')
+      .select('id, full_name, email, is_active')
+      .eq('id', user.id)
+      .maybeSingle(),
+    admin
+      .from('user_roles')
+      .select('roles ( id, slug, name )')
+      .eq('user_id', user.id),
+  ]);
 
   if (!profile || !profile.is_active) return null;
-
-  const { data: userRoles } = await admin
-    .from('user_roles')
-    .select('roles ( id, slug, name )')
-    .eq('user_id', user.id);
 
   const roleSlugs: string[] = [];
   const roleIds: string[] = [];
@@ -65,7 +67,7 @@ export async function getStaffSession(): Promise<StaffSession | null> {
     permissions: perms,
     isSuperAdmin,
   };
-}
+});
 
 export async function requireStaffSession(permission?: PermissionCode): Promise<StaffSession> {
   const session = await getStaffSession();
