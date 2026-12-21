@@ -10,6 +10,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Preserve Next 15's blocking metadata crawlers and include additional Meta agents.
+  htmlLimitedBots: /[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|Facebot|meta-externalagent|meta-externalfetcher/i,
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ['@react-pdf/renderer', 'nodemailer', 'exceljs'],

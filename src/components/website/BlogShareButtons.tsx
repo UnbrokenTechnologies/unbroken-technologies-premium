@@ -9,6 +9,7 @@ interface BlogShareButtonsProps {
   title: string;
   excerpt: string;
   path: string;
+  shareUrl?: string;
   compact?: boolean;
 }
 
@@ -16,22 +17,24 @@ export function BlogShareButtons({
   title,
   excerpt,
   path,
+  shareUrl: publicUrl,
   compact = false,
 }: BlogShareButtonsProps) {
   const canonicalFallback = `${BRAND.website.replace(/\/+$/, '')}${path}`;
-  const [shareUrl, setShareUrl] = useState(canonicalFallback);
+  const [browserUrl, setBrowserUrl] = useState(canonicalFallback);
+  const shareUrl = publicUrl || browserUrl;
   const [copied, setCopied] = useState(false);
   const [canNativeShare, setCanNativeShare] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const origin = window.location.origin;
-      if (!origin.includes('localhost') && !origin.includes('127.0.0.1')) {
-        setShareUrl(`${origin}${path}`);
+      if (!publicUrl && !origin.includes('localhost') && !origin.includes('127.0.0.1')) {
+        setBrowserUrl(`${origin}${path}`);
       }
       setCanNativeShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
     }
-  }, [path]);
+  }, [path, publicUrl]);
 
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(title);
@@ -40,7 +43,7 @@ export function BlogShareButtons({
   const links = [
     {
       name: 'Facebook',
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedTitle}`,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       hoverRing: 'hover:border-[#1877F2]/50 hover:bg-[#1877F2]/5',
       icon: (
         <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">

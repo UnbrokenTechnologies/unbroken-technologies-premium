@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import {
   ChevronDown,
   Menu,
@@ -153,7 +154,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
 
         {/* Desktop Mega Navigation */}
         <nav
-          className="relative z-0 hidden lg:flex items-center gap-1"
+          className="relative z-0 hidden xl:flex items-center gap-1"
           aria-label="Primary Navigation"
           onMouseLeave={() => setHoveredNav(null)}
         >
@@ -312,7 +313,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
           <Link
             href="/request-quote"
             className="text-sm font-semibold text-ink-body hover:text-brand-royal transition-colors px-2"
@@ -330,7 +331,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
         {/* Mobile Toggle */}
         <button
           type="button"
-          className="lg:hidden inline-flex items-center justify-center rounded-xl border border-surface-border p-2.5 text-ink-heading hover:bg-surface-light transition-colors"
+          className="xl:hidden inline-flex items-center justify-center rounded-xl border border-surface-border p-2.5 text-ink-heading hover:bg-surface-light transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
@@ -369,7 +370,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block border-t border-surface-border bg-white shadow-enterprise-lg"
+            className="hidden xl:block border-t border-surface-border bg-white shadow-enterprise-lg"
           >
             <motion.div
               key={activeMenu}
@@ -495,7 +496,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden border-t border-surface-border bg-white"
+            className="xl:hidden overflow-hidden border-t border-surface-border bg-white"
           >
             <div className="max-h-[82vh] overflow-y-auto space-y-1 px-4 py-5">
               {[

@@ -2257,7 +2257,7 @@ export const VERIFIED_CITY_SLUGS: VerifiedCityPage[] = [
     description:
       'Serving businesses across Kolkata, Howrah, Siliguri, Durgapur, Asansol, Kharagpur, and Medinipur with custom software, ERP, CRM, and web systems.',
     primaryKeyword: 'Software Development Company in West Bengal',
-    localAreas: ['Kolkata', 'Howrah', 'Siliguri', 'Durgapur', 'Asansol', 'Medinipur (W)', 'Kharagpur', 'Haldia'],
+    localAreas: ['Kolkata', 'Howrah', 'Siliguri', 'Durgapur', 'Asansol', 'Medinipur (W)', 'Kharagpur', 'Haldia', 'Bardhaman', 'Kalyani', 'Barasat', 'Barrackpore', 'Malda', 'Berhampore', 'Bankura', 'Purulia', 'Chandannagar'],
     localBusinessNeeds: [
       'Multi-branch accounting, billing, and outstanding receivables tracking',
       'Statewide distributor, warehouse, and retail inventory control',
@@ -2513,6 +2513,426 @@ export const VERIFIED_CITY_SLUGS: VerifiedCityPage[] = [
           'We provide documentation handover, staff onboarding, and optional maintenance plans covering updates, backups, and feature enhancements.',
       },
     ],
+  },
+  {
+    slug: "software-company-haldia",
+    city: "Haldia",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Haldia",
+    primaryKeyword: "Software Development Services in Haldia",
+    description: "Dispatch and warehouse software for Haldia transporters and suppliers. Track vehicle assignments, material movement and proof of delivery.",
+    localAreas: [
+      "Durgachak",
+      "Township",
+      "Chaitanyapur",
+      "Sutahata"
+    ],
+    localBusinessNeeds: [
+      "Vehicle and driver assignments",
+      "Gate entry and exit records",
+      "Delivery receipt uploads",
+      "Trip expense reconciliation"
+    ],
+    recommendedIndustries: [
+      "logistics",
+      "manufacturing"
+    ],
+    introParagraphs: [
+      "When a truck leaves a warehouse, the dispatcher needs to know which order it carries and the accounts team needs a signed delivery record. We can connect both tasks to one trip number.",
+      "For a Haldia fleet, a useful first release is a dispatch board that flags delayed loads and missing receipts before billing begins."
+    ],
+    faqs: [
+      {
+        question: "Can one truck carry several orders?",
+        answer: "Each trip can reference multiple orders with separate drop points and delivery status."
+      },
+      {
+        question: "How do we handle partial deliveries?",
+        answer: "A driver can record the quantity accepted and a reason for the balance. The remaining units stay open for review."
+      },
+      {
+        question: "Can billing wait for proof of delivery?",
+        answer: "We can require a signed receipt before a trip enters the billing queue."
+      }
+    ]
+  },
+  {
+    slug: "software-company-bardhaman",
+    city: "Bardhaman",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Bardhaman",
+    primaryKeyword: "Software Development Services in Bardhaman",
+    description: "Inventory and billing software for Bardhaman wholesalers and rice mills. Connect weighment, batch records, dealer orders and outstanding payments.",
+    localAreas: [
+      "Curzon Gate",
+      "Kalna Road",
+      "Golapbag",
+      "Burdwan Station"
+    ],
+    localBusinessNeeds: [
+      "Gross and tare weight entries",
+      "Batch yield reports",
+      "Bag and kilogram conversions",
+      "Dealer payment ledgers"
+    ],
+    recommendedIndustries: [
+      "manufacturing",
+      "retail-ecommerce"
+    ],
+    introParagraphs: [
+      "A mill buying grain by weight and selling finished goods by bag needs a clear record of how each batch changed. We can link incoming loads to production runs and packed inventory.",
+      "Bardhaman distributors can use the same records to reserve stock for dealers and check unpaid balances before dispatch."
+    ],
+    faqs: [
+      {
+        question: "Can we import weighbridge readings?",
+        answer: "We first review a sample export or device interface. A file import can be used when a live connection is unavailable."
+      },
+      {
+        question: "Can one lot produce several grades?",
+        answer: "Each output grade can have its own quantity and rate while retaining the original lot reference."
+      },
+      {
+        question: "Can dealers see their own statements?",
+        answer: "A dealer login can show only that account’s invoices, payments and outstanding amounts."
+      }
+    ]
+  },
+  {
+    slug: "software-company-kalyani",
+    city: "Kalyani",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Kalyani",
+    primaryKeyword: "Software Development Services in Kalyani",
+    description: "Student portals and admission software for Kalyani institutes. Manage applications, batch allocation, attendance and course fees in one place.",
+    localAreas: [
+      "Kalyani Ghoshpara",
+      "Kalyani Silpanchal",
+      "Kalyani Simanta",
+      "Block B"
+    ],
+    localBusinessNeeds: [
+      "Application review queues",
+      "Batch capacity limits",
+      "Attendance by session",
+      "Instalment reminders"
+    ],
+    recommendedIndustries: [
+      "education",
+      "healthcare"
+    ],
+    introParagraphs: [
+      "An admissions team may collect applications online while teachers keep separate class lists. We can turn an accepted application into a student record without repeating data entry.",
+      "For a training centre in Kalyani, start with one course and test the full path from enquiry to enrolment, payment receipt and first attendance."
+    ],
+    faqs: [
+      {
+        question: "Can applicants upload missing documents later?",
+        answer: "Reviewers can request a specific document and reopen that part of the application."
+      },
+      {
+        question: "What happens when a batch fills up?",
+        answer: "New applicants can join a waiting list until an administrator releases a seat."
+      },
+      {
+        question: "Can instructors access only their classes?",
+        answer: "Teacher permissions can be restricted to assigned batches and sessions."
+      }
+    ]
+  },
+  {
+    slug: "software-company-barasat",
+    city: "Barasat",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Barasat",
+    primaryKeyword: "Software Development Services in Barasat",
+    description: "Appointment and front desk software for Barasat clinics and diagnostic centres. Coordinate bookings, reception queues and payment receipts.",
+    localAreas: [
+      "Chapadali",
+      "Colony More",
+      "Navapally",
+      "Hridaypur"
+    ],
+    localBusinessNeeds: [
+      "Practitioner schedules",
+      "Walk-in token numbers",
+      "Rescheduling notifications",
+      "Daily counter summaries"
+    ],
+    recommendedIndustries: [
+      "healthcare",
+      "retail-ecommerce"
+    ],
+    introParagraphs: [
+      "A busy reception desk needs to see phone bookings and walk-ins together. A shared appointment calendar can show the next available slot and the current queue for each practitioner.",
+      "For Barasat clinics with several counters, we can separate scheduling permissions from payment access and keep a record of changes."
+    ],
+    faqs: [
+      {
+        question: "Can we reserve slots for walk-ins?",
+        answer: "A centre can set aside part of each session and release unused slots when needed."
+      },
+      {
+        question: "How are cancellations handled?",
+        answer: "The original booking can be marked cancelled with a reason while the time becomes available again."
+      },
+      {
+        question: "Can staff close each counter separately?",
+        answer: "A shift report can group receipts by counter, payment method and operator."
+      }
+    ]
+  },
+  {
+    slug: "software-company-barrackpore",
+    city: "Barrackpore",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Barrackpore",
+    primaryKeyword: "Software Development Services in Barrackpore",
+    description: "Multi-store retail software for Barrackpore businesses. Track stock transfers, barcode billing, exchanges and branch sales.",
+    localAreas: [
+      "Chiriamore",
+      "Titagarh",
+      "Palta",
+      "Ichapur"
+    ],
+    localBusinessNeeds: [
+      "Barcode product lookup",
+      "Branch transfer approvals",
+      "Invoice-linked exchanges",
+      "End-of-day sales reports"
+    ],
+    recommendedIndustries: [
+      "retail-ecommerce",
+      "logistics"
+    ],
+    introParagraphs: [
+      "A shop may have an item out of stock while another branch has it on the shelf. We can show availability by store and let staff request a transfer from the billing desk.",
+      "A Barrackpore retailer can pilot transfers between two outlets, checking how dispatched items, shortages and receipts appear in the stock ledger."
+    ],
+    faqs: [
+      {
+        question: "When does transferred stock become available?",
+        answer: "The receiving branch confirms the quantity. Until then the stock can be shown as in transit."
+      },
+      {
+        question: "Can an exchange reference the original bill?",
+        answer: "Staff can retrieve the sale, select eligible items and record any price difference."
+      },
+      {
+        question: "Can managers compare stores?",
+        answer: "A consolidated dashboard can compare sales, returns and closing stock by branch."
+      }
+    ]
+  },
+  {
+    slug: "software-company-malda",
+    city: "Malda",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Malda",
+    primaryKeyword: "Software Development Services in Malda",
+    description: "Produce trading software for Malda merchants. Record mango lots, grading, packing, buyer allocations and supplier settlements.",
+    localAreas: [
+      "English Bazar",
+      "Old Malda",
+      "Rathbari",
+      "Mokdumpur"
+    ],
+    localBusinessNeeds: [
+      "Supplier lot registration",
+      "Grade and packing records",
+      "Buyer allocations",
+      "Wastage and settlement reports"
+    ],
+    recommendedIndustries: [
+      "logistics",
+      "retail-ecommerce"
+    ],
+    introParagraphs: [
+      "A consignment can arrive in crates, be sorted into several grades and leave in boxes for different buyers. A lot number keeps those movements connected.",
+      "For a Malda fruit trader, we can design a daily settlement sheet showing accepted weight, packing costs, damaged produce and the amount due to each supplier."
+    ],
+    faqs: [
+      {
+        question: "Can prices change by grade each day?",
+        answer: "Each sale can store its agreed rate and date so later price changes leave earlier invoices intact."
+      },
+      {
+        question: "How can we track damaged fruit?",
+        answer: "Staff can enter rejected weight and a reason against the incoming lot."
+      },
+      {
+        question: "Can a buyer reserve only part of a lot?",
+        answer: "The order can reserve a specific quantity and show the remaining stock for other buyers."
+      }
+    ]
+  },
+  {
+    slug: "software-company-berhampore",
+    city: "Berhampore",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Berhampore",
+    primaryKeyword: "Software Development Services in Berhampore",
+    description: "Online catalogues and order management for Berhampore textile and handicraft sellers. Manage design variants, wholesale orders and dispatch.",
+    localAreas: [
+      "Khagra",
+      "Gorabazar",
+      "Cossimbazar",
+      "Baharampur Court"
+    ],
+    localBusinessNeeds: [
+      "Design and colour catalogues",
+      "Wholesale price lists",
+      "Made-to-order tracking",
+      "Packing lists by order"
+    ],
+    recommendedIndustries: [
+      "retail-ecommerce",
+      "manufacturing"
+    ],
+    introParagraphs: [
+      "A fabric design may come in several colours and lengths. We can build a catalogue that shows buyers which combinations are available and which need a production lead time.",
+      "For sellers in Berhampore, also known as Baharampur, a wholesale enquiry can become a quotation with quantities, agreed prices and a delivery date."
+    ],
+    faqs: [
+      {
+        question: "Can retail and wholesale customers see different rates?",
+        answer: "Approved trade accounts can use a separate price list and minimum order quantity."
+      },
+      {
+        question: "Can orders mix ready stock and custom work?",
+        answer: "Each line can carry its own fulfilment status and expected dispatch date."
+      },
+      {
+        question: "How do we share a quotation?",
+        answer: "A sales user can generate a PDF with selected variants, quantities and terms for buyer review."
+      }
+    ]
+  },
+  {
+    slug: "software-company-bankura",
+    city: "Bankura",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Bankura",
+    primaryKeyword: "Software Development Services in Bankura",
+    description: "Workshop and production software for Bankura makers. Plan job cards, material issues, quality checks and customer deliveries.",
+    localAreas: [
+      "Machantala",
+      "Gobindanagar",
+      "School Danga",
+      "Bishnupur"
+    ],
+    localBusinessNeeds: [
+      "Work allocation by maker",
+      "Material issue registers",
+      "Rework and rejection logs",
+      "Packing deadline alerts"
+    ],
+    recommendedIndustries: [
+      "manufacturing",
+      "retail-ecommerce"
+    ],
+    introParagraphs: [
+      "When several makers work on one order, a supervisor needs to know which pieces are ready and where the rest are waiting. Job cards can break an order into small production tasks.",
+      "For a Bankura craft workshop, we can link each batch to its materials, inspection notes and packing deadline so the team can plan the next shipment."
+    ],
+    faqs: [
+      {
+        question: "Can we record piecework rates?",
+        answer: "A job card can store the rate and accepted quantity for supervisor review."
+      },
+      {
+        question: "How are rejected pieces handled?",
+        answer: "An inspection can return pieces for rework or mark them as rejected with a reason."
+      },
+      {
+        question: "Can we see orders at risk of delay?",
+        answer: "A dashboard can highlight unfinished tasks approaching their packing dates."
+      }
+    ]
+  },
+  {
+    slug: "software-company-purulia",
+    city: "Purulia",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Purulia",
+    primaryKeyword: "Software Development Services in Purulia",
+    description: "Booking websites and reservation tools for Purulia stays and tour operators. Manage rooms, trip itineraries, deposits and guest enquiries.",
+    localAreas: [
+      "Raghunathpur",
+      "Jhalda",
+      "Baghmundi",
+      "Ajodhya Hills"
+    ],
+    localBusinessNeeds: [
+      "Room availability calendars",
+      "Vehicle and guide allocation",
+      "Deposit and balance tracking",
+      "Guest itinerary generation"
+    ],
+    recommendedIndustries: [
+      "travel-tourism",
+      "logistics"
+    ],
+    introParagraphs: [
+      "A weekend package may include rooms, a vehicle and a local guide. We can display availability for each resource before the operator confirms a booking.",
+      "For a Purulia homestay, the first step can be a mobile booking enquiry linked to a calendar. Staff can review the dates, send a quote and record an advance."
+    ],
+    faqs: [
+      {
+        question: "Can rooms be held before payment?",
+        answer: "A temporary reservation can expire automatically after an agreed time limit."
+      },
+      {
+        question: "What if guests change dates?",
+        answer: "Staff can check the new dates against available rooms before moving the reservation."
+      },
+      {
+        question: "Can we sell day trips without rooms?",
+        answer: "An itinerary can include transport and activities independently of accommodation."
+      }
+    ]
+  },
+  {
+    slug: "software-company-chandannagar",
+    city: "Chandannagar",
+    region: "West Bengal",
+    title: "Software Development for Businesses in Chandannagar",
+    primaryKeyword: "Software Development Services in Chandannagar",
+    description: "Pre-order websites and delivery tools for Chandannagar food businesses. Plan production, pickup slots, custom boxes and local delivery.",
+    localAreas: [
+      "Strand Road",
+      "Mankundu",
+      "Bhadreswar",
+      "Chinsurah"
+    ],
+    localBusinessNeeds: [
+      "Custom assortment selection",
+      "Pickup slot limits",
+      "Daily preparation totals",
+      "Delivery zone pricing"
+    ],
+    recommendedIndustries: [
+      "retail-ecommerce",
+      "logistics"
+    ],
+    introParagraphs: [
+      "A sweet shop taking festival orders needs to know what to prepare before customers arrive. A pre-order page can collect box selections, quantities and pickup times.",
+      "For Chandannagar shops, we can turn confirmed orders into an item-wise kitchen list and a separate packing queue for each collection counter."
+    ],
+    faqs: [
+      {
+        question: "Can we limit orders for a festival date?",
+        answer: "Set a production limit for each item or time slot and close it once capacity is reached."
+      },
+      {
+        question: "How do mixed boxes affect preparation totals?",
+        answer: "The system can break each box into its component items before adding up the kitchen list."
+      },
+      {
+        question: "Can customers choose collection or delivery?",
+        answer: "Checkout can offer collection slots or calculate delivery charges for supported postal codes."
+      }
+    ]
   },
 ];
 

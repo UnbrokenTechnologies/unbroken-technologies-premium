@@ -1,3 +1,5 @@
+import { EnquiryForm } from '@/components/website/EnquiryForm';
+import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,9 +52,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     path: '/',
     title: 'Unbroken Technologies',
-    absoluteTitle: 'Unbroken Technologies | Technology That Moves Business Forward',
+    absoluteTitle: 'Software Company in West Bengal | Unbroken Technologies',
     description:
-      'Unbroken Technologies helps businesses transform their operations through custom software, enterprise solutions, ERP, CRM, web applications, and intelligent digital experiences.',
+      'Unbroken Technologies builds custom software, ERP, CRM, websites and mobile apps for businesses in Kolkata, across West Bengal and throughout India.',
     keywords: [
       'Unbroken Technologies',
       'Software Development Company Kolkata',
@@ -62,6 +64,11 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
   });
 }
+
+const homeLocations = [
+  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city !== 'West Bengal'),
+  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city === 'West Bengal'),
+];
 
 const whyChooseUsPillars = [
   {
@@ -144,23 +151,22 @@ export default async function HomePage() {
         />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <HeroTextEntrance className="lg:col-span-6 space-y-6">
+            <HeroTextEntrance className="lg:col-span-6 min-w-0 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
-                TECHNOLOGY • INNOVATION • TRANSFORMATION
+                Kolkata, West Bengal • Serving India
               </div>
-              <h1 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
-                Technology That Moves{' '}
-                <span className="brand-gradient-text">Business Forward.</span>
+              <h1 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[48px] xl:text-[56px]">
+                Custom Software Development for{' '}
+                <span className="brand-gradient-text">Businesses Across India</span>
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Unbroken Technologies helps businesses transform their operations through custom
-                software, enterprise solutions, web applications and intelligent digital
-                experiences.
+                Based in Kolkata, West Bengal, we build ERP and CRM systems, websites and mobile
+                apps that help teams track sales, manage inventory and automate everyday tasks.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button asChild variant="brand" size="lg">
-                  <Link href="/request-quote">
-                    Start Your Project
+                  <Link href="#project-enquiry">
+                    Get a Project Quote
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -175,13 +181,13 @@ export default async function HomePage() {
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Custom Enterprise Software
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Since 2015
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> ERP, CRM &amp; HRMS Suites
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Dedicated Technical Support
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Kolkata &amp; Global Delivery
+                  <CheckCircle2 className="h-4 w-4 text-brand-cyan" /> Pan-India Service
                 </span>
               </div>
             </HeroTextEntrance>
@@ -205,64 +211,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 3: ABOUT COMPANY */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <RevealBlock direction="right" y={18} className="lg:col-span-6 space-y-5">
-              <Badge variant="brand">About Unbroken Technologies</Badge>
-              <h2 className="font-heading text-3xl font-extrabold tracking-tight text-ink-heading sm:text-4xl">
-                Your Technology Partner for{' '}
-                <span className="brand-gradient-text">Digital Transformation.</span>
-              </h2>
-              <p className="text-base leading-relaxed text-ink-body">
-                Founded in 2015, Unbroken Technologies partners with startups, SMEs, and growing
-                enterprises across West Bengal, India, and international markets to replace manual
-                bottlenecks with resilient digital platforms.
-              </p>
-              <p className="text-base leading-relaxed text-ink-body">
-                From our Corporate Office in Salt Lake City, Kolkata and Registered Office in
-                Medinipur(W), our engineering and solutions architecture teams design custom ERP,
-                CRM, HRMS, web applications, mobile apps, and cloud systems tailored to how your
-                business actually operates.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Button asChild variant="default">
-                  <Link href="/about">
-                    Discover Our Story <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href="/book-consultation">Book a Consultation</Link>
-                </Button>
-              </div>
-            </RevealBlock>
-
-            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
-              {[
-                { label: 'Established', value: 'Since 2015', sub: 'Consistent software engineering & client delivery' },
-                { label: 'Core Focus', value: 'B2B & Enterprise', sub: 'Custom ERP, CRM, web portals & mobile systems' },
-                { label: 'Architecture', value: 'Cloud-Native', sub: 'PostgreSQL, Next.js, TypeScript & modern APIs' },
-                { label: 'Engagement', value: 'End-to-End', sub: 'Discovery, build, QA, deployment & SLA support' },
-              ].map((card, idx) => (
-                <RevealItem key={card.label} index={idx}>
-                  <div className="enterprise-card enterprise-card-hover h-full p-6">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
-                      {card.label}
-                    </div>
-                    <div className="mt-2 font-heading text-2xl font-extrabold text-ink-heading">
-                      {card.value}
-                    </div>
-                    <p className="mt-1.5 text-sm text-ink-body">{card.sub}</p>
-                  </div>
-                </RevealItem>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: OUR SERVICES (Bento Showcase) */}
+      {/* SECTION 3: OUR SERVICES (Bento Showcase) */}
       {services.length > 0 && (
         <section className="bg-surface-light py-20 lg:py-24 border-y border-surface-border">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -270,7 +219,7 @@ export default async function HomePage() {
               <div className="max-w-2xl">
                 <Badge variant="brand">Engineering &amp; Consulting</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
-                  Enterprise Services Built for Real Operations
+                  Software Development Services
                 </h2>
                 <p className="mt-3 text-base text-ink-body">
                   Full-lifecycle software delivery spanning web engineering, mobile apps, enterprise
@@ -323,7 +272,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 5: SOFTWARE PRODUCTS */}
+      {/* SECTION 4: SOFTWARE PRODUCTS */}
       {products.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -351,74 +300,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 6: INDUSTRIES */}
-      {industries.length > 0 && (
-        <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-24 text-white">
-          <div
-            aria-hidden="true"
-            className="animate-hero-orb pointer-events-none -top-24 left-10 absolute h-72 w-72 rounded-full bg-brand-cyan/10 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            style={{ animationDelay: '3s' }}
-            className="animate-hero-orb pointer-events-none -bottom-24 right-10 absolute h-72 w-72 rounded-full bg-brand-purple/15 blur-3xl"
-          />
-          <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div className="max-w-2xl">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
-                  Domain Expertise
-                </span>
-                <h2 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
-                  Industries We Empower
-                </h2>
-                <p className="mt-3 text-base text-slate-300">
-                  Tailored operational software across regulated, high-volume, and service-driven sectors.
-                </p>
-              </div>
-              <Button
-                asChild
-                variant="outline"
-                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-              >
-                <Link href="/industries">View All Industries</Link>
-              </Button>
-            </RevealBlock>
-
-            <IndustriesGrid industries={industries} variant="dark" />
-          </div>
-        </section>
-      )}
-
-      {/* SECTION 7: WHY CHOOSE US */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
-            <Badge variant="brand">Why Unbroken Technologies</Badge>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
-              Built for Longevity, Security &amp; Clarity
-            </h2>
-          </RevealBlock>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChooseUsPillars.map((pillar, idx) => (
-              <RevealItem key={pillar.title} index={idx} stagger={0.05}>
-                <div className="enterprise-card enterprise-card-hover h-full p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-cyan/15 to-brand-purple/15 text-brand-royal">
-                    <pillar.icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-heading text-base font-bold text-ink-heading">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-body leading-relaxed">{pillar.description}</p>
-                </div>
-              </RevealItem>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: FEATURED PROJECTS */}
+      {/* SECTION 5: FEATURED PROJECTS */}
       {portfolio.length > 0 && (
         <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -426,7 +308,7 @@ export default async function HomePage() {
               <div className="max-w-2xl">
                 <Badge variant="brand">Featured Work</Badge>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
-                  Selected Client Implementations
+                  Featured Client Projects
                 </h2>
                 <p className="mt-3 text-base text-ink-body">
                   Verified platforms delivered across microfinance, retail POS, logistics, exports, and enterprise finance.
@@ -499,7 +381,173 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 9: DEVELOPMENT PROCESS */}
+      {/* SECTION 6: ABOUT COMPANY */}
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <RevealBlock direction="right" y={18} className="lg:col-span-6 space-y-5">
+              <Badge variant="brand">About Unbroken Technologies</Badge>
+              <h2 className="font-heading text-3xl font-extrabold tracking-tight text-ink-heading sm:text-4xl">
+                Technology That Moves{' '}
+                <span className="brand-gradient-text">Business Forward.</span>
+              </h2>
+              <p className="text-base leading-relaxed text-ink-body">
+                Founded in 2015, Unbroken Technologies partners with startups, SMEs, and growing
+                enterprises across West Bengal, India, and international markets to replace manual
+                bottlenecks with resilient digital platforms.
+              </p>
+              <p className="text-base leading-relaxed text-ink-body">
+                From our Corporate Office in Salt Lake City, Kolkata and Registered Office in
+                Medinipur(W), our engineering and solutions architecture teams design custom ERP,
+                CRM, HRMS, web applications, mobile apps, and cloud systems tailored to how your
+                business actually operates.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button asChild variant="default">
+                  <Link href="/about">
+                    Discover Our Story <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/book-consultation">Book a Consultation</Link>
+                </Button>
+              </div>
+            </RevealBlock>
+
+            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
+              {[
+                { label: 'Established', value: 'Since 2015', sub: 'Consistent software engineering & client delivery' },
+                { label: 'Core Focus', value: 'B2B & Enterprise', sub: 'Custom ERP, CRM, web portals & mobile systems' },
+                { label: 'Architecture', value: 'Cloud-Native', sub: 'PostgreSQL, Next.js, TypeScript & modern APIs' },
+                { label: 'Engagement', value: 'End-to-End', sub: 'Discovery, build, QA, deployment & SLA support' },
+              ].map((card, idx) => (
+                <RevealItem key={card.label} index={idx}>
+                  <div className="enterprise-card enterprise-card-hover h-full p-6">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
+                      {card.label}
+                    </div>
+                    <div className="mt-2 font-heading text-2xl font-extrabold text-ink-heading">
+                      {card.value}
+                    </div>
+                    <p className="mt-1.5 text-sm text-ink-body">{card.sub}</p>
+                  </div>
+                </RevealItem>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: INDUSTRIES */}
+      {industries.length > 0 && (
+        <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-24 text-white">
+          <div
+            aria-hidden="true"
+            className="animate-hero-orb pointer-events-none -top-24 left-10 absolute h-72 w-72 rounded-full bg-brand-cyan/10 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            style={{ animationDelay: '3s' }}
+            className="animate-hero-orb pointer-events-none -bottom-24 right-10 absolute h-72 w-72 rounded-full bg-brand-purple/15 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
+                  Domain Expertise
+                </span>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+                  Industries We Empower
+                </h2>
+                <p className="mt-3 text-base text-slate-300">
+                  Tailored operational software across regulated, high-volume, and service-driven sectors.
+                </p>
+              </div>
+              <Button
+                asChild
+                variant="outline"
+                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              >
+                <Link href="/industries">View All Industries</Link>
+              </Button>
+            </RevealBlock>
+
+            <IndustriesGrid industries={industries} variant="dark" />
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 8: WHY CHOOSE US */}
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
+            <Badge variant="brand">Why Unbroken Technologies</Badge>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+              Built for Longevity, Security &amp; Clarity
+            </h2>
+          </RevealBlock>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {whyChooseUsPillars.map((pillar, idx) => (
+              <RevealItem key={pillar.title} index={idx} stagger={0.05}>
+                <div className="enterprise-card enterprise-card-hover h-full p-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-cyan/15 to-brand-purple/15 text-brand-royal">
+                    <pillar.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 font-heading text-base font-bold text-ink-heading">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-ink-body leading-relaxed">{pillar.description}</p>
+                </div>
+              </RevealItem>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 9: CLIENT TESTIMONIALS (Strictly shown ONLY when verified published testimonials exist) */}
+      {testimonials.length > 0 && (
+        <section className="py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
+              <Badge variant="brand">Verified Client Feedback</Badge>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+                What Our Clients Say
+              </h2>
+            </RevealBlock>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {testimonials.map((t, idx) => (
+                <RevealItem key={t.id} index={idx} stagger={0.08}>
+                  <div className="enterprise-card enterprise-card-hover h-full p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-1">
+                          {Array.from({ length: t.rating || 5 }).map((_, i) => (
+                            <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                          ))}
+                        </div>
+                        <Quote className="h-5 w-5 text-brand-cyan/40" />
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-ink-body">&ldquo;{t.quote}&rdquo;</p>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-surface-border">
+                      <div className="font-heading text-sm font-bold text-ink-heading">
+                        {t.author_name}
+                      </div>
+                      <div className="text-xs text-ink-body">
+                        {[t.author_role, t.company_name].filter(Boolean).join(', ')}
+                      </div>
+                    </div>
+                  </div>
+                </RevealItem>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 10: DEVELOPMENT PROCESS */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
@@ -574,7 +622,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: TECHNOLOGY STACK */}
+      {/* SECTION 11: TECHNOLOGY STACK */}
       <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
@@ -592,49 +640,36 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 11: CLIENT TESTIMONIALS (Strictly shown ONLY when verified published testimonials exist) */}
-      {testimonials.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
-              <Badge variant="brand">Verified Client Feedback</Badge>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
-                What Our Clients Say
-              </h2>
-            </RevealBlock>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {testimonials.map((t, idx) => (
-                <RevealItem key={t.id} index={idx} stagger={0.08}>
-                  <div className="enterprise-card enterprise-card-hover h-full p-6 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex gap-1">
-                          {Array.from({ length: t.rating || 5 }).map((_, i) => (
-                            <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                          ))}
-                        </div>
-                        <Quote className="h-5 w-5 text-brand-cyan/40" />
-                      </div>
-                      <p className="mt-4 text-sm leading-relaxed text-ink-body">&ldquo;{t.quote}&rdquo;</p>
-                    </div>
-                    <div className="mt-6 pt-4 border-t border-surface-border">
-                      <div className="font-heading text-sm font-bold text-ink-heading">
-                        {t.author_name}
-                      </div>
-                      <div className="text-xs text-ink-body">
-                        {[t.author_role, t.company_name].filter(Boolean).join(', ')}
-                      </div>
-                    </div>
-                  </div>
-                </RevealItem>
-              ))}
-            </div>
+      {/* SECTION 12: SERVICE LOCATIONS */}
+      <section className="bg-surface-light py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <Badge variant="brand">Service locations</Badge>
+          <h2 className="mt-4 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
+            Software development across West Bengal
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-body">
+            Our team in Salt Lake, Kolkata works with businesses across West Bengal.
+            Select a location to explore local projects and software needs.
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {homeLocations.map(({ slug, city }) => (
+              <Link key={slug} href={`/${slug}`}
+                className="enterprise-card enterprise-card-hover flex items-center justify-between gap-2 p-5 font-semibold text-ink-heading hover:text-brand-royal">
+                {city === 'West Bengal' ? 'All West Bengal' : city}
+                <ArrowRight aria-hidden="true" className="h-4 w-4 text-brand-royal" />
+              </Link>
+            ))}
           </div>
-        </section>
-      )}
+          <p className="mt-6 text-ink-body">
+            Based elsewhere in India?{' '}
+            <Link className="font-semibold text-brand-royal underline" href="/book-consultation">
+              Book a remote consultation
+            </Link>
+          </p>
+        </div>
+      </section>
 
-      {/* SECTION 12: BLOG AND INSIGHTS */}
+      {/* SECTION 13: BLOG AND INSIGHTS */}
       {blogPosts.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -685,7 +720,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 13: FAQ */}
+      {/* SECTION 14: FAQ */}
       {faqs.length > 0 && (
         <section className="border-t border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -703,37 +738,28 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SECTION 14: FINAL CTA */}
-      <section className="relative overflow-hidden bg-navy-deep py-20 text-white">
-        <div className="navy-grid-bg absolute inset-0 opacity-50" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="animate-hero-orb absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-brand-cyan/15 blur-3xl"
-        />
-        <RevealBlock className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-heading text-3xl font-extrabold text-white sm:text-5xl">
-            Let&apos;s Build What&apos;s Next.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
-            Share your operational goals, product idea, or transformation timeline with our
-            solutions architecture team.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild variant="brand" size="lg">
-              <Link href="/book-consultation">
-                Get a Consultation <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-            >
-              <Link href="/request-quote">Request a Quote</Link>
-            </Button>
+      {/* SECTION 15: PROJECT ENQUIRY */}
+      <section id="project-enquiry" className="relative scroll-mt-24 bg-navy-deep py-16 lg:py-20">
+        <div className="navy-grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
+          <div className="space-y-5 text-white lg:col-span-2">
+            <h2 className="font-heading text-3xl font-extrabold text-white sm:text-4xl">Get a project estimate</h2>
+            <p className="leading-relaxed text-slate-300">
+              Tell us what you want to build, who will use it and when you need it.
+              Our Kolkata team will follow up to discuss scope, timing and cost.
+            </p>
+            <Link className="inline-flex items-center gap-2 font-semibold text-brand-cyan underline" href="/book-consultation">
+              Book a consultation <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
-        </RevealBlock>
+          <div className="min-w-0 rounded-2xl bg-white p-5 text-ink-heading shadow-xl sm:p-8 lg:col-span-3">
+            <EnquiryForm mode="quote" compact options={Array.from(new Set(services.map((service) => service.title)))}
+              submitLabel="Request a Quote" />
+            <p className="mt-4 text-xs text-ink-body">
+              See how we handle your details in our <Link href="/privacy" className="underline">privacy policy</Link>.
+            </p>
+          </div>
+        </div>
       </section>
     </>
   );

@@ -126,6 +126,7 @@ export default async function DynamicCmsOrCityPage({
           description,
           category: 'Software Development & Enterprise Solutions',
           slug,
+          location: city.city,
           features: city.localBusinessNeeds,
         }),
         buildFaqJsonLd(city.faqs),
@@ -268,7 +269,7 @@ export default async function DynamicCmsOrCityPage({
                 <div className="enterprise-card p-7 bg-surface-light space-y-4">
                   <div className="flex items-center gap-2 font-heading text-lg font-bold text-ink-heading">
                     <Globe2 className="h-5 w-5 text-brand-cyan" />
-                    Commercial Corridors &amp; Locations Served Around {city.city}
+                    Areas we serve around {city.city}
                   </div>
                   <p className="text-sm text-ink-body leading-relaxed">
                     Whether your team operates locally in {city.city} or across multiple branches in{' '}

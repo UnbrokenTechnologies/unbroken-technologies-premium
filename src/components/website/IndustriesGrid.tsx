@@ -2,7 +2,8 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import { ArrowRight } from 'lucide-react';
 import { IndustryIcon } from '@/components/website/IndustryIcon';
 

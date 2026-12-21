@@ -13,6 +13,7 @@ interface EnquiryFormProps {
   mode: 'contact' | 'quote' | 'consultation' | 'demo';
   options?: string[];
   defaultOption?: string;
+  compact?: boolean;
   submitLabel?: string;
 }
 
@@ -20,6 +21,7 @@ export function EnquiryForm({
   mode,
   options = [],
   defaultOption = '',
+  compact = false,
   submitLabel = 'Submit Request',
 }: EnquiryFormProps) {
   const [submitting, setSubmitting] = useState(false);
@@ -155,7 +157,7 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={compact ? undefined : "grid gap-5 sm:grid-cols-2"}>
         <div className="space-y-2">
           <Label htmlFor="enq-phone">Mobile / WhatsApp *</Label>
           <Input
@@ -167,15 +169,17 @@ export function EnquiryForm({
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="enq-company">Company / Organization</Label>
-          <Input
-            id="enq-company"
-            placeholder="Company name"
-            value={form.company}
-            onChange={(e) => setForm({ ...form, company: e.target.value })}
-          />
-        </div>
+        {!compact && (
+          <div className="space-y-2">
+            <Label htmlFor="enq-company">Company / Organization</Label>
+            <Input
+              id="enq-company"
+              placeholder="Company name"
+              value={form.company}
+              onChange={(e) => setForm({ ...form, company: e.target.value })}
+            />
+          </div>
+        )}
       </div>
 
       {options.length > 0 && (
@@ -201,7 +205,7 @@ export function EnquiryForm({
         </div>
       )}
 
-      {mode === 'quote' && (
+      {mode === 'quote' && !compact && (
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="enq-budget">Estimated Budget</Label>
@@ -264,8 +268,8 @@ export function EnquiryForm({
           id="enq-message"
           required
           minLength={10}
-          rows={5}
-          placeholder="Tell us about your operational requirements, integrations, or goals..."
+          rows={compact ? 3 : 5}
+          placeholder="What would you like to build or improve?"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
         />

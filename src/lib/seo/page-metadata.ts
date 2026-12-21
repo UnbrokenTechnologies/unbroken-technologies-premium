@@ -10,6 +10,8 @@ export interface PageSeoInput {
   keywords?: string[];
   ogType?: 'website' | 'article';
   ogImage?: string;
+  socialOrigin?: string;
+  ogTitle?: string;
 }
 
 const DEFAULT_OG_IMAGE = '/branding/unbroken-technologies-mark.png';
@@ -25,10 +27,24 @@ export async function buildPageMetadata(input: PageSeoInput): Promise<Metadata> 
   const resolvedTitle = override?.meta_title || input.absoluteTitle || input.title;
   const resolvedDescription = override?.meta_description || input.description;
   const canonical = override?.canonical_url || input.path;
-  const fullUrl = canonical.startsWith('http') ? canonical : `${siteUrl}${canonical}`;
-  const ogTitle = override?.og_title || resolvedTitle;
+  const fullUrl = input.socialOrigin
+    ? new URL(input.path, input.socialOrigin).href
+    : new URL(canonical, siteUrl).href;
+  const ogTitle = override?.og_title || input.ogTitle || resolvedTitle;
   const ogDescription = override?.og_description || resolvedDescription;
-  const ogImage = override?.og_image_url || input.ogImage || DEFAULT_OG_IMAGE;
+  const imagePath = override?.og_image_url?.trim() || input.ogImage || DEFAULT_OG_IMAGE;
+  const imageBase = input.socialOrigin || siteUrl;
+  let ogImage: URL;
+  try {
+    ogImage = new URL(imagePath, imageBase);
+    if (!['http:', 'https:'].includes(ogImage.protocol)) throw new Error('Invalid image scheme');
+  } catch {
+    ogImage = new URL(DEFAULT_OG_IMAGE, imageBase);
+  }
+  const dimensions = ogImage.pathname === '/images/projects/smart-aquarium-flower-decoration.jpg'
+    ? { width: 1920, height: 1088, type: 'image/jpeg' }
+    : {};
+  const secureUrl = ogImage.protocol === 'https:' ? ogImage.href : undefined;
 
   const keywords = Array.from(
     new Set([
@@ -56,13 +72,13 @@ export async function buildPageMetadata(input: PageSeoInput): Promise<Metadata> 
       siteName: BRAND.name,
       title: ogTitle,
       description: ogDescription,
-      images: [{ url: ogImage, alt: ogTitle }],
+      images: [{ url: ogImage.href, secureUrl, alt: ogTitle, ...dimensions }],
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description: ogDescription,
-      images: [ogImage],
+      images: [ogImage.href],
     },
     robots: override
       ? {

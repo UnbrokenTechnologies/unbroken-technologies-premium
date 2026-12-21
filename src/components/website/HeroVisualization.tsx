@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import { Activity, Cloud, Layers, ShieldCheck, Smartphone, BarChart3, CheckCircle2 } from 'lucide-react';
 
 export function HeroVisualization() {

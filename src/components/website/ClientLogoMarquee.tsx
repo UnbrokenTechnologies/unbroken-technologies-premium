@@ -10,30 +10,37 @@ interface ClientItem {
 export function ClientLogoMarquee({ clients }: { clients: ClientItem[] }) {
   if (!clients || clients.length === 0) return null;
 
-  const renderCard = (client: ClientItem, keyPrefix: string) => (
-    <div
-      key={`${keyPrefix}-${client.name}`}
-      className="flex w-48 sm:w-52 shrink-0 flex-col items-center justify-center rounded-xl border border-surface-border bg-white px-4 py-4 text-center shadow-enterprise-sm transition-shadow hover:shadow-enterprise-md"
-    >
-      {client.logo_url && (
-        <div className="mb-2.5 flex h-11 w-full items-center justify-center">
-          <Image
-            src={client.logo_url}
-            alt={keyPrefix === 'dup' ? '' : `${client.name} logo`}
-            width={120}
-            height={44}
-            className="max-h-11 w-auto object-contain"
-          />
-        </div>
-      )}
-      <span className="font-heading text-xs font-bold text-ink-heading">
-        {client.name}
-      </span>
-      {client.industry && (
-        <span className="mt-0.5 text-[11px] text-ink-body">{client.industry}</span>
-      )}
-    </div>
-  );
+  const renderCard = (client: ClientItem, keyPrefix: string) => {
+    // Only the bundled thumbnail is cropped. Respect replacement URLs from the CMS.
+    const useProjectPhoto = client.logo_url === '/images/clients/smart-aquarium-flower.webp';
+    const image = useProjectPhoto
+      ? '/images/projects/smart-aquarium-flower-decoration.jpg'
+      : client.logo_url;
+    return (
+      <div
+        key={`${keyPrefix}-${client.name}`}
+        className="flex w-48 sm:w-52 shrink-0 flex-col items-center justify-center rounded-xl border border-surface-border bg-white px-4 py-4 text-center shadow-enterprise-sm transition-shadow hover:shadow-enterprise-md"
+      >
+        {image && (
+          <div className="relative mb-2.5 h-20 w-full">
+            <Image
+              src={image}
+              alt={keyPrefix === 'dup' || useProjectPhoto ? '' : `${client.name} logo`}
+              fill
+              sizes="176px"
+              className="object-contain object-center"
+            />
+          </div>
+        )}
+        <span className="font-heading text-xs font-bold text-ink-heading">
+          {client.name}
+        </span>
+        {client.industry && (
+          <span className="mt-0.5 text-[11px] text-ink-body">{client.industry}</span>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="group relative mt-6 overflow-hidden">

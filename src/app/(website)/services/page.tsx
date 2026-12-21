@@ -13,9 +13,9 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     path: '/services',
-    title: 'Services',
+    title: 'Software Development Services in India',
     description:
-      'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
+      'Explore custom software, websites, mobile apps, ERP, CRM and cloud services from Unbroken Technologies in Kolkata, West Bengal, serving businesses across India.',
     keywords: [
       'Website Development',
       'Custom Software Development',
@@ -37,7 +37,7 @@ export default async function ServicesPage() {
           buildWebPageJsonLd({
             name: 'Software & Digital Transformation Services',
             description:
-              'Explore software development, website development, mobile apps, ERP, CRM, UI/UX design, cloud solutions, API integration, AI automation, and IT consulting.',
+              'Explore custom software, websites, mobile apps, ERP, CRM and cloud services from Unbroken Technologies in Kolkata, West Bengal, serving businesses across India.',
             path: '/services',
             type: 'CollectionPage',
           }),
@@ -50,7 +50,7 @@ export default async function ServicesPage() {
       <PageBanner
         eyebrow="Engineering Capabilities"
         title="Software & Digital Transformation Services"
-        description="Every service is scoped around your actual operational requirements, security controls, and long-term maintainability."
+        description="From Kolkata, we help businesses across India plan and build websites, apps and business software. Choose a service to see what it includes."
         breadcrumbs={[{ label: 'Services' }]}
       >
         <Button asChild variant="brand">

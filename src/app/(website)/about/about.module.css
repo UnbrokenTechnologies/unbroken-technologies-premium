@@ -1,0 +1,117 @@
+.hero {
+  background: radial-gradient(ellipse at 82% 46%, #1e3964 0%, transparent 54%), #071326;
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  padding: 5px;
+  background: #ffffff30;
+  border: 1px solid #ffffff45;
+  border-radius: 1.65rem;
+  box-shadow: 0 22px 54px #02091966;
+}
+.portrait::before, .portrait::after {
+  content: '';
+  position: absolute;
+  width: 29%;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+}
+.portrait::before {
+  top: -9px;
+  left: -9px;
+  border-top: 2px solid #57dcff;
+  border-left: 2px solid #57dcff;
+  border-top-left-radius: 2rem;
+}
+.portrait::after {
+  bottom: -9px;
+  right: -9px;
+  border-bottom: 2px solid #bf8aff;
+  border-right: 2px solid #bf8aff;
+  border-bottom-right-radius: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: enterCopy .6s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .copy > :nth-child(2) { animation-delay: 70ms; }
+  .copy > :nth-child(3) { animation-delay: 120ms; }
+  .copy > :nth-child(4) { animation-delay: 180ms; }
+  .copy > :nth-child(5) { animation-delay: 240ms; }
+  .portrait {
+    animation: enterPortrait .85s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .portrait::before, .portrait::after {
+    animation: drawCorners .75s ease-out .3s backwards;
+  }
+}
+@keyframes enterCopy {
+  from { transform: translateY(16px); opacity: .35; }
+}
+@keyframes enterPortrait {
+  from { transform: translateY(24px) scale(.96); opacity: .55; }
+}
+@keyframes drawCorners {
+  from { transform: scale(.7); opacity: 0; }
+}
+
+.actions a:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 4px;
+}
+.feature {
+  padding: .85rem;
+  border: 1px solid #e4eaf2;
+  border-radius: .875rem;
+  height: 100%;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: none;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #08a9db, #3467c8, #7849b5);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card, .feature, .portrait, .actions a {
+    transition: transform .32s ease, box-shadow .32s ease, border-color .32s ease, background-color .32s ease;
+  }
+  .card::before, .card svg, .feature svg, .actions svg {
+    transition: transform .36s cubic-bezier(.22,1,.36,1), color .3s ease;
+  }
+  .portrait::before, .portrait::after { transition: width .5s ease; }
+  .actions a:focus-visible svg { transform: translateX(4px); }
+  .actions a:active { transform: scale(.97); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: #b6d4ef;
+    box-shadow: 0 16px 36px -14px #21478638;
+  }
+  .card:hover::before { transform: scaleX(1); }
+  .feature:hover { background: #f1f9ff; border-color: #afd9f6; }
+  .feature:hover svg { color: #3467c8; }
+  .portrait:hover {
+    border-color: #91eaff;
+    box-shadow: 0 24px 65px #02091980, 0 0 35px #08a9db42;
+  }
+  .actions a:hover { box-shadow: 0 8px 24px #08a9db44; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover { transform: translateY(-6px) scale(1.012); }
+  .portrait:hover::before, .portrait:hover::after { width: 48%; }
+  .card:hover { transform: translateY(-6px); }
+  .feature:hover, .actions a:hover { transform: translateY(-3px); }
+  .card:hover svg { transform: rotate(-9deg) scale(1.18); }
+  .feature:hover svg { transform: scale(1.15); }
+  .actions a:hover svg { transform: translateX(4px); }
+}

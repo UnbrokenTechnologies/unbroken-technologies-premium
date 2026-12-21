@@ -71,9 +71,10 @@ export function buildServiceJsonLd(input: {
   category: string;
   slug: string;
   features?: string[];
+  location?: string;
   basePath?: '/services' | '/industries';
 }) {
-  const prefix = input.basePath || '/services';
+  const prefix = input.location ? '' : input.basePath || '/services';
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -83,7 +84,7 @@ export function buildServiceJsonLd(input: {
     url: `${BRAND.website}${prefix}/${input.slug}`,
     provider: orgSchema,
     areaServed: [
-      { '@type': 'City', name: 'Kolkata' },
+      ...(input.location === 'West Bengal' ? [] : [{ '@type': 'City', name: input.location || 'Kolkata' }]),
       { '@type': 'State', name: 'West Bengal' },
       { '@type': 'Country', name: 'India' },
     ],
@@ -241,7 +242,7 @@ export function buildLocalBusinessSeoJsonLd(input: {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: `${BRAND.name} — ${input.city}`,
+    name: BRAND.name,
     description: input.description,
     url: `${BRAND.website}${input.path}`,
     image: `${BRAND.website}${BRAND.logoPng}`,
@@ -252,7 +253,7 @@ export function buildLocalBusinessSeoJsonLd(input: {
     openingHours: ['Mo-Fr 09:00-18:00', 'Sa 09:00-17:00'],
     address: orgSchema.address,
     areaServed: [
-      { '@type': 'City', name: input.city },
+      { '@type': input.city === 'West Bengal' ? 'State' : 'City', name: input.city },
       { '@type': 'AdministrativeArea', name: input.region },
       ...input.areasServed.map((area) => ({ '@type': 'Place', name: area })),
     ],

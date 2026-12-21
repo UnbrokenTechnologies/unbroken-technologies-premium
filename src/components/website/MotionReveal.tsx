@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 
 const ENTERPRISE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 

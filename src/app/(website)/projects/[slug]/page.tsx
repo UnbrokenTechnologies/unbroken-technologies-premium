@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -28,6 +29,19 @@ import {
   buildProjectCaseStudyJsonLd,
 } from '@/lib/seo/structured-data';
 
+// Only use known public hosts, never an arbitrary Host or forwarded header.
+async function projectOrigin() {
+  const host = (await headers()).get('host')?.toLowerCase();
+  const configured = new URL(process.env.NEXT_PUBLIC_SITE_URL || BRAND.website);
+  const publicHosts = [
+    'unbroken-technologies-premium.vercel.app',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    new URL(BRAND.website).host,
+    configured.host,
+  ];
+  return host && publicHosts.includes(host) ? `https://${host}` : configured.origin;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -40,6 +54,8 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: `/projects/${project.slug}`,
+    socialOrigin: await projectOrigin(),
+    ogTitle: project.title,
     title: project.title,
     absoluteTitle: project.metaTitle ? `${project.metaTitle} | ${BRAND.name}` : undefined,
     description: project.metaDescription || project.summary,
@@ -69,6 +85,7 @@ export default async function ProjectDetailPage({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const shareUrl = new URL(`/projects/${project.slug}`, await projectOrigin()).href;
   const relatedProjects = projects
     .filter((p) => p.slug !== project.slug)
     .sort((a, b) => Number(b.industry === project.industry) - Number(a.industry === project.industry))
@@ -231,6 +248,7 @@ export default async function ProjectDetailPage({
               <BlogShareButtons
                 title={project.title}
                 excerpt={project.summary}
+                shareUrl={shareUrl}
                 path={`/projects/${project.slug}`}
               />
             </div>
@@ -312,6 +330,7 @@ export default async function ProjectDetailPage({
               <BlogShareButtons
                 title={project.title}
                 excerpt={project.summary}
+                shareUrl={shareUrl}
                 path={`/projects/${project.slug}`}
               />
             </div>

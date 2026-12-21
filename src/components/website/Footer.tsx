@@ -15,6 +15,11 @@ import type { CompanySettings } from '@/types/database';
 import { trackConversionEvent } from '@/lib/analytics/events';
 import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
 
+const footerLocations = [
+  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city !== 'West Bengal'),
+  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city === 'West Bengal'),
+];
+
 interface FooterProps {
   company: CompanySettings;
   services: { slug: string; title: string }[];
@@ -337,7 +342,7 @@ export function WebsiteFooter({ company, services, products }: FooterProps) {
         {/* Regional Locations Strip (preserving verified city SEO links) */}
         <div className="py-5 border-b border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
           <span className="font-semibold text-slate-200">Locations Served:</span>
-          {VERIFIED_CITY_SLUGS.map((city) => (
+          {footerLocations.map((city) => (
             <Link key={city.slug} href={`/${city.slug}`} className="hover:text-brand-cyan transition-colors">
               {city.city}
             </Link>

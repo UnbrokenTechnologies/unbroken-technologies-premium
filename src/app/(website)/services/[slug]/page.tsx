@@ -36,7 +36,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: `/services/${service.slug}`,
     title: service.title,
-    absoluteTitle: service.metaTitle,
+    absoluteTitle: service.metaTitle || `${service.title} in India | ${BRAND.name}`,
     description: service.metaDescription || service.description,
     keywords: [
       service.primaryKeyword || service.title,
@@ -131,14 +131,14 @@ export default async function ServiceDetailPage({
             {/* Editorial SEO Overview */}
             <div className="space-y-4">
               <h2 className="font-heading text-2xl font-bold text-ink-heading sm:text-3xl">
-                Enterprise {service.title} Tailored to Your Operations
+                {service.title} for businesses across India
               </h2>
               <p className="text-base leading-relaxed text-ink-body">{service.description}</p>
               <p className="text-base leading-relaxed text-ink-body">
-                At {BRAND.name}, every {service.shortTitle.toLowerCase()} engagement starts with clear
-                business goals, documented workflows, and predictable milestone delivery. Rather than forcing
-                your team into rigid workarounds, we align architecture, role-based access controls,
-                integrations, and reporting around how your organization actually operates.
+                Our team in <Link href="/software-company-kolkata" className="text-brand-royal underline">Kolkata</Link>{' '}
+                works with businesses across <Link href="/software-company-west-bengal" className="text-brand-royal underline">West Bengal</Link>{' '}
+                and the rest of India. We start by reviewing your current process, then agree on
+                deliverables, integrations and milestones with your team.
               </p>
             </div>
 

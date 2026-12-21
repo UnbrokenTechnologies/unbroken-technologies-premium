@@ -1,0 +1,4 @@
+/* Keep the banner artwork behind the text within this section. */
+.hero {
+  isolation: isolate;
+}
