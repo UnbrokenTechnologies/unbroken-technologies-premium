@@ -12,7 +12,7 @@ import {
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { BlogShareButtons } from '@/components/website/BlogShareButtons';
 import {
   getPublishedIndustries,
@@ -375,7 +375,7 @@ export default async function IndustryDetailPage({
             </div>
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-4">
-              <Badge variant="brand">Custom Estimation</Badge>
+              <Badge variant="brand" className="text-cyan-200">Custom Estimation</Badge>
               <h3 className="font-heading text-xl font-bold text-white">
                 Plan Your {ind.name} Platform
               </h3>

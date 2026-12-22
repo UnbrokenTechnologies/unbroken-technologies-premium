@@ -91,6 +91,7 @@ export default function TechnologiesPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-16">
           <RevealBlock delay={0.04}>
+            <h2 className="sr-only">Technology categories</h2>
             <TechStackTabs />
           </RevealBlock>
 
@@ -138,7 +139,7 @@ export default function TechnologiesPage() {
                 className="animate-hero-orb pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full bg-brand-purple/20 blur-3xl"
               />
               <div className="relative space-y-2 max-w-2xl">
-                <h2 className="font-heading text-2xl font-bold">
+                <h2 className="font-heading text-2xl font-bold text-white">
                   Planning an Enterprise Migration or New Build?
                 </h2>
                 <p className="text-sm text-slate-300 leading-relaxed">

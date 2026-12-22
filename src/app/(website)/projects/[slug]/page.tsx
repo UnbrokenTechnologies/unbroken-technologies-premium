@@ -1,7 +1,7 @@
+import { SITE_URL } from '@/config/public-url';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -17,7 +17,7 @@ import {
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { BlogShareButtons } from '@/components/website/BlogShareButtons';
 import { getPublishedPortfolio, getPublishedServices } from '@/lib/cms/queries';
 import { BRAND } from '@/config/brand';
@@ -28,19 +28,6 @@ import {
   buildFaqJsonLd,
   buildProjectCaseStudyJsonLd,
 } from '@/lib/seo/structured-data';
-
-// Only use known public hosts, never an arbitrary Host or forwarded header.
-async function projectOrigin() {
-  const host = (await headers()).get('host')?.toLowerCase();
-  const configured = new URL(process.env.NEXT_PUBLIC_SITE_URL || BRAND.website);
-  const publicHosts = [
-    'unbroken-technologies-premium.vercel.app',
-    process.env.VERCEL_PROJECT_PRODUCTION_URL,
-    new URL(BRAND.website).host,
-    configured.host,
-  ];
-  return host && publicHosts.includes(host) ? `https://${host}` : configured.origin;
-}
 
 export async function generateMetadata({
   params,
@@ -54,7 +41,6 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: `/projects/${project.slug}`,
-    socialOrigin: await projectOrigin(),
     ogTitle: project.title,
     title: project.title,
     absoluteTitle: project.metaTitle ? `${project.metaTitle} | ${BRAND.name}` : undefined,
@@ -85,7 +71,7 @@ export default async function ProjectDetailPage({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const shareUrl = new URL(`/projects/${project.slug}`, await projectOrigin()).href;
+  const shareUrl = new URL(`/projects/${project.slug}`, SITE_URL).href;
   const relatedProjects = projects
     .filter((p) => p.slug !== project.slug)
     .sort((a, b) => Number(b.industry === project.industry) - Number(a.industry === project.industry))
@@ -260,7 +246,8 @@ export default async function ProjectDetailPage({
                 alt={project.title}
                 width={1200}
                 height={630}
-                unoptimized
+                sizes="(min-width: 1440px) 895px, (min-width: 1024px) 65vw, 95vw"
+                unoptimized={Boolean(project.coverImageUrl && !/^\/(images|og)\//.test(project.coverImageUrl))}
                 priority
                 className="w-full h-auto object-cover"
               />
@@ -388,7 +375,7 @@ export default async function ProjectDetailPage({
             )}
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-4">
-              <h3 className="font-heading text-xl font-bold">Planning a Similar Platform?</h3>
+              <h3 className="font-heading text-xl font-bold text-white">Planning a Similar Platform?</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 Discuss your operational requirements with our Kolkata &amp; West Bengal engineering team
                 to receive a tailored scope and timeline.

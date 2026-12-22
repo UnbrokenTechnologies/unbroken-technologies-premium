@@ -18,7 +18,7 @@ import {
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { BlogShareButtons } from '@/components/website/BlogShareButtons';
 import { getPublishedProducts, getPublishedServices } from '@/lib/cms/queries';
 import { BRAND } from '@/config/brand';
@@ -181,7 +181,8 @@ export default async function ProductDetailPage({
                   alt={`${product.name} Preview`}
                   width={1200}
                   height={630}
-                  unoptimized
+                  sizes="(min-width: 1440px) 895px, (min-width: 1024px) 65vw, 95vw"
+                unoptimized={Boolean(product.coverImageUrl && !/^\/(images|og)\//.test(product.coverImageUrl))}
                   priority
                   className="w-full h-auto object-cover"
                 />
@@ -392,7 +393,7 @@ export default async function ProductDetailPage({
             )}
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-3">
-              <h3 className="font-heading text-lg font-bold">Evaluate {product.shortName}</h3>
+              <h3 className="font-heading text-lg font-bold text-white">Evaluate {product.shortName}</h3>
               <p className="text-sm text-slate-300">
                 Schedule a guided walkthrough tailored to your team&apos;s workflows or request pricing.
               </p>

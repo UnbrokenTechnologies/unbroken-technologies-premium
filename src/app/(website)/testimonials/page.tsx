@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/config/public-url';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -80,7 +81,7 @@ export default async function TestimonialsPage() {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: BRAND.name,
-      url: BRAND.website,
+      url: SITE_URL,
       aggregateRating: {
         '@type': 'AggregateRating',
         ratingValue: gmb.averageRating,

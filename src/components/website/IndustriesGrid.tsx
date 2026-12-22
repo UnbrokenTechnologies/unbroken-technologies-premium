@@ -1,13 +1,8 @@
-'use client';
-
-import React, { useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { motion, useInView } from 'motion/react';
-import { useReducedMotion } from './useReducedMotion';
 import { ArrowRight } from 'lucide-react';
 import { IndustryIcon } from '@/components/website/IndustryIcon';
 
-const ENTERPRISE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export interface IndustryCardItem {
   slug: string;
@@ -24,33 +19,15 @@ export function IndustriesGrid({
   industries: IndustryCardItem[];
   variant?: 'dark' | 'light';
 }) {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(gridRef, { once: true, amount: 0.06 });
-  const prefersReduced = useReducedMotion();
   const isDark = variant === 'dark';
   const Heading = isDark ? 'h3' : 'h2';
 
   return (
-    <div ref={gridRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {industries.map((ind, idx) => (
-        <motion.div
+        <div data-fx="grid"
+          style={{ animationDelay: `${idx * 45}ms` }}
           key={ind.slug}
-          initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.96 }}
-          animate={
-            prefersReduced || isInView
-              ? { opacity: 1, y: 0, scale: 1 }
-              : { opacity: 0, y: 24, scale: 0.96 }
-          }
-          whileHover={
-            prefersReduced
-              ? undefined
-              : { y: -6, transition: { duration: 0.22, ease: ENTERPRISE_EASE } }
-          }
-          transition={{
-            duration: 0.44,
-            delay: prefersReduced ? 0 : Math.min(idx, 7) * 0.055,
-            ease: ENTERPRISE_EASE,
-          }}
           className="h-full"
         >
           <Link
@@ -69,24 +46,8 @@ export function IndustriesGrid({
 
             <div>
               <div className="flex items-center justify-between gap-3">
-                <motion.div
-                  animate={
-                    prefersReduced
-                      ? undefined
-                      : {
-                          y: [0, -3, 0],
-                        }
-                  }
-                  transition={
-                    prefersReduced
-                      ? undefined
-                      : {
-                          duration: 3.4,
-                          delay: idx * 0.3,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }
-                  }
+                <div data-fx="icon"
+                  style={{ animationDelay: `${idx * 300}ms` }}
                   className={
                     isDark
                       ? 'flex h-11 w-11 items-center justify-center rounded-xl border border-brand-cyan/20 bg-brand-cyan/15 text-brand-cyan transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-brand-cyan/25 group-hover:shadow-[0_0_20px_rgba(8,169,219,0.35)]'
@@ -94,7 +55,7 @@ export function IndustriesGrid({
                   }
                 >
                   <IndustryIcon iconName={ind.iconName} className="h-5 w-5" />
-                </motion.div>
+                </div>
 
                 {!isDark && ind.tagline && (
                   <span className="rounded-full bg-surface-light px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-royal">
@@ -126,7 +87,7 @@ export function IndustriesGrid({
             <span
               className={
                 isDark
-                  ? 'mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cyan/80 transition-colors group-hover:text-brand-cyan'
+                  ? 'mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors group-hover:text-brand-cyan'
                   : 'mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-royal'
               }
             >
@@ -134,7 +95,7 @@ export function IndustriesGrid({
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
           </Link>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

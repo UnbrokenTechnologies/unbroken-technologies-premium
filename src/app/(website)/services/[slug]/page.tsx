@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2, Globe2, Layers, ShieldCheck, Zap } from 'luci
 import { PageBanner } from '@/components/website/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import {
   getPublishedIndustries,
   getPublishedPortfolio,
@@ -312,7 +312,7 @@ export default async function ServiceDetailPage({
             )}
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-4">
-              <h3 className="font-heading text-xl font-bold">Need a Scoped Proposal?</h3>
+              <h3 className="font-heading text-xl font-bold text-white">Need a Scoped Proposal?</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 Share your goals and current systems. We prepare a transparent scope, timeline, and
                 milestone breakdown.

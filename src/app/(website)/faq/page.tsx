@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/website/PageBanner';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { Button } from '@/components/ui/button';
 import { getPublishedFaqs } from '@/lib/cms/queries';
 import { buildPageMetadata } from '@/lib/seo/page-metadata';
@@ -40,7 +40,8 @@ export default async function FaqPage() {
       />
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <HomeFaqAccordion faqs={faqs} />
+          <h2 className="sr-only">Questions and answers</h2>
+            <HomeFaqAccordion faqs={faqs} />
           <div className="enterprise-card p-8 bg-surface-light flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <h2 className="font-heading text-lg font-bold text-ink-heading">Still have a question?</h2>

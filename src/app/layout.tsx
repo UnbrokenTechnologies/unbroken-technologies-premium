@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/config/public-url';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Toaster } from 'sonner';
@@ -9,20 +10,19 @@ const manrope = localFont({
   src: '../../public/fonts/Manrope-Variable.woff2',
   weight: '200 800',
   variable: '--font-manrope',
-  display: 'swap',
+  display: 'optional',
 });
 
 const inter = localFont({
   src: '../../public/fonts/Inter-Variable.woff2',
   weight: '100 900',
   variable: '--font-inter',
-  display: 'swap',
+  display: 'optional',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || BRAND.website;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${BRAND.name} | Enterprise Software, ERP, CRM & Digital Transformation`,
     template: `%s | ${BRAND.name}`,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: siteUrl,
+    url: SITE_URL,
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:

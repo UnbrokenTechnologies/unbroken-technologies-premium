@@ -15,7 +15,7 @@ import {
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize';
 import { BRAND } from '@/config/brand';
 import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
@@ -399,7 +399,7 @@ export default async function DynamicCmsOrCityPage({
             )}
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-3">
-              <h3 className="font-heading text-lg font-bold">
+              <h3 className="font-heading text-lg font-bold text-white">
                 Start Your {city ? city.city : 'Software'} Project
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">

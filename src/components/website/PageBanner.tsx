@@ -49,7 +49,7 @@ export function PageBanner({
       <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
         {description}
       </p>
-      {children && <div className="mt-7 flex flex-wrap gap-4">{children}</div>}
+      {children && <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap">{children}</div>}
     </div>
   );
 

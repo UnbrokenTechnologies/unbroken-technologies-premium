@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { BRAND } from '@/config/brand';
+import { SITE_URL } from '@/config/public-url';
 
 interface BlogShareButtonsProps {
   title: string;
@@ -20,7 +20,7 @@ export function BlogShareButtons({
   shareUrl: publicUrl,
   compact = false,
 }: BlogShareButtonsProps) {
-  const canonicalFallback = `${BRAND.website.replace(/\/+$/, '')}${path}`;
+  const canonicalFallback = `${SITE_URL}${path}`;
   const [browserUrl, setBrowserUrl] = useState(canonicalFallback);
   const shareUrl = publicUrl || browserUrl;
   const [copied, setCopied] = useState(false);

@@ -50,7 +50,11 @@ export default async function PortfolioPage() {
       />
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <PortfolioCatalog projects={projects} />
+          <PortfolioCatalog projects={projects.map(({
+            slug, title, subtitle, clientName, clientLogoUrl, coverImageUrl, industry, serviceCategory, summary, techStack,
+          }) => ({
+            slug, title, subtitle, clientName, clientLogoUrl, coverImageUrl, industry, serviceCategory, summary, techStack,
+          }))} />
         </div>
       </section>
     </>

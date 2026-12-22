@@ -16,7 +16,7 @@ import {
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { RevealBlock, RevealItem } from '@/components/website/MotionReveal';
 import { getPublishedJobOpenings } from '@/lib/cms/queries';
 import { BRAND } from '@/config/brand';

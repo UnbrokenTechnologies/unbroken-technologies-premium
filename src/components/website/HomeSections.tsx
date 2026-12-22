@@ -1,13 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useInView } from 'motion/react';
-import { useReducedMotion } from './useReducedMotion';
 import { ArrowRight, CheckCircle2, CreditCard, Monitor, ShieldCheck, Sparkles, Webhook } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { VERIFIED_TECH_STACK } from '@/data/verified-catalog';
 
@@ -65,11 +62,8 @@ export function InteractiveProductShowcase({ products }: { products: ProductPrev
       </div>
 
       {/* Interactive Dashboard Preview Card */}
-      <motion.div
+      <div data-fx="pop"
         key={active.slug}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         className="lg:col-span-7 rounded-2xl border border-surface-border bg-navy-deep p-6 sm:p-8 text-white shadow-enterprise-lg"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
@@ -130,7 +124,7 @@ export function InteractiveProductShowcase({ products }: { products: ProductPrev
             </Link>
           </Button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -138,9 +132,6 @@ export function InteractiveProductShowcase({ products }: { products: ProductPrev
 export function TechStackTabs() {
   const categories = Object.keys(VERIFIED_TECH_STACK);
   const [activeCategory, setActiveCategory] = useState<string>(categories[0] || '');
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, amount: 0.08 });
-  const prefersReduced = useReducedMotion();
 
   // Flatten unique SVG technology items for the continuous ambient logo ribbon
   const marqueeTechs = React.useMemo(() => {
@@ -161,7 +152,7 @@ export function TechStackTabs() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full space-y-10">
+    <div className="w-full space-y-10">
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
         <div className="flex justify-center">
           <TabsList className="flex-wrap h-auto justify-center gap-1 bg-white/80 p-1.5 shadow-enterprise-xs">
@@ -174,13 +165,7 @@ export function TechStackTabs() {
                   className="relative z-10 data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-colors"
                 >
                   {isActive && (
-                    <motion.span
-                      layoutId="tech-stack-active-tab"
-                      transition={
-                        prefersReduced
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 380, damping: 32 }
-                      }
+                    <span data-fx="pop"
                       className="absolute inset-0 -z-10 rounded-lg bg-white shadow-enterprise-sm ring-1 ring-brand-cyan/25"
                     />
                   )}
@@ -191,35 +176,15 @@ export function TechStackTabs() {
           </TabsList>
         </div>
 
-        <AnimatePresence mode="wait">
           <TabsContent key={activeCategory} value={activeCategory} forceMount className="mt-8">
-            <motion.div
+            <div
               key={activeCategory}
-              initial={prefersReduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={prefersReduced ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
               {(VERIFIED_TECH_STACK[activeCategory] || []).map((tech, idx) => (
-                <motion.div
+                <div data-fx="grid"
+                  style={{ animationDelay: `${idx * 45}ms` }}
                   key={tech.name}
-                  initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.96 }}
-                  animate={
-                    prefersReduced || isInView
-                      ? { opacity: 1, y: 0, scale: 1 }
-                      : { opacity: 0, y: 18, scale: 0.96 }
-                  }
-                  whileHover={
-                    prefersReduced
-                      ? undefined
-                      : { y: -4, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }
-                  }
-                  transition={{
-                    duration: 0.38,
-                    delay: prefersReduced ? 0 : Math.min(idx, 11) * 0.045,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className="group enterprise-card enterprise-card-hover p-6 flex items-start gap-4 transition-colors hover:border-brand-cyan/40"
                 >
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white p-2 shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:border-brand-cyan/40 group-hover:shadow-enterprise-sm">
@@ -262,11 +227,10 @@ export function TechStackTabs() {
                     </h3>
                     <p className="mt-1 text-xs text-ink-body leading-relaxed">{tech.description}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           </TabsContent>
-        </AnimatePresence>
       </Tabs>
 
       {/* Continuous Animated Technology Ecosystem Ribbon */}
@@ -306,18 +270,5 @@ export function TechStackTabs() {
         </div>
       )}
     </div>
-  );
-}
-
-export function HomeFaqAccordion({ faqs }: { faqs: { question: string; answer: string }[] }) {
-  return (
-    <Accordion type="single" collapsible className="w-full">
-      {faqs.map((faq, idx) => (
-        <AccordionItem key={idx} value={`faq-${idx}`}>
-          <AccordionTrigger>{faq.question}</AccordionTrigger>
-          <AccordionContent>{faq.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
   );
 }

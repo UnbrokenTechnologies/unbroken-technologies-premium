@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Mail,
   Phone,
@@ -13,20 +14,14 @@ import {
 import { toast } from 'sonner';
 import type { CompanySettings } from '@/types/database';
 import { trackConversionEvent } from '@/lib/analytics/events';
-import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
-
-const footerLocations = [
-  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city !== 'West Bengal'),
-  ...VERIFIED_CITY_SLUGS.filter(({ city }) => city === 'West Bengal'),
-];
-
 interface FooterProps {
+  footerLocations: { city: string; slug: string }[];
   company: CompanySettings;
   services: { slug: string; title: string }[];
   products: { slug: string; name: string }[];
 }
 
-export function WebsiteFooter({ company, services, products }: FooterProps) {
+export function WebsiteFooter({ company, services, products, footerLocations }: FooterProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -192,7 +187,9 @@ export function WebsiteFooter({ company, services, products }: FooterProps) {
           {/* Brand & About */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block rounded-xl bg-white px-3.5 py-2 shadow-enterprise-sm">
-              <img
+              <Image
+                sizes="117px"
+                unoptimized={Boolean(company.logo_url && !company.logo_url.startsWith('/'))}
                 src={company.logo_url || '/branding/unbroken-technologies.webp'}
                 alt={company.company_name}
                 width={185}

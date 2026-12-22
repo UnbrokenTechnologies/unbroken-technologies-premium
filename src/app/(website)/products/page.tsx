@@ -64,7 +64,7 @@ export default async function ProductsPage() {
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <div key={product.slug} className="group enterprise-card enterprise-card-hover overflow-hidden flex flex-col justify-between">
               <div>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-surface-border bg-navy-deep">
@@ -73,7 +73,9 @@ export default async function ProductsPage() {
                     alt={product.name}
                     width={640}
                     height={360}
-                    unoptimized
+                    priority={index === 0}
+                    sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 95vw"
+                    unoptimized={Boolean(product.coverImageUrl && !/^\/(images|og)\//.test(product.coverImageUrl))}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-navy-deep/90 text-brand-cyan shadow-sm">

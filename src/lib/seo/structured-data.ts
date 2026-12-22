@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/config/public-url';
 import { BRAND } from '@/config/brand';
 
 export interface BreadcrumbItem {
@@ -13,8 +14,8 @@ export interface FaqEntry {
 const orgSchema = {
   '@type': 'Organization',
   name: BRAND.name,
-  url: BRAND.website,
-  logo: `${BRAND.website}${BRAND.logoPng}`,
+  url: SITE_URL,
+  logo: `${SITE_URL}${BRAND.logoPng}`,
   email: BRAND.email,
   telephone: BRAND.phone,
   address: {
@@ -38,7 +39,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: idx + 1,
       name: item.name,
-      item: item.path.startsWith('http') ? item.path : `${BRAND.website}${item.path}`,
+      item: item.path.startsWith('http') ? item.path : `${SITE_URL}${item.path}`,
     })),
   };
 }
@@ -81,7 +82,7 @@ export function buildServiceJsonLd(input: {
     name: input.title,
     serviceType: input.category,
     description: input.description,
-    url: `${BRAND.website}${prefix}/${input.slug}`,
+    url: `${SITE_URL}${prefix}/${input.slug}`,
     provider: orgSchema,
     areaServed: [
       ...(input.location === 'West Bengal' ? [] : [{ '@type': 'City', name: input.location || 'Kolkata' }]),
@@ -119,7 +120,7 @@ export function buildSoftwareProductJsonLd(input: {
     applicationSubCategory: input.category,
     operatingSystem: 'Web, Cloud, Windows, macOS, Linux',
     description: input.description,
-    url: `${BRAND.website}/products/${input.slug}`,
+    url: `${SITE_URL}/products/${input.slug}`,
     featureList: input.featureList,
     provider: orgSchema,
   };
@@ -145,7 +146,7 @@ export function buildProjectCaseStudyJsonLd(input: {
     genre: input.serviceCategory,
     about: input.industry,
     keywords: input.keywords.join(', '),
-    url: `${BRAND.website}/projects/${input.slug}`,
+    url: `${SITE_URL}/projects/${input.slug}`,
     creator: orgSchema,
     publisher: orgSchema,
   };
@@ -170,7 +171,7 @@ export function buildWebSiteJsonLd() {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: BRAND.name,
-      url: BRAND.website,
+      url: SITE_URL,
       publisher: orgSchema,
     },
   ];
@@ -187,11 +188,11 @@ export function buildWebPageJsonLd(input: {
     '@type': input.type || 'WebPage',
     name: input.name,
     description: input.description,
-    url: `${BRAND.website}${input.path}`,
+    url: `${SITE_URL}${input.path}`,
     isPartOf: {
       '@type': 'WebSite',
       name: BRAND.name,
-      url: BRAND.website,
+      url: SITE_URL,
     },
     publisher: orgSchema,
   };
@@ -224,7 +225,7 @@ export function buildJobPostingJsonLd(input: {
       },
     },
     occupationalCategory: input.department,
-    url: `${BRAND.website}/careers/${input.slug}`,
+    url: `${SITE_URL}/careers/${input.slug}`,
   };
 }
 
@@ -244,8 +245,8 @@ export function buildLocalBusinessSeoJsonLd(input: {
     '@type': 'ProfessionalService',
     name: BRAND.name,
     description: input.description,
-    url: `${BRAND.website}${input.path}`,
-    image: `${BRAND.website}${BRAND.logoPng}`,
+    url: `${SITE_URL}${input.path}`,
+    image: `${SITE_URL}${BRAND.logoPng}`,
     telephone: BRAND.phone,
     email: BRAND.email,
     foundingDate: String(BRAND.foundedYear),

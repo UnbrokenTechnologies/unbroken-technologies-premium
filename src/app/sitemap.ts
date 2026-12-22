@@ -1,5 +1,5 @@
+import { SITE_URL } from '@/config/public-url';
 import type { MetadataRoute } from 'next';
-import { BRAND } from '@/config/brand';
 import {
   getPublishedBlogPosts,
   getPublishedIndustries,
@@ -13,7 +13,6 @@ import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || BRAND.website).replace(/\/+$/, '');
 
   const [services, products, industries, portfolio, posts, jobSlugs] = await Promise.all([
     getPublishedServices(),
@@ -52,32 +51,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((route) => ({
-      url: `${siteUrl}${route}`,
+      url: `${SITE_URL}${route}`,
       changeFrequency: (route === '/' ? 'weekly' : 'monthly') as 'weekly' | 'monthly',
       priority: route === '/' ? 1.0 : 0.8,
     })),
     ...services.map((s) => ({
-      url: `${siteUrl}/services/${s.slug}`,
+      url: `${SITE_URL}/services/${s.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
     ...products.map((p) => ({
-      url: `${siteUrl}/products/${p.slug}`,
+      url: `${SITE_URL}/products/${p.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
     ...industries.map((i) => ({
-      url: `${siteUrl}/industries/${i.slug}`,
+      url: `${SITE_URL}/industries/${i.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...portfolio.map((p) => ({
-      url: `${siteUrl}/projects/${p.slug}`,
+      url: `${SITE_URL}/projects/${p.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...posts.map((b) => ({
-      url: `${siteUrl}/blog/${b.slug}`,
+      url: `${SITE_URL}/blog/${b.slug}`,
       ...(b.publishedAt && Number.isFinite(Date.parse(b.publishedAt))
         ? { lastModified: new Date(b.publishedAt) }
         : {}),
@@ -85,12 +84,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
     ...jobSlugs.map((slug) => ({
-      url: `${siteUrl}/careers/${slug}`,
+      url: `${SITE_URL}/careers/${slug}`,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
     ...VERIFIED_CITY_SLUGS.map((c) => ({
-      url: `${siteUrl}/${c.slug}`,
+      url: `${SITE_URL}/${c.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

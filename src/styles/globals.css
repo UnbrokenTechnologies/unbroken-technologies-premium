@@ -167,3 +167,42 @@
     display: none !important;
   }
 }
+
+/* Keep important text visible at first paint and avoid per-element JS animation loops. */
+@keyframes ut-rise { from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 16px)); } }
+@keyframes ut-hero { from { transform: translateY(10px); } }
+@keyframes ut-glow { 50% { opacity: .65; transform: scale(.98); } }
+@keyframes ut-lift { 50% { translate: 0 -5px; } }
+@keyframes ut-bar { 0%, 66% { transform: scaleY(.88); } 33%, 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-enter { animation: ut-rise .52s cubic-bezier(.22,1,.36,1) backwards; }
+  [data-fx="hero"] > div:last-child { animation: ut-hero .42s ease-out; }
+  [data-fx="head"] nav { animation: ut-hero .24s ease-out; }
+  [data-fx="glow"] { animation: ut-glow 6s ease-in-out infinite; }
+  [data-fx="float"] { animation: ut-lift 5.5s ease-in-out infinite; }
+  [data-fx="icon"] { animation: ut-lift 3.4s ease-in-out infinite; }
+  [data-fx="bar"] { animation: ut-bar 3.2s ease-in-out infinite; }
+  [data-fx="menu"] { --dy: -8px; animation: ut-rise .2s ease-out backwards; }
+  [data-fx="item"] { --dx: -10px; --dy: 0px; animation: ut-rise .2s ease-out backwards; }
+  [data-fx="chip"], [data-fx="pop"] { --dy: 5px; animation: ut-rise .24s ease-out backwards; }
+  [data-fx="grid"] { transition: translate .22s ease; }
+  [data-fx="grid"]:hover { translate: 0 -5px; }
+}
+
+.home-glow-cyan { background: radial-gradient(ellipse, rgb(8 169 219 / 16%), transparent 72%); }
+.home-glow-purple { background: radial-gradient(ellipse, rgb(120 73 181 / 16%), transparent 72%); }
+
+/* Keep content in the HTML and let the browser skip offscreen layout and paint.
+   Use the measured block size once a section has been rendered. */
+@media screen {
+  .home-section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--mobile-height);
+  }
+  @media (min-width: 640px) {
+    .home-section { contain-intrinsic-block-size: auto var(--tablet-height); }
+  }
+  @media (min-width: 1024px) {
+    .home-section { contain-intrinsic-block-size: auto var(--desktop-height); }
+  }
+}

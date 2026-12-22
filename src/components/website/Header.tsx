@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
-import { useReducedMotion } from './useReducedMotion';
 import {
   ChevronDown,
   Menu,
@@ -45,7 +44,6 @@ type NavKey = 'home' | 'company' | 'services' | 'products' | 'industries' | 'por
 
 export function WebsiteHeader({ services, products }: HeaderProps) {
   const pathname = usePathname();
-  const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<'company' | 'services' | 'products' | null>(null);
@@ -96,30 +94,23 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
   ];
 
   const navPill = (key: NavKey) =>
-    highlightedNav === key && !prefersReduced ? (
-      <motion.span
-        layoutId="header-nav-pill"
-        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+    highlightedNav === key ? (
+      <span data-fx="pop"
         className="absolute inset-0 z-0 rounded-xl bg-brand-cyan/10"
         aria-hidden="true"
       />
     ) : null;
 
   const navUnderline = (key: NavKey) =>
-    activeRouteKey === key && !prefersReduced ? (
-      <motion.span
-        layoutId="header-nav-underline"
-        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+    activeRouteKey === key ? (
+      <span data-fx="pop"
         className="absolute inset-x-3 -bottom-0.5 z-10 h-0.5 rounded-full bg-brand-gradient"
         aria-hidden="true"
       />
     ) : null;
 
   return (
-    <motion.header
-      initial={prefersReduced ? false : { y: -10, opacity: 0.96 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    <header data-fx="head"
       className={cn(
         'sticky top-0 z-50 w-full transition-all duration-300',
         scrolled
@@ -143,7 +134,9 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
           className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg transition-transform duration-200 hover:scale-[1.02]"
           aria-label="Unbroken Technologies Home"
         >
-          <img
+          <Image
+            priority
+            sizes="143px"
             src={BRAND.logoWebp}
             alt={BRAND.name}
             width={210}
@@ -336,47 +329,29 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
-          <AnimatePresence mode="wait" initial={false}>
             {mobileOpen ? (
-              <motion.span
+              <span data-fx="pop"
                 key="close"
-                initial={prefersReduced ? false : { rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={prefersReduced ? undefined : { rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.16 }}
               >
                 <X className="h-5 w-5" />
-              </motion.span>
+              </span>
             ) : (
-              <motion.span
+              <span data-fx="pop"
                 key="menu"
-                initial={prefersReduced ? false : { rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={prefersReduced ? undefined : { rotate: -90, opacity: 0 }}
-                transition={{ duration: 0.16 }}
               >
                 <Menu className="h-5 w-5" />
-              </motion.span>
+              </span>
             )}
-          </AnimatePresence>
         </button>
       </div>
 
       {/* Desktop Mega Menu Panels */}
-      <AnimatePresence>
         {activeMenu && (
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          <div data-fx="menu"
             className="hidden xl:block border-t border-surface-border bg-white shadow-enterprise-lg"
           >
-            <motion.div
+            <div data-fx="pop"
               key={activeMenu}
-              initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18 }}
               className="mx-auto max-w-[1440px] px-8 py-7"
             >
               {activeMenu === 'company' && (
@@ -483,19 +458,13 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   </div>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
 
       {/* Accessible Mobile Drawer */}
-      <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          <div data-fx="menu"
             className="xl:hidden overflow-hidden border-t border-surface-border bg-white"
           >
             <div className="max-h-[82vh] overflow-y-auto space-y-1 px-4 py-5">
@@ -511,11 +480,9 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                 { label: 'Careers', href: '/careers' },
                 { label: 'FAQ', href: '/faq' },
               ].map((item, idx) => (
-                <motion.div
+                <div data-fx="item"
+                  style={{ animationDelay: `${idx * 25}ms` }}
                   key={item.href}
-                  initial={prefersReduced ? false : { opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: idx * 0.025 }}
                 >
                   <Link
                     href={item.href}
@@ -528,7 +495,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   >
                     {item.label}
                   </Link>
-                </motion.div>
+                </div>
               ))}
 
               <div className="grid grid-cols-2 gap-3 pt-4 border-t border-surface-border">
@@ -552,9 +519,8 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

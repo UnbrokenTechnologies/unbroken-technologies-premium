@@ -1,3 +1,4 @@
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { EnquiryForm } from '@/components/website/EnquiryForm';
 import { VERIFIED_CITY_SLUGS } from '@/data/verified-catalog';
 import React from 'react';
@@ -30,7 +31,6 @@ import {
   RevealItem,
 } from '@/components/website/MotionReveal';
 import {
-  HomeFaqAccordion,
   InteractiveProductShowcase,
   TechStackTabs,
 } from '@/components/website/HomeSections';
@@ -142,12 +142,12 @@ export default async function HomePage() {
         <div className="navy-grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
         <div
           aria-hidden="true"
-          className="animate-hero-orb absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-brand-cyan/15 blur-3xl"
+          className="animate-hero-orb absolute -top-32 left-1/3 h-96 w-96 rounded-full home-glow-cyan"
         />
         <div
           aria-hidden="true"
           style={{ animationDelay: '2.5s' }}
-          className="animate-hero-orb absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-brand-purple/15 blur-3xl"
+          className="animate-hero-orb absolute -bottom-32 right-1/4 h-80 w-80 rounded-full home-glow-purple"
         />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -176,7 +176,7 @@ export default async function HomePage() {
                   size="lg"
                   className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
                 >
-                  <Link href="/services">Explore Our Services</Link>
+                  <Link prefetch={false} href="/services">Explore Our Services</Link>
                 </Button>
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-slate-400">
@@ -201,7 +201,9 @@ export default async function HomePage() {
 
       {/* SECTION 2: TRUST AND TECHNOLOGY */}
       {clients.length > 0 && (
-        <section className="border-b border-surface-border bg-surface-light py-10">
+        <section
+          style={{ '--mobile-height': '230px', '--tablet-height': '215px', '--desktop-height': '215px' } as React.CSSProperties}
+          className="home-section border-b border-surface-border bg-surface-light py-10">
           <RevealBlock y={14} className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-body">
               Trusted Across Finance, Logistics, Agribusiness &amp; Enterprise Operations
@@ -213,7 +215,9 @@ export default async function HomePage() {
 
       {/* SECTION 3: OUR SERVICES (Bento Showcase) */}
       {services.length > 0 && (
-        <section className="bg-surface-light py-20 lg:py-24 border-y border-surface-border">
+        <section
+          style={{ '--mobile-height': '2400px', '--tablet-height': '1300px', '--desktop-height': '760px' } as React.CSSProperties}
+          className="home-section bg-surface-light py-20 lg:py-24 border-y border-surface-border">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -274,7 +278,9 @@ export default async function HomePage() {
 
       {/* SECTION 4: SOFTWARE PRODUCTS */}
       {products.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white">
+        <section
+          style={{ '--mobile-height': '1760px', '--tablet-height': '1350px', '--desktop-height': '800px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -294,7 +300,13 @@ export default async function HomePage() {
             </RevealBlock>
 
             <RevealBlock delay={0.08}>
-              <InteractiveProductShowcase products={products} />
+              <InteractiveProductShowcase
+                products={products.slice(0, 5).map(({ slug, name, shortName, tagline, overview, category, benefits, modules }) => ({
+                  slug, name, shortName, tagline, overview, category,
+                  benefits: benefits.slice(0, 4),
+                  modules: modules?.slice(0, 4).map(({ title, description }) => ({ title, description })),
+                }))}
+              />
             </RevealBlock>
           </div>
         </section>
@@ -302,7 +314,9 @@ export default async function HomePage() {
 
       {/* SECTION 5: FEATURED PROJECTS */}
       {portfolio.length > 0 && (
-        <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
+        <section
+          style={{ '--mobile-height': '2240px', '--tablet-height': '1700px', '--desktop-height': '685px' } as React.CSSProperties}
+          className="home-section border-y border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -335,7 +349,8 @@ export default async function HomePage() {
                           alt={project.title}
                           width={640}
                           height={360}
-                          unoptimized
+                          sizes="(min-width: 1024px) 24vw, (min-width: 768px) 48vw, 95vw"
+                          unoptimized={Boolean(project.coverImageUrl && !/^\/(images|og)\//.test(project.coverImageUrl))}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                         {project.clientLogoUrl && (
@@ -382,7 +397,9 @@ export default async function HomePage() {
       )}
 
       {/* SECTION 6: ABOUT COMPANY */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section
+          style={{ '--mobile-height': '1300px', '--tablet-height': '760px', '--desktop-height': '440px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <RevealBlock direction="right" y={18} className="lg:col-span-6 space-y-5">
@@ -440,7 +457,9 @@ export default async function HomePage() {
 
       {/* SECTION 7: INDUSTRIES */}
       {industries.length > 0 && (
-        <section className="relative overflow-hidden bg-navy-deep py-20 lg:py-24 text-white">
+        <section
+          style={{ '--mobile-height': '2250px', '--tablet-height': '1240px', '--desktop-height': '740px' } as React.CSSProperties}
+          className="home-section relative overflow-hidden bg-navy-deep py-20 lg:py-24 text-white">
           <div
             aria-hidden="true"
             className="animate-hero-orb pointer-events-none -top-24 left-10 absolute h-72 w-72 rounded-full bg-brand-cyan/10 blur-3xl"
@@ -448,7 +467,7 @@ export default async function HomePage() {
           <div
             aria-hidden="true"
             style={{ animationDelay: '3s' }}
-            className="animate-hero-orb pointer-events-none -bottom-24 right-10 absolute h-72 w-72 rounded-full bg-brand-purple/15 blur-3xl"
+            className="animate-hero-orb pointer-events-none -bottom-24 right-10 absolute h-72 w-72 rounded-full home-glow-purple"
           />
           <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -478,7 +497,9 @@ export default async function HomePage() {
       )}
 
       {/* SECTION 8: WHY CHOOSE US */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section
+          style={{ '--mobile-height': '1740px', '--tablet-height': '1010px', '--desktop-height': '640px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
             <Badge variant="brand">Why Unbroken Technologies</Badge>
@@ -507,7 +528,9 @@ export default async function HomePage() {
 
       {/* SECTION 9: CLIENT TESTIMONIALS (Strictly shown ONLY when verified published testimonials exist) */}
       {testimonials.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white">
+        <section
+          style={{ '--mobile-height': '780px', '--tablet-height': '480px', '--desktop-height': '390px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
               <Badge variant="brand">Verified Client Feedback</Badge>
@@ -548,7 +571,9 @@ export default async function HomePage() {
       )}
 
       {/* SECTION 10: DEVELOPMENT PROCESS */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section
+          style={{ '--mobile-height': '1360px', '--tablet-height': '820px', '--desktop-height': '400px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mx-auto max-w-2xl text-center mb-14">
             <Badge variant="purple">How We Deliver</Badge>
@@ -607,7 +632,7 @@ export default async function HomePage() {
                     className="absolute inset-x-0 top-0 h-1 bg-brand-gradient opacity-80"
                   />
                   <div>
-                    <span className="font-heading text-xs font-extrabold tracking-widest text-brand-cyan">
+                    <span className="font-heading text-xs font-extrabold tracking-widest text-[#086487]">
                       STEP {item.step}
                     </span>
                     <h3 className="mt-2 font-heading text-base font-bold text-ink-heading">
@@ -623,7 +648,9 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 11: TECHNOLOGY STACK */}
-      <section className="border-y border-surface-border bg-surface-light py-20 lg:py-24">
+      <section
+          style={{ '--mobile-height': '1325px', '--tablet-height': '760px', '--desktop-height': '560px' } as React.CSSProperties}
+          className="home-section border-y border-surface-border bg-surface-light py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mx-auto max-w-2xl text-center mb-12">
             <Badge variant="brand">
@@ -641,7 +668,9 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 12: SERVICE LOCATIONS */}
-      <section className="bg-surface-light py-16 lg:py-20">
+      <section
+          style={{ '--mobile-height': '1730px', '--tablet-height': '960px', '--desktop-height': '610px' } as React.CSSProperties}
+          className="home-section bg-surface-light py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <Badge variant="brand">Service locations</Badge>
           <h2 className="mt-4 font-heading text-3xl font-extrabold text-ink-heading sm:text-4xl">
@@ -671,7 +700,9 @@ export default async function HomePage() {
 
       {/* SECTION 13: BLOG AND INSIGHTS */}
       {blogPosts.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white">
+        <section
+          style={{ '--mobile-height': '1110px', '--tablet-height': '930px', '--desktop-height': '430px' } as React.CSSProperties}
+          className="home-section py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -722,7 +753,9 @@ export default async function HomePage() {
 
       {/* SECTION 14: FAQ */}
       {faqs.length > 0 && (
-        <section className="border-t border-surface-border bg-surface-light py-20 lg:py-24">
+        <section
+          style={{ '--mobile-height': '1150px', '--tablet-height': '905px', '--desktop-height': '905px' } as React.CSSProperties}
+          className="home-section border-t border-surface-border bg-surface-light py-20 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <RevealBlock className="text-center mb-12">
               <Badge variant="brand">Questions &amp; Answers</Badge>

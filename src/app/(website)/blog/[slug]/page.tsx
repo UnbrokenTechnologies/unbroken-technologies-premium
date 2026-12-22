@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/config/public-url';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +8,7 @@ import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock, Tag, User } from 
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { HomeFaqAccordion } from '@/components/website/HomeSections';
+import { HomeFaqAccordion } from '@/components/website/HomeFaqAccordion';
 import { BlogShareButtons } from '@/components/website/BlogShareButtons';
 import {
   getPublishedBlogPosts,
@@ -58,10 +59,9 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   const coverImagePath = post.coverImageUrl || `/og/blog/${post.slug}`;
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || BRAND.website).replace(/\/+$/, '');
   const absoluteImageUrl = coverImagePath.startsWith('http')
     ? coverImagePath
-    : `${siteUrl}${coverImagePath}`;
+    : `${SITE_URL}${coverImagePath}`;
 
   const relatedPosts = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
   const relatedServices = (post.relatedServiceSlugs?.length
@@ -86,18 +86,18 @@ export default async function BlogDetailPage({
     author: {
       '@type': 'Organization',
       name: post.authorName || BRAND.name,
-      url: BRAND.website,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
       name: BRAND.name,
-      url: BRAND.website,
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}${BRAND.logoPng}`,
+        url: `${SITE_URL}${BRAND.logoPng}`,
       },
     },
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
 
   const faqJsonLd = buildFaqJsonLd(post.faqs || []);
@@ -155,7 +155,8 @@ export default async function BlogDetailPage({
                 alt={post.title}
                 width={1200}
                 height={630}
-                unoptimized
+                sizes="(min-width: 1440px) 895px, (min-width: 1024px) 65vw, 95vw"
+                unoptimized={Boolean(coverImagePath && !/^\/(images|og)\//.test(coverImagePath))}
                 priority
                 className="w-full h-auto object-cover"
               />
@@ -234,7 +235,7 @@ export default async function BlogDetailPage({
           {/* Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             <div className="enterprise-card p-6 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-brand-cyan">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#086487]">
                 Written By
               </div>
               <div className="font-heading text-lg font-bold text-ink-heading">
@@ -286,7 +287,7 @@ export default async function BlogDetailPage({
             )}
 
             <div className="rounded-2xl bg-navy-deep p-6 text-white space-y-4">
-              <h3 className="font-heading text-xl font-bold">Need Architecture Advice?</h3>
+              <h3 className="font-heading text-xl font-bold text-white">Need Architecture Advice?</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 Schedule a discovery call or request a scoped proposal tailored to your workflows.
               </p>

@@ -191,7 +191,7 @@ export function PortfolioCatalog({ projects }: { projects: PortfolioCatalogItem[
       {/* Portfolio Grid */}
       {paginatedProjects.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {paginatedProjects.map((p) => (
+          {paginatedProjects.map((p, index) => (
             <Link
               key={p.slug}
               href={`/projects/${p.slug}`}
@@ -204,7 +204,9 @@ export function PortfolioCatalog({ projects }: { projects: PortfolioCatalogItem[
                     alt={p.title}
                     width={640}
                     height={360}
-                    unoptimized
+                    priority={index === 0}
+                    sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 95vw"
+                    unoptimized={Boolean(p.coverImageUrl && !/^\/(images|og)\//.test(p.coverImageUrl))}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   {p.clientLogoUrl && (
