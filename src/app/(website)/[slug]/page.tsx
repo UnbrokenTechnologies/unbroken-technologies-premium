@@ -158,7 +158,7 @@ export default async function DynamicCmsOrCityPage({
         breadcrumbs={[{ label: title }]}
       >
         <Button asChild variant="brand">
-          <Link href="/request-quote">
+          <Link prefetch={false} href="/request-quote">
             Request a Proposal <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>
@@ -167,7 +167,7 @@ export default async function DynamicCmsOrCityPage({
           variant="outline"
           className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
         >
-          <Link href="/book-consultation">Book Consultation</Link>
+          <Link prefetch={false} href="/book-consultation">Book Consultation</Link>
         </Button>
       </PageBanner>
 
@@ -219,7 +219,7 @@ export default async function DynamicCmsOrCityPage({
                   </h2>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {services.slice(0, 6).map((srv) => (
-                      <Link
+                      <Link prefetch={false}
                         key={srv.slug}
                         href={`/services/${srv.slug}`}
                         className="group enterprise-card enterprise-card-hover p-5 flex flex-col justify-between"
@@ -248,7 +248,7 @@ export default async function DynamicCmsOrCityPage({
                   </h2>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {products.slice(0, 6).map((prod) => (
-                      <Link
+                      <Link prefetch={false}
                         key={prod.slug}
                         href={`/products/${prod.slug}`}
                         className="group enterprise-card enterprise-card-hover p-5 flex items-start gap-3"
@@ -323,7 +323,7 @@ export default async function DynamicCmsOrCityPage({
               <ul className="space-y-2 text-sm">
                 {services.slice(0, 8).map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/services/${s.slug}`} className="text-brand-royal hover:underline">
+                    <Link prefetch={false} href={`/services/${s.slug}`} className="text-brand-royal hover:underline">
                       {s.title}
                     </Link>
                   </li>
@@ -338,7 +338,7 @@ export default async function DynamicCmsOrCityPage({
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {cityIndustries.map((ind) => (
-                    <Link
+                    <Link prefetch={false}
                       key={ind.slug}
                       href={`/industries/${ind.slug}`}
                       className="rounded-lg border border-surface-border bg-surface-light px-3 py-1.5 text-xs font-medium text-ink-heading hover:border-brand-cyan hover:text-brand-royal transition-colors"
@@ -389,7 +389,7 @@ export default async function DynamicCmsOrCityPage({
                 <ul className="space-y-1.5 text-sm">
                   {otherCities.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/${c.slug}`} className="text-brand-royal hover:underline">
+                      <Link prefetch={false} href={`/${c.slug}`} className="text-brand-royal hover:underline">
                         {c.title}
                       </Link>
                     </li>
@@ -406,7 +406,7 @@ export default async function DynamicCmsOrCityPage({
                 Share your business goals and receive a clear quotation and architecture plan.
               </p>
               <Button asChild variant="brand" className="w-full">
-                <Link href="/request-quote">
+                <Link prefetch={false} href="/request-quote">
                   Request Quotation <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -415,7 +415,7 @@ export default async function DynamicCmsOrCityPage({
                 variant="outline"
                 className="w-full border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/contact">Contact Team</Link>
+                <Link prefetch={false} href="/contact">Contact Team</Link>
               </Button>
             </div>
           </aside>

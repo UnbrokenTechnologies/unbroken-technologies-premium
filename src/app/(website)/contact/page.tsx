@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Clock, ExternalLink, Building2 } from 'lucide-reac
 import { PageBanner } from '@/components/website/PageBanner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DeferredMap } from '@/components/website/DeferredMap';
 import { EnquiryForm } from '@/components/website/EnquiryForm';
 import { getPublicCompanySettings, getPublishedServices } from '@/lib/cms/queries';
 import { buildPageMetadata } from '@/lib/seo/page-metadata';
@@ -172,14 +173,7 @@ export default async function ContactPage() {
                 </div>
 
                 <div className="border-y border-surface-border bg-slate-100 h-72 w-full">
-                  <iframe
-                    title={`${office.label} Map`}
-                    src={office.mapEmbedUrl}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    allowFullScreen
-                  />
+                  <DeferredMap title={`${office.label} Map`} src={office.mapEmbedUrl} />
                 </div>
 
                 <div className="p-4 px-6 flex flex-wrap items-center justify-between gap-3 bg-white">

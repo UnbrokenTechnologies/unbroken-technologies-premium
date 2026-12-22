@@ -30,7 +30,7 @@ export function IndustriesGrid({
           key={ind.slug}
           className="h-full"
         >
-          <Link
+          <Link prefetch={false}
             href={`/industries/${ind.slug}`}
             className={
               isDark

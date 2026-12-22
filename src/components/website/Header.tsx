@@ -134,7 +134,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
         )}
       >
         {/* Official Brand Logo */}
-        <Link
+        <Link prefetch={false}
           href="/"
           className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg transition-transform duration-200 hover:scale-[1.02]"
           aria-label="Unbroken Technologies Home"
@@ -156,7 +156,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
           aria-label="Primary Navigation"
           onMouseLeave={() => setHoveredNav(null)}
         >
-          <Link
+          <Link prefetch={false}
             href="/"
             onMouseEnter={() => {
               setHoveredNav('home');
@@ -211,7 +211,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
               setActiveMenu('services');
             }}
           >
-            <Link
+            <Link prefetch={false}
               href="/services"
               className={cn(
                 'relative inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
@@ -240,7 +240,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
               setActiveMenu('products');
             }}
           >
-            <Link
+            <Link prefetch={false}
               href="/products"
               className={cn(
                 'relative inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
@@ -261,7 +261,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
             </Link>
           </div>
 
-          <Link
+          <Link prefetch={false}
             href="/industries"
             onMouseEnter={() => {
               setHoveredNav('industries');
@@ -277,7 +277,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
             <span className="relative z-10">Industries</span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/portfolio"
             onMouseEnter={() => {
               setHoveredNav('portfolio');
@@ -293,7 +293,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
             <span className="relative z-10">Portfolio</span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/blog"
             onMouseEnter={() => {
               setHoveredNav('insights');
@@ -312,14 +312,14 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
 
         {/* Desktop CTAs */}
         <div className="hidden xl:flex items-center gap-3">
-          <Link
+          <Link prefetch={false}
             href="/request-quote"
             className="text-sm font-semibold text-ink-body hover:text-brand-royal transition-colors px-2"
           >
             Request Quote
           </Link>
           <Button asChild variant="brand" size="default" className="group transition-transform duration-200 hover:-translate-y-0.5">
-            <Link href="/contact">
+            <Link prefetch={false} href="/contact">
               Let&apos;s Talk
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
@@ -372,7 +372,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                     <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                       Headquartered in West Bengal with our Corporate Office in Salt Lake, Kolkata, partnering with businesses worldwide.
                     </p>
-                    <Link
+                    <Link prefetch={false}
                       href="/book-consultation"
                       className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-cyan hover:underline"
                     >
@@ -381,7 +381,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   </div>
                   <div className="col-span-8 grid grid-cols-2 gap-3">
                     {companyItems.map((item) => (
-                      <Link
+                      <Link prefetch={false}
                         key={item.href}
                         href={item.href}
                         className="rounded-xl border border-transparent p-3.5 hover:border-brand-cyan/30 hover:bg-surface-light hover:translate-x-0.5 transition-all duration-150"
@@ -407,7 +407,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                     <p className="mt-2 text-sm text-ink-body">
                       From corporate websites and enterprise ERPs to cloud infrastructure and AI automation.
                     </p>
-                    <Link
+                    <Link prefetch={false}
                       href="/services"
                       className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-royal hover:underline"
                     >
@@ -416,7 +416,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   </div>
                   <div className="col-span-9 grid grid-cols-3 gap-3">
                     {services.slice(0, 12).map((s) => (
-                      <Link
+                      <Link prefetch={false}
                         key={s.slug}
                         href={`/services/${s.slug}`}
                         className="rounded-xl border border-transparent p-3 hover:border-brand-cyan/30 hover:bg-surface-light hover:translate-x-0.5 transition-all duration-150"
@@ -442,7 +442,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                     <p className="mt-2 text-sm text-ink-body">
                       Production-tested ERP, CRM, HRMS, POS, and vertical management platforms.
                     </p>
-                    <Link
+                    <Link prefetch={false}
                       href="/request-demo"
                       className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-purple hover:underline"
                     >
@@ -451,7 +451,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   </div>
                   <div className="col-span-9 grid grid-cols-3 gap-3">
                     {products.map((p) => (
-                      <Link
+                      <Link prefetch={false}
                         key={p.slug}
                         href={`/products/${p.slug}`}
                         className="rounded-xl border border-transparent p-3 hover:border-brand-purple/30 hover:bg-surface-light hover:translate-x-0.5 transition-all duration-150"
@@ -489,7 +489,7 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
                   style={{ animationDelay: `${idx * 25}ms` }}
                   key={item.href}
                 >
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     className={cn(
                       'block rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors',
@@ -505,21 +505,21 @@ export function WebsiteHeader({ services, products }: HeaderProps) {
 
               <div className="grid grid-cols-2 gap-3 pt-4 border-t border-surface-border">
                 <Button asChild variant="outline" className="w-full">
-                  <Link href="/request-quote">
+                  <Link prefetch={false} href="/request-quote">
                     <Sparkles className="h-4 w-4" /> Get Quote
                   </Link>
                 </Button>
                 <Button asChild variant="brand" className="w-full">
-                  <Link href="/contact">
+                  <Link prefetch={false} href="/contact">
                     <Phone className="h-4 w-4" /> Let&apos;s Talk
                   </Link>
                 </Button>
               </div>
               <div className="pt-2 flex items-center justify-between text-xs text-ink-body px-1">
-                <Link href="/book-consultation" className="inline-flex items-center gap-1 hover:text-brand-royal">
+                <Link prefetch={false} href="/book-consultation" className="inline-flex items-center gap-1 hover:text-brand-royal">
                   <Briefcase className="h-3.5 w-3.5" /> Book Consultation
                 </Link>
-                <Link href="/request-demo" className="inline-flex items-center gap-1 hover:text-brand-royal">
+                <Link prefetch={false} href="/request-demo" className="inline-flex items-center gap-1 hover:text-brand-royal">
                   <BookOpen className="h-3.5 w-3.5" /> Product Demo
                 </Link>
               </div>

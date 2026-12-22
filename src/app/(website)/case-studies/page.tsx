@@ -58,7 +58,7 @@ export default async function CaseStudiesPage() {
                 <p className="text-sm text-ink-body leading-relaxed">{p.summary}</p>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">
-                <Link
+                <Link prefetch={false}
                   href={`/projects/${p.slug}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-navy-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-dark"
                 >

@@ -1,6 +1,4 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -8,12 +6,10 @@ import {
   Phone,
   MapPin,
   Clock,
-  Send,
-  CheckCircle2,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import type { CompanySettings } from '@/types/database';
-import { trackConversionEvent } from '@/lib/analytics/events';
+import { FooterNewsletter } from './FooterNewsletter';
+import { FooterContactLink } from './FooterContactLink';
 interface FooterProps {
   year: number;
   footerLocations: { city: string; slug: string }[];
@@ -23,35 +19,6 @@ interface FooterProps {
 }
 
 export function WebsiteFooter({ year, company, services, products, footerLocations }: FooterProps) {
-  const [email, setEmail] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitting(true);
-    try {
-      const res = await fetch('/api/public/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const json = (await res.json()) as { error?: string };
-      if (!res.ok) {
-        toast.error(json.error || 'Could not subscribe right now.');
-      } else {
-        setSubscribed(true);
-        setEmail('');
-        toast.success('Subscribed to Unbroken Technologies insights.');
-      }
-    } catch {
-      toast.error('Network error while subscribing.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const socials = [
     {
       href: company.facebook_url,
@@ -154,32 +121,7 @@ export function WebsiteFooter({ year, company, services, products, footerLocatio
             </p>
           </div>
           <div className="lg:col-span-5">
-            {subscribed ? (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Thank you for subscribing to our updates.
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your work email"
-                  aria-label="Work email for newsletter"
-                  className="h-11 flex-1 rounded-xl border border-white/15 bg-navy-deep px-4 text-sm text-white placeholder:text-slate-400 focus:border-brand-cyan focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-cta px-5 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-60"
-                >
-                  {submitting ? 'Subscribing...' : 'Subscribe'}
-                  <Send className="h-4 w-4" />
-                </button>
-              </form>
-            )}
+            <FooterNewsletter />
           </div>
         </div>
 
@@ -292,24 +234,24 @@ export function WebsiteFooter({ year, company, services, products, footerLocatio
             </h3>
             <ul className="space-y-3 text-sm text-slate-400">
               <li>
-                <a
+                <FooterContactLink
                   href={`mailto:${company.email}`}
-                  onClick={() => trackConversionEvent('email_click', { location: 'footer' })}
+                  eventName="email_click"
                   className="inline-flex items-center gap-2 hover:text-brand-cyan transition-colors break-all"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-brand-cyan" />
                   {company.email}
-                </a>
+                </FooterContactLink>
               </li>
               <li>
-                <a
+                <FooterContactLink
                   href={`tel:${company.phone.replace(/\s+/g, '')}`}
-                  onClick={() => trackConversionEvent('phone_click', { location: 'footer' })}
+                  eventName="phone_click"
                   className="inline-flex items-center gap-2 hover:text-brand-cyan transition-colors"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-brand-cyan" />
                   {company.phone}
-                </a>
+                </FooterContactLink>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-brand-cyan mt-0.5" />

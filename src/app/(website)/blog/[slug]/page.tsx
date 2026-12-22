@@ -223,7 +223,7 @@ export default async function BlogDetailPage({
             )}
 
             <div className="pt-6 border-t border-surface-border">
-              <Link
+              <Link prefetch={false}
                 href="/blog"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-brand-royal hover:underline"
               >
@@ -256,7 +256,7 @@ export default async function BlogDetailPage({
                   Related Engineering Services
                 </h3>
                 {relatedServices.map((srv) => (
-                  <Link
+                  <Link prefetch={false}
                     key={srv.slug}
                     href={`/services/${srv.slug}`}
                     className="block rounded-xl border border-surface-border p-3 hover:border-brand-cyan transition-colors"
@@ -274,7 +274,7 @@ export default async function BlogDetailPage({
                   Related Software Products
                 </h3>
                 {relatedProducts.map((prod) => (
-                  <Link
+                  <Link prefetch={false}
                     key={prod.slug}
                     href={`/products/${prod.slug}`}
                     className="block rounded-xl border border-surface-border p-3 hover:border-brand-purple transition-colors"
@@ -292,7 +292,7 @@ export default async function BlogDetailPage({
                 Schedule a discovery call or request a scoped proposal tailored to your workflows.
               </p>
               <Button asChild variant="brand" className="w-full">
-                <Link href="/book-consultation">
+                <Link prefetch={false} href="/book-consultation">
                   Book Consultation <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -301,7 +301,7 @@ export default async function BlogDetailPage({
                 variant="outline"
                 className="w-full border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/request-quote">Request Quotation</Link>
+                <Link prefetch={false} href="/request-quote">Request Quotation</Link>
               </Button>
             </div>
           </aside>
@@ -316,7 +316,7 @@ export default async function BlogDetailPage({
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
               {relatedPosts.map((rp) => (
-                <Link
+                <Link prefetch={false}
                   key={rp.slug}
                   href={`/blog/${rp.slug}`}
                   className="enterprise-card enterprise-card-hover bg-white p-6 flex flex-col justify-between"
