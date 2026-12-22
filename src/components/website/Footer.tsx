@@ -15,13 +15,14 @@ import { toast } from 'sonner';
 import type { CompanySettings } from '@/types/database';
 import { trackConversionEvent } from '@/lib/analytics/events';
 interface FooterProps {
+  year: number;
   footerLocations: { city: string; slug: string }[];
   company: CompanySettings;
   services: { slug: string; title: string }[];
   products: { slug: string; name: string }[];
 }
 
-export function WebsiteFooter({ company, services, products, footerLocations }: FooterProps) {
+export function WebsiteFooter({ year, company, services, products, footerLocations }: FooterProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -186,7 +187,7 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/10">
           {/* Brand & About */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block rounded-xl bg-white px-3.5 py-2 shadow-enterprise-sm">
+            <Link prefetch={false} href="/" className="inline-block rounded-xl bg-white px-3.5 py-2 shadow-enterprise-sm">
               <Image
                 sizes="117px"
                 unoptimized={Boolean(company.logo_url && !company.logo_url.startsWith('/'))}
@@ -238,7 +239,7 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
                 { label: 'Contact Us', href: '/contact' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-slate-400 hover:text-brand-cyan transition-colors">
+                  <Link prefetch={false} href={link.href} className="text-slate-400 hover:text-brand-cyan transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -254,7 +255,7 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
             <ul className="space-y-2.5 text-sm">
               {services.slice(0, 8).map((s) => (
                 <li key={s.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/services/${s.slug}`}
                     className="text-slate-400 hover:text-brand-cyan transition-colors"
                   >
@@ -273,7 +274,7 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
             <ul className="space-y-2.5 text-sm">
               {products.slice(0, 8).map((p) => (
                 <li key={p.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/products/${p.slug}`}
                     className="text-slate-400 hover:text-brand-cyan transition-colors"
                   >
@@ -340,7 +341,7 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
         <div className="py-5 border-b border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
           <span className="font-semibold text-slate-200">Locations Served:</span>
           {footerLocations.map((city) => (
-            <Link key={city.slug} href={`/${city.slug}`} className="hover:text-brand-cyan transition-colors">
+            <Link prefetch={false} key={city.slug} href={`/${city.slug}`} className="hover:text-brand-cyan transition-colors">
               {city.city}
             </Link>
           ))}
@@ -349,15 +350,15 @@ export function WebsiteFooter({ company, services, products, footerLocations }: 
         {/* Legal & Copyright Bottom Row */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            &copy; {new Date().getFullYear()} {company.legal_name}. All rights reserved.
+            &copy; {year} {company.legal_name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/privacy" className="hover:text-brand-cyan">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-brand-cyan">Terms &amp; Conditions</Link>
-            <Link href="/cookie-policy" className="hover:text-brand-cyan">Cookie Policy</Link>
-            <Link href="/return-refund" className="hover:text-brand-cyan">Refund Policy</Link>
-            <Link href="/html-sitemap" className="hover:text-brand-cyan">HTML Sitemap</Link>
-            <Link href="/sitemap.xml" className="hover:text-brand-cyan">XML Sitemap</Link>
+            <Link prefetch={false} href="/privacy" className="hover:text-brand-cyan">Privacy Policy</Link>
+            <Link prefetch={false} href="/terms" className="hover:text-brand-cyan">Terms &amp; Conditions</Link>
+            <Link prefetch={false} href="/cookie-policy" className="hover:text-brand-cyan">Cookie Policy</Link>
+            <Link prefetch={false} href="/return-refund" className="hover:text-brand-cyan">Refund Policy</Link>
+            <Link prefetch={false} href="/html-sitemap" className="hover:text-brand-cyan">HTML Sitemap</Link>
+            <Link prefetch={false} href="/sitemap.xml" className="hover:text-brand-cyan">XML Sitemap</Link>
           </div>
         </div>
       </div>

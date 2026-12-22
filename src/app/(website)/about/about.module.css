@@ -34,24 +34,24 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .copy > * {
-    animation: enterCopy .6s cubic-bezier(.22,1,.36,1) backwards;
+    animation: enterCopy .32s cubic-bezier(.22,1,.36,1) backwards;
   }
   .copy > :nth-child(2) { animation-delay: 70ms; }
   .copy > :nth-child(3) { animation-delay: 120ms; }
   .copy > :nth-child(4) { animation-delay: 180ms; }
   .copy > :nth-child(5) { animation-delay: 240ms; }
   .portrait {
-    animation: enterPortrait .85s cubic-bezier(.22,1,.36,1) backwards;
+    animation: enterPortrait .42s cubic-bezier(.22,1,.36,1) backwards;
   }
   .portrait::before, .portrait::after {
     animation: drawCorners .75s ease-out .3s backwards;
   }
 }
 @keyframes enterCopy {
-  from { transform: translateY(16px); opacity: .35; }
+  from { transform: translateY(16px); opacity: .82; }
 }
 @keyframes enterPortrait {
-  from { transform: translateY(24px) scale(.96); opacity: .55; }
+  from { transform: translateY(24px) scale(.96); opacity: .88; }
 }
 @keyframes drawCorners {
   from { transform: scale(.7); opacity: 0; }

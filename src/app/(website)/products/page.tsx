@@ -74,6 +74,8 @@ export default async function ProductsPage() {
                     width={640}
                     height={360}
                     priority={index === 0}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    quality={72}
                     sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 95vw"
                     unoptimized={Boolean(product.coverImageUrl && !/^\/(images|og)\//.test(product.coverImageUrl))}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -95,7 +97,7 @@ export default async function ProductsPage() {
               </div>
               <div className="m-7 mt-6 pt-5 border-t border-surface-border flex items-center justify-between gap-3">
                 <Button asChild variant="outline" size="sm">
-                  <Link href={`/products/${product.slug}`}>View Details</Link>
+                  <Link prefetch={false} href={`/products/${product.slug}`}>View Details</Link>
                 </Button>
                 <Link
                   href={`/request-demo?product=${encodeURIComponent(product.name)}`}

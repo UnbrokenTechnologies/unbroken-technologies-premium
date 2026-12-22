@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
       'Custom software development, enterprise ERP & CRM products, web applications, mobile apps, and cloud engineering.',
-    images: [{ url: '/branding/unbroken-technologies-mark.png', alt: BRAND.name }],
+    images: [{ url: '/social/home.jpg', alt: BRAND.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
       'Custom software development, enterprise ERP & CRM products, web applications, and digital transformation.',
-    images: ['/branding/unbroken-technologies-mark.png'],
+    images: ['/social/home.jpg'],
   },
 };
 

@@ -1,3 +1,4 @@
+import { analyticsIds } from '@/lib/analytics/ids';
 import Script from 'next/script';
 
 interface AnalyticsScriptsProps {
@@ -6,7 +7,9 @@ interface AnalyticsScriptsProps {
   clarityId?: string | null;
 }
 
-export function AnalyticsScripts({ gaId, gtmId, clarityId }: AnalyticsScriptsProps) {
+export function AnalyticsScripts(props: AnalyticsScriptsProps) {
+  const { gaId, gtmId, clarityId } = analyticsIds(props);
+  if (!gaId && !gtmId && !clarityId) return null;
   return (
     <>
       {gtmId ? (

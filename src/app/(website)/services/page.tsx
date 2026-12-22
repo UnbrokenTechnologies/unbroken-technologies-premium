@@ -66,7 +66,7 @@ export default async function ServicesPage() {
             {services.map((service) => (
               <Link
                 key={service.slug}
-                href={`/services/${service.slug}`}
+                prefetch={false} href={`/services/${service.slug}`}
                 className="group enterprise-card enterprise-card-hover flex flex-col justify-between p-7"
               >
                 <div>

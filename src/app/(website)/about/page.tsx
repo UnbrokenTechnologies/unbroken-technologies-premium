@@ -70,7 +70,7 @@ export default function AboutPage() {
           <div className="mx-auto w-full max-w-[490px] px-2 lg:col-span-5 lg:mr-0">
             <div className={styles.portrait}>
               <Image src="/images/about/unbroken-office.webp" alt="Office portrait at Unbroken Technologies"
-                width={1536} height={1536} priority sizes="(min-width: 1280px) 462px, (min-width: 1024px) 38vw, (min-width: 540px) 462px, 90vw"
+                width={1536} height={1536} priority fetchPriority="high" quality={73} sizes="(min-width: 1280px) 462px, (min-width: 1024px) 38vw, (min-width: 540px) 462px, 90vw"
                 className="block h-auto w-full rounded-[1.3rem] object-contain" />
             </div>
           </div>

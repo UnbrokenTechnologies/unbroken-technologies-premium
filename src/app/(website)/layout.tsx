@@ -44,7 +44,7 @@ export default async function WebsiteLayout({
       </Suspense>
       <WebsiteHeader services={navServices} products={navProducts} />
       <main className="flex-1">{children}</main>
-      <WebsiteFooter footerLocations={footerLocations} company={company} services={navServices} products={navProducts} />
+      <WebsiteFooter year={new Date().getUTCFullYear()} footerLocations={footerLocations} company={company} services={navServices} products={navProducts} />
       <FloatingWhatsAppButton whatsappNumber={company.whatsapp || company.phone} />
       <ScrollReveals />
       <FloatingBackToTop />

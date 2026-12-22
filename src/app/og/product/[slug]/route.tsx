@@ -6,13 +6,20 @@ import { getPublishedProducts } from '@/lib/cms/queries';
 import { BRAND } from '@/config/brand';
 
 export const runtime = 'nodejs';
+export const revalidate = 3600;
+export const dynamic = 'force-static';
+
+export async function generateStaticParams() {
+  const products = await getPublishedProducts();
+  return products.map(({ slug }) => ({ slug }));
+}
 
 let cachedLogoDataUri: string | null = null;
 
 function getLogoDataUri(): string | null {
   if (cachedLogoDataUri) return cachedLogoDataUri;
   try {
-    const logoPath = path.join(process.cwd(), 'public', 'branding', 'unbroken-technologies-mark.png');
+    const logoPath = path.join(process.cwd(), 'public', 'branding', 'favicon-192x192.png');
     const buf = fs.readFileSync(logoPath);
     cachedLogoDataUri = `data:image/png;base64,${buf.toString('base64')}`;
     return cachedLogoDataUri;
@@ -29,6 +36,7 @@ export async function GET(
   const products = await getPublishedProducts();
   const product = products.find((p) => p.slug === slug);
 
+  if (!product) return new Response(null, { status: 404 });
   const name = product?.name || 'Enterprise Software Suite';
   const shortName = product?.shortName || 'Business Suite';
   const category = product?.category || 'Enterprise Software';

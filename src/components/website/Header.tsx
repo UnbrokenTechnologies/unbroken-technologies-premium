@@ -43,7 +43,12 @@ interface HeaderProps {
 type NavKey = 'home' | 'company' | 'services' | 'products' | 'industries' | 'portfolio' | 'insights';
 
 export function WebsiteHeader({ services, products }: HeaderProps) {
-  const pathname = usePathname();
+  // The prerendered path can differ from the browser path after a rewrite.
+  // Both server and first render start with neutral navigation.
+  const currentPath = usePathname();
+  const [mounted, setMounted] = useState(false);
+  const pathname = mounted ? currentPath : '';
+  useEffect(() => { setMounted(true); }, []);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<'company' | 'services' | 'products' | null>(null);
